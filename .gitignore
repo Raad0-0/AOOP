@@ -53,3 +53,6 @@ Thumbs.db
 
 ### Mac OS ###
 .DS_Store
+
+# Scene Builder temp
+DTL-*.fxml

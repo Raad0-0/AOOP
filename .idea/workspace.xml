@@ -4,64 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="8184bedb-618a-450d-9266-75d90868920d" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/uiDesigner.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/server-node/db/db.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/server-node/db/dummy data query.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/server-node/db/schema.sql" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/server-node/db/users &amp; pass" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/server-node/index.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/server-node/routes/auth.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/server-node/test-db.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/ApiClient.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/FlashdeckController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/ForgotPasswordController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/GeneralDashboardController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/GeneralFlashcardController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/GuardianDashboardController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/KidFlashcardController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/KidLibraryControllerr.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/LoginController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/ManagmentController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/MessagingController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/NoteController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/QuizController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/QuizzesController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/RegisterController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/SceneNavigator.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/WelcomeController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/Style/forgot.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/Style/kid-flashcard.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/Style/kids-library.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/Style/login.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/Style/quizzes.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/Style/register.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/customize-flashcard.fxml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/customize-notes.fxml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/flashdeck.fxml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/forgot-password.fxml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/general-dashboard.fxml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/general-flashcard.fxml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/guardian-dashboard.fxml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/kid-flashcard.fxml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/kid-library.fxml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/login.fxml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/managment.fxml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/messaging.fxml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/notes.fxml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/popup.fxml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/quiz.fxml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/quizzes.fxml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/register.fxml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/welcome.fxml" afterDir="false" />
+    <list default="true" id="8184bedb-618a-450d-9266-75d90868920d" name="Changes" comment="Also style annd picture">
       <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/server-node/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/server-node/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/flashcard/HelloApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/HelloApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/flashcard/HelloController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/module-info.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/module-info.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/hello-view.fxml" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -109,7 +54,7 @@
     "ignore.virus.scanning.warn.message": "true",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/raada/Documents/Fake Project/flashcard/src/main/resources/com/example/flashcard/flashdeck.fxml",
-    "settings.editor.selected.configurable": "preferences.pluginManager"
+    "settings.editor.selected.configurable": "vcs.Git"
   }
 }]]></component>
   <component name="RecentsManager">
@@ -139,6 +84,9 @@
     </recent_temporary>
   </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="SvnConfiguration">
+    <configuration>C:\Users\raada\AppData\Roaming\Subversion</configuration>
+  </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
       <changelist id="8184bedb-618a-450d-9266-75d90868920d" name="Changes" comment="" />
@@ -147,6 +95,23 @@
       <option name="presentableId" value="Default" />
       <updated>1757630516636</updated>
     </task>
+    <task id="LOCAL-00001" summary="Onek boro change. All pages done. static akare done. dynamic korte hobe.">
+      <option name="closed" value="true" />
+      <created>1758409185765</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1758409185765</updated>
+    </task>
+    <task id="LOCAL-00002" summary="Also style annd picture">
+      <option name="closed" value="true" />
+      <created>1758409230462</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1758409230462</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -159,6 +124,11 @@
         </entry>
       </map>
     </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Onek boro change. All pages done. static akare done. dynamic korte hobe." />
+    <MESSAGE value="Also style annd picture" />
+    <option name="LAST_COMMIT_MESSAGE" value="Also style annd picture" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
