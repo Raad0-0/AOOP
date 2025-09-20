@@ -1,0 +1,72 @@
+/* Base */
+.root { -fx-background-color: #FFFFFF; }
+.main-scroll { -fx-background-color: transparent; }
+.main-area { -fx-padding: 16 18 22 18; }
+
+/* Top bar */
+.topbar { -fx-background-color: #FFFFFF; -fx-border-color: #E5E7EB; -fx-border-width: 0 0 1 0; -fx-padding: 0 12; }
+.brand-dot { -fx-text-fill: #6B6EF6; -fx-font-size: 18; -fx-font-weight: bold; }
+.icon-btn, .avatar-btn { -fx-background-color: transparent; -fx-text-fill: #64748B; }
+
+/* Sidebar */
+.sidebar { -fx-background-color: #FFFFFF; -fx-border-color: #E5E7EB; -fx-border-width: 0 1 0 0; -fx-padding: 12 10; }
+.side-item, .side-item-active { -fx-background-radius: 10; -fx-padding: 8 10; }
+.side-item-active { -fx-background-color: #EEF2FF; -fx-text-fill: #4F46E5; }
+
+/* Text */
+.h1 { -fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #111827; }
+.h2 { -fx-font-size: 15; -fx-font-weight: bold; -fx-text-fill: #111827; }
+.muted { -fx-text-fill: #6B7280; -fx-font-size: 12; }
+.micro { -fx-text-fill: #94A3B8; -fx-font-size: 11; }
+.dot { -fx-text-fill: #CBD5E1; }
+
+/* KPI tiles */
+.kpi-tile {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 12;
+    -fx-effect: dropshadow(gaussian, #E5E7EB, 8, 0.12, 0, 2);
+    -fx-padding: 10 12 12 12;
+}
+.kpi-icon { -fx-font-size: 18; }
+.kpi-value { -fx-font-size: 22; -fx-font-weight: bold; -fx-text-fill: #0B63E5; }
+.kpi-label { -fx-text-fill: #111827; -fx-font-weight: bold; }
+.kpi-sub { -fx-text-fill: #6B7280; -fx-font-size: 12; }
+.light-btn {
+    -fx-background-color: #F3F5FA; -fx-text-fill: #1F2937;
+    -fx-background-radius: 8; -fx-padding: 6 12;
+}
+
+/* Quick access */
+.quick-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 12;
+    -fx-effect: dropshadow(gaussian, #E5E7EB, 6, 0.10, 0, 2);
+    -fx-padding: 12;
+}
+.quick-title { -fx-font-weight: bold; -fx-text-fill: #111827; }
+.primary-light { -fx-background-color: #EBF2FF; -fx-text-fill: #0B63E5; -fx-background-radius: 8; }
+
+/* Cards (notes/decks/quizzes) */
+.wide-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 12;
+    -fx-padding: 10;
+    -fx-effect: dropshadow(gaussian, #E5E7EB, 6, 0.10, 0, 2);
+}
+.card-title { -fx-font-weight: bold; -fx-text-fill: #111827; }
+.ghost-btn { -fx-background-color: #F3F4F6; -fx-text-fill: #374151; -fx-background-radius: 8; }
+
+/* Activity list */
+.activity-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 12;
+    -fx-padding: 10;
+    -fx-effect: dropshadow(gaussian, #E5E7EB, 6, 0.10, 0, 2);
+}
+.activity-row { -fx-background-color: #F8FAFC; -fx-background-radius: 10; -fx-padding: 8 10; }
+
+/* Badges */
+.badge-new { -fx-background-color: #DCFCE7; -fx-text-fill: #166534; -fx-background-radius: 999; -fx-padding: 2 8; -fx-font-size: 11; }
+.badge-updated { -fx-background-color: #E0E7FF; -fx-text-fill: #3730A3; -fx-background-radius: 999; -fx-padding: 2 8; -fx-font-size: 11; }
+.badge-alert { -fx-background-color: #FEE2E2; -fx-text-fill: #991B1B; -fx-background-radius: 999; -fx-padding: 2 8; -fx-font-size: 11; }
+.badge-completed { -fx-background-color: #E6FFFB; -fx-text-fill: #0F766E; -fx-background-radius: 999; -fx-padding: 2 8; -fx-font-size: 11; }

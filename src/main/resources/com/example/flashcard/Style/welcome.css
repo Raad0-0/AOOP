@@ -1,0 +1,42 @@
+/* Base */
+.root { -fx-background-color: #FFFFFF; }
+.main-area { -fx-padding: 24 24 28 24; }
+
+/* Top bar */
+.topbar {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E5E7EB;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 0 16;
+}
+.brand { -fx-text-fill: #6B6EF6; -fx-font-size: 18; -fx-font-weight: bold; }
+.avatar { -fx-background-color: #F3F4F6; -fx-text-fill: #374151; -fx-background-radius: 16; }
+
+/* Title */
+.title {
+    -fx-text-fill: #3F46E8;
+    -fx-font-size: 36;
+    -fx-font-weight: 800;
+}
+.subtitle { -fx-text-fill: #64748B; -fx-font-size: 14; -fx-text-alignment: center; }
+
+/* Choice cards */
+.choice-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 16;
+    -fx-effect: dropshadow(gaussian, #E6E9F5, 10, 0.18, 0, 2);
+    -fx-border-color: #EEF1F7;
+    -fx-border-radius: 16;
+}
+.choice-body { -fx-padding: 12 14 14 14; }
+.choice-title { -fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #111827; }
+.choice-desc  { -fx-text-fill: #6B7280; -fx-font-size: 13; }
+
+/* CTA button */
+.cta {
+    -fx-background-color: #6B6EF6;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 999;
+    -fx-padding: 8 20 8 20;
+}

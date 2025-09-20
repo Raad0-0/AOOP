@@ -1,0 +1,55 @@
+/* Base shells */
+.main-area { -fx-padding: 16 18 24 18; }
+.topbar { -fx-background-color: #0B63E5; -fx-padding: 0 16; }
+.brand { -fx-text-fill: white; -fx-font-size: 18; -fx-font-weight: bold; }
+.navlink, .navlink-active, .navicon, .avatar { -fx-background-color: transparent; -fx-text-fill: white; }
+.navlink-active { -fx-font-weight: bold; }
+
+.sidebar { -fx-background-color: #FFFFFF; -fx-border-color: #E5E7EB; -fx-border-width: 0 1 0 0; -fx-padding: 10 10; }
+.side-item, .side-item-active { -fx-background-radius: 8; -fx-padding: 8 10; }
+.side-item-active { -fx-background-color: #EBF2FF; }
+
+/* Header row */
+.page-title { -fx-font-size: 22; -fx-font-weight: bold; -fx-text-fill: #111827; }
+.search {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E5E7EB;
+    -fx-background-radius: 8; -fx-border-radius: 8;
+    -fx-padding: 6 10;
+}
+.primary-btn {
+    -fx-background-color: #2563EB; -fx-text-fill: white;
+    -fx-background-radius: 8; -fx-font-weight: bold; -fx-padding: 6 12;
+}
+
+/* Deck grid + scroll */
+.grid-scroll { -fx-background-color: transparent; }
+.deck-grid { -fx-padding: 2 0 6 0; }
+
+/* Deck card */
+.deck-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 12;
+    -fx-padding: 12;
+    -fx-effect: dropshadow(gaussian, #E5E7EB, 8, 0.12, 0, 2);
+}
+.deck-title { -fx-font-weight: bold; -fx-text-fill: #111827; }
+.muted { -fx-text-fill: #6B7280; -fx-font-size: 12; }
+.ghost-btn { -fx-background-color: #F3F4F6; -fx-text-fill: #1F2937; -fx-background-radius: 8; }
+
+/* Status */
+.status-active {
+    -fx-background-color: #DCFCE7; -fx-text-fill: #166534;
+    -fx-background-radius: 999; -fx-padding: 2 8; -fx-font-size: 11;
+}
+.status-idle {
+    -fx-background-color: #F1F5F9; -fx-text-fill: #475569;
+    -fx-background-radius: 999; -fx-padding: 2 8; -fx-font-size: 11;
+}
+
+.icon-image-btn {
+    -fx-background-color: transparent;
+    -fx-padding: 6 8 6 8;
+}
+.icon-image-btn:hover  { -fx-background-color: rgba(255,255,255,0.15); -fx-background-radius: 6; }
+.icon-image-btn:pressed{ -fx-background-color: rgba(255,255,255,0.25); -fx-background-radius: 6; }

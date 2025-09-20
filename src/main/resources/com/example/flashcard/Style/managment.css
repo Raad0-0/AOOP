@@ -1,0 +1,120 @@
+/* Dark theme base */
+.root { -fx-background-color: #0F172A; }               /* slate-900 */
+.topbar, .sidebar, .main-area { -fx-background-color: #0F172A; }
+.main-area { -fx-padding: 16 18 24 18; }
+
+/* Top navbar */
+.topbar {
+    -fx-border-color: #0B1222; -fx-border-width: 0 0 1 0;
+}
+.navlink, .navlink-active, .navicon, .avatar-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #CBD5E1;       /* slate-300 */
+    -fx-font-size: 12;
+}
+
+
+.navlink-active { -fx-text-fill: #60A5FA; -fx-font-weight: bold; }
+
+/* Sidebar */
+.sidebar {
+    -fx-border-color: #0B1222;
+    -fx-border-width: 0 1 0 0;
+    -fx-padding: 10 12;
+}
+.side-item, .side-item-active {
+    -fx-background-radius: 8;
+    -fx-padding: 8 10;
+    -fx-text-fill: #A5B4FC;
+}
+.side-item-active { -fx-background-color: #111827; -fx-text-fill: #60A5FA; }
+
+/* Titles and text */
+.title { -fx-text-fill: #E2E8F0; -fx-font-size: 20; -fx-font-weight: bold; }
+.kpi-title, .panel-title { -fx-text-fill: #CBD5E1; -fx-font-size: 12; }
+.kpi-value { -fx-text-fill: #F8FAFC; -fx-font-size: 26; -fx-font-weight: bold; }
+.kpi-change { -fx-text-fill: #34D399; -fx-font-size: 11; }
+
+/* KPI cards */
+.kpi {
+    -fx-background-color: #111827;                     /* slate-800 */
+    -fx-background-radius: 12;
+    -fx-padding: 12;
+    -fx-effect: dropshadow(gaussian, #0B1222, 10, 0.3, 0, 2);
+}
+
+/* Primary button */
+.primary-btn {
+    -fx-background-color: #2563EB;
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+    -fx-font-weight: bold;
+    -fx-padding: 6 12;
+}
+
+/* Users panel */
+.panel {
+    -fx-background-color: #0B1222;                     /* very dark panel */
+    -fx-background-radius: 12;
+    -fx-padding: 12;
+    -fx-effect: dropshadow(gaussian, #0B1222, 12, 0.4, 0, 2);
+}
+.search {
+    -fx-background-color: #0F172A;
+    -fx-text-fill: #E5E7EB;
+    -fx-border-color: #1F2937;
+    -fx-border-radius: 6; -fx-background-radius: 6;
+    -fx-padding: 6 10;
+}
+
+/* Table-like rows */
+.row {
+    -fx-background-color: #0F172A;
+    -fx-background-radius: 8;
+    -fx-padding: 10;
+}
+.row.header {
+    -fx-background-color: #0B1222;
+    -fx-font-weight: bold;
+}
+.col { -fx-text-fill: #E5E7EB; -fx-font-size: 12; }
+.col-user { -fx-pref-width: 220; -fx-text-fill: #E5E7EB;}
+.col-status { -fx-pref-width: 180; -fx-text-fill: #E5E7EB;}
+.col-email { -fx-pref-width: 260; -fx-text-fill: #E5E7EB;}
+.col-last { -fx-pref-width: 140; -fx-text-fill: #E5E7EB;}
+.col-actions { -fx-pref-width: 80; -fx-text-fill: #E5E7EB;}
+.row-action { -fx-background-color: transparent; -fx-text-fill: #94A3B8; }
+
+/* Status badges */
+.badge-admin     { -fx-background-color: #1E293B; -fx-text-fill: #FDE68A; -fx-background-radius: 999; -fx-padding: 2 8; -fx-font-size: 11; }
+.badge-instructor{ -fx-background-color: #1E293B; -fx-text-fill: #A5B4FC; -fx-background-radius: 999; -fx-padding: 2 8; -fx-font-size: 11; }
+.badge-student   { -fx-background-color: #1E293B; -fx-text-fill: #86EFAC; -fx-background-radius: 999; -fx-padding: 2 8; -fx-font-size: 11; }
+.badge-active    { -fx-background-color: #064E3B; -fx-text-fill: #34D399; -fx-background-radius: 999; -fx-padding: 2 8; -fx-font-size: 11; }
+.badge-pending   { -fx-background-color: #3F3F46; -fx-text-fill: #E5E7EB; -fx-background-radius: 999; -fx-padding: 2 8; -fx-font-size: 11; }
+
+/* Log line */
+.log-line {
+    -fx-background-color: #0F172A;
+    -fx-text-fill: #CBD5E1;
+    -fx-border-color: #1F2937;
+    -fx-background-radius: 8; -fx-border-radius: 8;
+}
+
+/* Buttons in nav/top */
+.navicon { -fx-background-color: transparent; -fx-text-fill: #94A3B8; }
+.avatar-btn { -fx-background-color: #111827; -fx-text-fill: #CBD5E1; -fx-background-radius: 14; }
+
+
+.sidebar .label,
+.sidebar .button { -fx-text-fill: #E5E7EB; }
+
+/* Rows */
+.side-item { -fx-background-color: transparent; -fx-background-radius: 8; -fx-padding: 8 10; }
+.side-item:hover { -fx-background-color: #111827; }
+
+/* Active row */
+.side-item-active { -fx-background-color: #1F2937; -fx-background-radius: 8; }
+.side-item-active .label { -fx-text-fill: #60A5FA; -fx-font-weight: bold; }
+
+/* Ensure nothing is dimmed */
+.sidebar .label:disabled { -fx-opacity: 1; }

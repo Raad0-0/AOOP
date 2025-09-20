@@ -1,0 +1,25 @@
+/* Backdrop + modal */
+.backdrop   { -fx-background-color: rgba(0,0,0,0.55); }
+.modal      { -fx-background-color: #1F2331; -fx-background-radius: 14; -fx-padding: 14; -fx-effect: dropshadow(gaussian,#00000077,20,0.35,0,4); }
+
+
+/* Text */
+.title { -fx-text-fill: #F3F4F6; -fx-font-weight: bold; -fx-font-size: 14; }
+.hint  { -fx-text-fill: #9CA3AF; -fx-font-size: 12; }
+.label { -fx-text-fill: #E5E7EB; -fx-font-size: 12; }
+
+/* Inputs (dark) */
+.input, .input .list-cell, .combo-box-base {
+    -fx-background-color: #0B0D14;
+    -fx-text-fill: #E5E7EB;
+    -fx-prompt-text-fill: #6B7280;
+    -fx-background-radius: 8;
+    -fx-padding: 8 10;
+    -fx-border-color: transparent;
+}
+.combo-box-base .arrow-button .arrow { -fx-background-color: #9CA3AF; }
+
+/* Buttons */
+.btn-ghost   { -fx-background-color: #0B0D14; -fx-text-fill: #E5E7EB; -fx-background-radius: 10; -fx-padding: 8 14; }
+.btn-primary { -fx-background-color: #6C6AF5; -fx-text-fill: white; -fx-background-radius: 10; -fx-font-weight: bold; -fx-padding: 8 18; }
+.icon-btn    { -fx-background-color: transparent; -fx-text-fill: #9CA3AF; }

@@ -1,0 +1,85 @@
+/* Base */
+.root { -fx-background-color: #FFFFFF; }
+.main-area { -fx-padding: 18 24 28 24; }
+
+/* Top mini bar */
+.topbar {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E5E7EB;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 0 18 0 18;
+}
+.brand-dot { -fx-text-fill: #2563EB; -fx-font-size: 20; -fx-font-weight: bold; }
+.navlink { -fx-background-color: transparent; -fx-text-fill: #6B7280; }
+.navlink-active { -fx-background-color: transparent; -fx-text-fill: #2563EB; -fx-font-weight: bold; }
+.search {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E5E7EB;
+    -fx-border-radius: 8; -fx-background-radius: 8;
+    -fx-padding: 6 10 6 10;
+}
+
+/* Header */
+.header-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 12;
+    -fx-effect: dropshadow(gaussian, #E5E7EB, 8, 0.12, 0, 2);
+    -fx-padding: 14;
+}
+.h1 { -fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #111827; }
+.muted { -fx-text-fill: #6B7280; -fx-font-size: 12; }
+
+.timer {
+    -fx-background-color: #F3F4F6;
+    -fx-background-radius: 8;
+    -fx-padding: 6 10 6 10;
+}
+.timer-text { -fx-font-weight: bold; }
+.timebar {
+    -fx-accent: #10B981;                 /* time progress color */
+    -fx-control-inner-background: #E5E7EB;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+}
+
+/* Question card */
+.question-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 12;
+    -fx-padding: 16;
+    -fx-effect: dropshadow(gaussian, #E5E7EB, 8, 0.12, 0, 2);
+}
+.question-text { -fx-font-size: 16; -fx-text-fill: #111827; -fx-font-weight: bold; }
+
+/* Options */
+.option {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 8;
+    -fx-padding: 10 12 10 12;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 8;
+    -fx-text-fill: #111827;
+}
+.option:selected {
+    -fx-border-color: #2563EB;
+    -fx-background-color: #F0F6FF;
+}
+
+/* Buttons */
+.primary-btn {
+    -fx-background-color: #2563EB;
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+    -fx-font-weight: bold;
+}
+.ghost-btn {
+    -fx-background-color: #F3F4F6;
+    -fx-text-fill: #374151;
+    -fx-background-radius: 8;
+}
+.danger-btn {
+    -fx-background-color: #EF4444;
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+    -fx-font-weight: bold;
+}

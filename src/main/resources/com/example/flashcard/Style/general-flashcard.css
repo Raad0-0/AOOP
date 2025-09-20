@@ -1,0 +1,109 @@
+/* Base */
+.root { -fx-background-color: #FFFFFF; }
+.topbar {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E5E7EB;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 0 18 0 18;
+}
+.brand-dot { -fx-text-fill: #2563EB; -fx-font-size: 20; -fx-font-weight: bold; }
+.navlink { -fx-background-color: transparent; -fx-text-fill: #6B7280; }
+.navlink-active { -fx-background-color: transparent; -fx-text-fill: #111827; -fx-font-weight: bold; }
+.search {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E5E7EB;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 6 10 6 10;
+}
+
+/* Layout */
+.main-area { -fx-padding: 18 18 24 18; }
+.section-title { -fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #111827; }
+.muted { -fx-text-fill: #6B7280; -fx-font-size: 12; }
+
+/* Buttons */
+.primary-btn {
+    -fx-background-color: #2563EB;
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+    -fx-font-weight: bold;
+    -fx-padding: 6 14 6 14;
+}
+.ghost-btn {
+    -fx-background-color: #EEF4FF;
+    -fx-text-fill: #2563EB;
+    -fx-background-radius: 8;
+    -fx-padding: 6 14 6 14;
+}
+.fab-mini {
+    -fx-background-color: #2563EB;
+    -fx-text-fill: white;
+    -fx-background-radius: 50;
+    -fx-pref-width: 34;
+    -fx-pref-height: 34;
+    -fx-font-weight: bold;
+}
+
+/* Deck list */
+.deck-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 12;
+    -fx-border-color: #E5E7EB;
+    -fx-border-radius: 12;
+    -fx-padding: 12;
+    -fx-effect: dropshadow(gaussian, #EDEFF5, 4, 0.10, 0, 1);
+}
+.deck-active { -fx-background-color: #0B63E5; -fx-text-fill: white; }
+.deck-active .deck-title, .deck-active .deck-meta { -fx-text-fill: white; }
+.deck-title { -fx-font-weight: bold; -fx-text-fill: #111827; }
+.deck-meta { -fx-text-fill: #6B7280; -fx-font-size: 12; }
+
+/* Progress */
+.progress-blue {
+    -fx-accent: #3B82F6;
+    -fx-control-inner-background: #EEF4FF;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+}
+
+
+
+/* Card viewer */
+.card-surface {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 14;
+    -fx-border-color: #E5E7EB;
+    -fx-border-radius: 14;
+    -fx-padding: 24;
+    -fx-effect: dropshadow(gaussian, #E5E7EB, 8, 0.12, 0, 2);
+}
+
+.card-surface > .vbox {
+    -fx-alignment: center;
+}
+
+.card-text {
+    -fx-font-size: 22;
+    -fx-text-fill: #111827;
+    -fx-line-spacing: 4;
+    -fx-font-weight: bold;
+    -fx-text-alignment: center;
+
+}
+.hint { -fx-text-fill: #9CA3AF; -fx-font-size: 12; }
+
+
+/* Button variants for the unified control row */
+.pill-btn {
+    -fx-background-color: #20d79ab6;
+    -fx-text-fill: #374151;
+    -fx-background-radius: 16;
+    -fx-font-weight: bold;
+    -fx-padding: 6 14 6 14;
+    -fx-border-color: #10B981;
+    -fx-border-radius: 18;
+    -fx-border-width: 2;
+}
+
+

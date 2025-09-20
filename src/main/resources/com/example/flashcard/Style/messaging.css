@@ -1,0 +1,85 @@
+/* Base */
+.root { -fx-background-color: #FFFFFF; }
+.main-area { -fx-padding: 16 16 20 16; }
+
+/* Top bar */
+.topbar { -fx-background-color: #0B63E5; -fx-padding: 0 16; }
+.brand-mark { -fx-text-fill: white; -fx-font-size: 20; -fx-font-weight: bold; }
+.navlink, .navlink-active, .navicon, .avatar-btn {
+    -fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 13;
+}
+.navlink-active { -fx-font-weight: bold; }
+
+/* Panels */
+.panel {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 12;
+    -fx-effect: dropshadow(gaussian, #E5E7EB, 8, 0.12, 0, 2);
+    -fx-padding: 12;
+}
+.panel-title { -fx-font-weight: bold; -fx-text-fill: #111827; }
+.search {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E5E7EB;
+    -fx-border-radius: 8; -fx-background-radius: 8;
+    -fx-padding: 6 10 6 10;
+}
+
+/* Conversation list */
+.conv-item, .conv-item-active {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 10;
+    -fx-padding: 10;
+    -fx-border-color: #E5E7EB;
+    -fx-border-radius: 10;
+}
+.conv-item-active { -fx-background-color: #EBF2FF; -fx-border-color: #D4E2FF; }
+.conv-title { -fx-font-weight: bold; -fx-text-fill: #111827; }
+.conv-snippet { -fx-text-fill: #6B7280; -fx-font-size: 12; }
+.circle-btn {
+    -fx-background-color: #2563EB; -fx-text-fill: white; -fx-background-radius: 999;
+    -fx-pref-width: 28; -fx-pref-height: 28; -fx-font-weight: bold;
+}
+
+/* Stream and bubbles */
+.stream { -fx-background-color: transparent; }
+.name { -fx-font-size: 12; -fx-text-fill: #64748B; }
+.timestamp, .timestamp-right { -fx-text-fill: #94A3B8; -fx-font-size: 11; }
+.timestamp-right { -fx-alignment: baseline-right; }
+
+.bubble-in {
+    -fx-background-color: #F3F4F6;
+    -fx-background-radius: 12;
+    -fx-padding: 8 10 8 10;
+    -fx-text-fill: #111827;
+    -fx-max-width: 540;
+}
+.bubble-out {
+    -fx-background-color: #0B63E5;
+    -fx-text-fill: white;
+    -fx-background-radius: 12;
+    -fx-padding: 8 10 8 10;
+    -fx-max-width: 540;
+}
+
+/* Composer */
+.composer {
+    -fx-background-color: #F8FAFC;
+    -fx-background-radius: 12;
+    -fx-padding: 8;
+}
+.icon-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #475569;
+    -fx-background-radius: 8;
+}
+.send-btn {
+    -fx-background-color: #2563EB;
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+    -fx-font-weight: bold;
+    -fx-padding: 6 12 6 12;
+}
+
+/* Misc */
+.muted { -fx-text-fill: #6B7280; -fx-font-size: 12; }

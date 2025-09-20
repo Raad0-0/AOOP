@@ -1,0 +1,50 @@
+/* Card */
+.sheet {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 16;
+    -fx-padding: 18;
+    -fx-effect: dropshadow(gaussian, #E5E7EB, 10, 0.18, 0, 3);
+}
+
+/* Text */
+.title { -fx-font-size: 22; -fx-font-weight: bold; -fx-text-fill: #111827; }
+.label { -fx-text-fill: #374151; -fx-font-size: 12; -fx-font-weight: bold; }
+
+/* Inputs */
+.input, .combo-box-base, .text-field {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E5E7EB;
+    -fx-background-radius: 10; -fx-border-radius: 10;
+    -fx-padding: 8 10;
+}
+.input-area {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E5E7EB;
+    -fx-background-radius: 12; -fx-border-radius: 12;
+    -fx-padding: 10;
+}
+
+/* Buttons */
+.btn-ghost {
+    -fx-background-color: #F3F4F6; -fx-text-fill: #374151;
+    -fx-background-radius: 10; -fx-padding: 8 14;
+}
+.btn-secondary {
+    -fx-background-color: #EEF2FF; -fx-text-fill: #4F46E5; -fx-font-weight: bold;
+    -fx-background-radius: 10; -fx-padding: 8 14;
+}
+.btn-primary {
+    -fx-background-color: #6C6AF5; -fx-text-fill: white; -fx-font-weight: bold;
+    -fx-background-radius: 10; -fx-padding: 8 16;
+}
+
+/* Toggle switch (simple) */
+.switch {
+    -fx-background-color: #E5E7EB;
+    -fx-background-radius: 999;
+    -fx-padding: 0 0 0 0;
+    -fx-min-width: 44; -fx-max-width: 44; -fx-pref-width: 44;
+    -fx-min-height: 24; -fx-max-height: 24; -fx-pref-height: 24;
+}
+.switch:selected { -fx-background-color: #6C6AF5; }
+.switch .text { -fx-opacity: 0; }  /* hide text */

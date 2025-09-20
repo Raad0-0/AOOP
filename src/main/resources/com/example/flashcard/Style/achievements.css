@@ -1,0 +1,98 @@
+/* Base */
+.root { -fx-background-color: #FFFFFF; }
+.main-area { -fx-padding: 18 18 24 18; }
+.page-title { -fx-font-size: 22; -fx-font-weight: bold; -fx-text-fill: #111827; }
+
+/* Sidebar */
+.side-bar {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #EEF0F4;
+    -fx-border-width: 0 1 0 0;
+    -fx-padding: 16 12 16 12;
+}
+.brand-left { -fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #5E5ADB; -fx-padding: 0 0 8 6; }
+.side-item, .side-item-active {
+    -fx-padding: 8 10 8 10;
+    -fx-background-radius: 10;
+    -fx-font-size: 14;
+    -fx-text-fill: #374151;
+}
+.side-item-active { -fx-background-color: #EEF0FF; -fx-text-fill: #4F46E5; }
+.mini-profile {
+    -fx-background-color: #F8FAFC;
+    -fx-background-radius: 12;
+    -fx-padding: 12;
+    -fx-effect: dropshadow(gaussian, #E5E7EB, 6, 0.15, 0, 2);
+}
+.mini-name { -fx-font-weight: bold; }
+.mini-level, .mini-hint { -fx-font-size: 11; -fx-text-fill: #6B7280; }
+
+/* Cards */
+.card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 14;
+    -fx-padding: 14;
+    -fx-effect: dropshadow(gaussian, #E5E7EB, 8, 0.12, 0, 2);
+}
+.tile {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 14;
+    -fx-padding: 12;
+    -fx-effect: dropshadow(gaussian, #E5E7EB, 6, 0.10, 0, 2);
+}
+.task-card {
+    -fx-background-color: #F6F6FF;
+    -fx-background-radius: 14;
+    -fx-padding: 14;
+    -fx-effect: dropshadow(gaussian, #E5E7EB, 6, 0.12, 0, 2);
+}
+
+/* Text styles */
+.h2 { -fx-font-size: 16; -fx-font-weight: bold; }
+.h3 { -fx-font-size: 15; -fx-font-weight: bold; }
+.muted { -fx-text-fill: #6B7280; }
+.tiny { -fx-text-fill: #9CA3AF; -fx-font-size: 11; }
+.link { -fx-text-fill: #4F46E5; -fx-font-size: 12; }
+.rank { -fx-font-weight: bold; -fx-text-fill: #6B7280; }
+.xp-right { -fx-text-fill: #6B7280; }
+.xp-value { -fx-text-fill: #5E5ADB; -fx-font-size: 24; -fx-font-weight: bold; }
+
+/* Tiles */
+.tile-icon { -fx-font-size: 18; }
+.tile-title { -fx-font-weight: bold; -fx-text-fill: #111827; }
+
+/* Buttons */
+.primary-btn {
+    -fx-background-color: #5E5ADB;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+}
+.outline-btn {
+    -fx-background-color: transparent;
+    -fx-border-color: #4F46E5;
+    -fx-border-radius: 10;
+    -fx-text-fill: #4F46E5;
+    -fx-padding: 6 14 6 14;
+}
+
+/* Progress */
+.progress-purple {
+    -fx-accent: #5E5ADB;
+    -fx-control-inner-background: #EEF0FF;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+}
+.progress-blue {
+    -fx-accent: #3B82F6;
+    -fx-control-inner-background: #EAF2FF;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+}
+
+/* Rewards */
+.reward-row {
+    -fx-background-color: #F9FAFB;
+    -fx-background-radius: 12;
+    -fx-padding: 10;
+}
