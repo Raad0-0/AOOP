@@ -31,6 +31,23 @@ build/
 !**/src/main/**/build/
 !**/src/test/**/build/
 
+# Maven build
+/target/
+*.class
+
+
+# Node modules (if ever sync both projects)
+node_modules/
+
+# Logs
+*.log
+
+# Environment variables
+.env
+
+# OS-specific files
+Thumbs.db
+
 ### VS Code ###
 .vscode/
 

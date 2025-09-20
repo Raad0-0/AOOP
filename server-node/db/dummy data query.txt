@@ -1,0 +1,145 @@
+-- Assumes your ENUMs and tables already exist as provided
+
+-- USERS (6 total; 2 Guardians, 2 Students, 2 Kids)
+-- bcryptjs(10) hash placeholder below corresponds to Password123! (replace with your actual hash)
+-- Example shared hash: $2b$10$Wy2VRrxV03XlnvqEZo0m4Oe9HXowAqeKwtnADs9T35MZ84pYWKH86
+-- To be safe, replace all occurrences with a real hash you generate with bcryptjs(10).
+INSERT INTO users (user_id, name, email, password_hash, role, guardian_id, grade, created_at, updated_at) VALUES
+(1, 'Ava Carter', 'ava.guardian@example.com', '$2b$10$Wy2VRrxV03XlnvqEZo0m4Oe9HXowAqeKwtnADs9T35MZ84pYWKH86', 'Guardian', 1, 'N/A', '2025-09-01 09:00:00+00', '2025-09-01 09:00:00+00');  -- password: Password123!
+INSERT INTO users (user_id, name, email, password_hash, role, guardian_id, grade, created_at, updated_at) VALUES
+(2, 'Rahim Khan', 'rahim.guardian@example.com', '$2b$10$Wy2VRrxV03XlnvqEZo0m4Oe9HXowAqeKwtnADs9T35MZ84pYWKH86', 'Guardian', 2, 'N/A', '2025-09-01 09:05:00+00', '2025-09-01 09:05:00+00');  -- password: Password123!
+INSERT INTO users (user_id, name, email, password_hash, role, guardian_id, grade, created_at, updated_at) VALUES
+(3, 'Elena Park', 'elena.student@example.com', '$2b$10$Wy2VRrxV03XlnvqEZo0m4Oe9HXowAqeKwtnADs9T35MZ84pYWKH86', 'Student', 3, 'Grade-8', '2025-09-02 10:00:00+00', '2025-09-02 10:00:00+00');  -- password: Password123!
+INSERT INTO users (user_id, name, email, password_hash, role, guardian_id, grade, created_at, updated_at) VALUES
+(4, 'Michael Zhou', 'michael.student@example.com', '$2b$10$Wy2VRrxV03XlnvqEZo0m4Oe9HXowAqeKwtnADs9T35MZ84pYWKH86', 'Student', 4, 'Grade-9', '2025-09-02 10:10:00+00', '2025-09-02 10:10:00+00');  -- password: Password123!
+INSERT INTO users (user_id, name, email, password_hash, role, guardian_id, grade, created_at, updated_at) VALUES
+(5, 'Lucy Carter', 'lucy.kid@example.com', '$2b$10$Wy2VRrxV03XlnvqEZo0m4Oe9HXowAqeKwtnADs9T35MZ84pYWKH86', 'kid', 1, 'Grade-3', '2025-09-03 08:00:00+00', '2025-09-03 08:00:00+00');  -- password: Password123!
+INSERT INTO users (user_id, name, email, password_hash, role, guardian_id, grade, created_at, updated_at) VALUES
+(6, 'Omar Khan', 'omar.kid@example.com', '$2b$10$Wy2VRrxV03XlnvqEZo0m4Oe9HXowAqeKwtnADs9T35MZ84pYWKH86', 'kid', 2, 'Grade-4', '2025-09-03 08:05:00+00', '2025-09-03 08:05:00+00');  -- password: Password123!
+
+-- FLASHCARDS (16 total: 8 kids, 8 general_users; no NULLs; CHECK satisfied)
+INSERT INTO flashcards (flashcard_id, creator_id, audience, question, question_media_url, answer, answer_media_url, is_shared, created_at, updated_at) VALUES
+(1, 3, 'kids', '2 + 3 = ?', 'https://cdn.example.com/q/math-2-3.png', '5', 'https://cdn.example.com/a/5.png', true, '2025-09-04 09:00:00+00', '2025-09-04 09:00:00+00'),
+(2, 3, 'kids', 'Spell "CAT"', 'https://cdn.example.com/q/cat.png', 'C-A-T', 'https://cdn.example.com/a/cat-letters.png', false, '2025-09-04 09:02:00+00', '2025-09-04 09:02:00+00'),
+(3, 4, 'kids', 'Identify the fruit', 'https://cdn.example.com/q/apple.png', 'Apple', 'https://cdn.example.com/a/apple-word.png', true, '2025-09-04 09:04:00+00', '2025-09-04 09:04:00+00'),
+(4, 1, 'kids', 'What color is the sky?', 'https://cdn.example.com/q/sky.png', 'Blue', 'https://cdn.example.com/a/blue.png', false, '2025-09-04 09:06:00+00', '2025-09-04 09:06:00+00'),
+(5, 1, 'kids', 'Name the animal', 'https://cdn.example.com/q/dog.jpg', 'Dog', 'https://cdn.example.com/a/dog-word.png', true, '2025-09-04 09:08:00+00', '2025-09-04 09:08:00+00'),
+(6, 2, 'kids', '3 + 4 = ?', 'https://cdn.example.com/q/math-3-4.png', '7', 'https://cdn.example.com/a/7.png', true, '2025-09-04 09:10:00+00', '2025-09-04 09:10:00+00'),
+(7, 4, 'kids', 'Which one is a fruit?', 'https://cdn.example.com/q/fruit-options.png', 'Banana', 'https://cdn.example.com/a/banana.png', false, '2025-09-04 09:12:00+00', '2025-09-04 09:12:00+00'),
+(8, 3, 'kids', 'Name the shape', 'https://cdn.example.com/q/triangle.png', 'Triangle', 'https://cdn.example.com/a/triangle-word.png', true, '2025-09-04 09:14:00+00', '2025-09-04 09:14:00+00');
+
+INSERT INTO flashcards (flashcard_id, creator_id, audience, question, question_media_url, answer, answer_media_url, is_shared, created_at, updated_at) VALUES
+(9, 3, 'general_users', 'Capital of France?', 'https://cdn.example.com/q/paris.png', 'Paris', 'https://cdn.example.com/a/paris.png', true, '2025-09-04 10:00:00+00', '2025-09-04 10:00:00+00'),
+(10, 4, 'general_users', 'HTTP status for Not Found?', 'https://cdn.example.com/q/http-404.png', '404', 'https://cdn.example.com/a/404.png', true, '2025-09-04 10:02:00+00', '2025-09-04 10:02:00+00'),
+(11, 1, 'general_users', 'Explain the water cycle', 'https://cdn.example.com/q/water-cycle.png', 'Evaporation, condensation, precipitation', 'https://cdn.example.com/a/water-cycle-steps.png', false, '2025-09-04 10:04:00+00', '2025-09-04 10:04:00+00'),
+(12, 2, 'general_users', 'Solve: 12 × 8', 'https://cdn.example.com/q/multiply-12-8.png', '96', 'https://cdn.example.com/a/96.png', true, '2025-09-04 10:06:00+00', '2025-09-04 10:06:00+00'),
+(13, 3, 'general_users', 'Year of the Moon landing?', 'https://cdn.example.com/q/moon-landing.png', '1969', 'https://cdn.example.com/a/1969.png', false, '2025-09-04 10:08:00+00', '2025-09-04 10:08:00+00'),
+(14, 4, 'general_users', 'What does DNA stand for?', 'https://cdn.example.com/q/dna.png', 'Deoxyribonucleic acid', 'https://cdn.example.com/a/dna-full.png', true, '2025-09-04 10:10:00+00', '2025-09-04 10:10:00+00'),
+(15, 1, 'general_users', 'Largest ocean?', 'https://cdn.example.com/q/pacific.png', 'Pacific', 'https://cdn.example.com/a/pacific.png', true, '2025-09-04 10:12:00+00', '2025-09-04 10:12:00+00'),
+(16, 2, 'general_users', 'State Ohm’s Law', 'https://cdn.example.com/q/ohms-law.png', 'V = I × R', 'https://cdn.example.com/a/ohms-law.png', false, '2025-09-04 10:14:00+00', '2025-09-04 10:14:00+00');
+
+-- NOTES (8 rows; no NULLs)
+INSERT INTO notes (note_id, creator_id, text_content, media_url, visibility, created_at, updated_at) VALUES
+(1, 3, 'Study schedule for week 1', 'https://cdn.example.com/note/schedule-w1.png', 'private', '2025-09-05 07:00:00+00', '2025-09-05 07:00:00+00'),
+(2, 4, 'Algebra reminders: distribute carefully', 'https://cdn.example.com/note/algebra-reminders.png', 'shared', '2025-09-05 07:05:00+00', '2025-09-05 07:05:00+00'),
+(3, 1, 'Reading list attached', 'https://cdn.example.com/note/reading-list.pdf', 'shared', '2025-09-05 07:10:00+00', '2025-09-05 07:10:00+00'),
+(4, 2, 'PTA meeting notes', 'https://cdn.example.com/note/pta-notes.pdf', 'private', '2025-09-05 07:12:00+00', '2025-09-05 07:12:00+00'),
+(5, 5, 'Spelling words to practice', 'https://cdn.example.com/note/spelling-list.png', 'private', '2025-09-05 07:14:00+00', '2025-09-05 07:14:00+00'),
+(6, 6, 'Science fair ideas', 'https://cdn.example.com/note/science-fair-ideas.png', 'private', '2025-09-05 07:16:00+00', '2025-09-05 07:16:00+00'),
+(7, 3, 'Flashcard topics to create', 'https://cdn.example.com/note/flashcard-topics.png', 'shared', '2025-09-05 07:18:00+00', '2025-09-05 07:18:00+00'),
+(8, 4, 'Quiz outline draft', 'https://cdn.example.com/note/quiz-outline.pdf', 'private', '2025-09-05 07:20:00+00', '2025-09-05 07:20:00+00');
+
+-- QUIZZES (8 rows; non-empty descriptions)
+INSERT INTO quizzes (quiz_id, creator_id, title, description, created_at, updated_at) VALUES
+(1, 3, 'Basic Math Quiz', 'Addition and subtraction practice set', '2025-09-06 09:00:00+00', '2025-09-06 09:00:00+00'),
+(2, 4, 'General Knowledge', 'Mixed topics trivia for all levels', '2025-09-06 09:05:00+00', '2025-09-06 09:05:00+00'),
+(3, 1, 'Science Basics', 'Introductory science concepts and terms', '2025-09-06 09:10:00+00', '2025-09-06 09:10:00+00'),
+(4, 2, 'Geography Essentials', 'Countries, capitals, and landmarks', '2025-09-06 09:15:00+00', '2025-09-06 09:15:00+00'),
+(5, 3, 'Algebra I', 'Linear equations and factoring practice', '2025-09-06 09:20:00+00', '2025-09-06 09:20:00+00'),
+(6, 4, 'History Highlights', 'Key events and historical figures', '2025-09-06 09:25:00+00', '2025-09-06 09:25:00+00'),
+(7, 1, 'Reading Comprehension', 'Main idea, synonyms, antonyms', '2025-09-06 09:30:00+00', '2025-09-06 09:30:00+00'),
+(8, 2, 'Physics Fundamentals', 'Forces, laws, and units', '2025-09-06 09:35:00+00', '2025-09-06 09:35:00+00');
+
+-- QUIZ QUESTIONS (5 per quiz = 40)
+INSERT INTO quiz_questions (question_id, quiz_id, question, question_media_url, answer, answer_media_url, created_at, updated_at) VALUES
+(1, 1, '5 + 7 = ?', 'https://cdn.example.com/q/5-7.png', '12', 'https://cdn.example.com/a/12.png', '2025-09-06 10:00:00+00', '2025-09-06 10:00:00+00'),
+(2, 1, '15 - 9 = ?', 'https://cdn.example.com/q/15-9.png', '6', 'https://cdn.example.com/a/6.png', '2025-09-06 10:01:00+00', '2025-09-06 10:01:00+00'),
+(3, 1, '8 + 12 = ?', 'https://cdn.example.com/q/8-12.png', '20', 'https://cdn.example.com/a/20.png', '2025-09-06 10:02:00+00', '2025-09-06 10:02:00+00'),
+(4, 1, '30 - 17 = ?', 'https://cdn.example.com/q/30-17.png', '13', 'https://cdn.example.com/a/13.png', '2025-09-06 10:03:00+00', '2025-09-06 10:03:00+00'),
+(5, 1, 'Read the number line', 'https://cdn.example.com/q/numberline.png', 'See highlighted step', 'https://cdn.example.com/a/numberline-answer.png', '2025-09-06 10:04:00+00', '2025-09-06 10:04:00+00'),
+(6, 2, 'Largest planet?', 'https://cdn.example.com/q/jupiter.png', 'Jupiter', 'https://cdn.example.com/a/jupiter.png', '2025-09-06 10:05:00+00', '2025-09-06 10:05:00+00'),
+(7, 2, 'Author of "1984"?', 'https://cdn.example.com/q/1984.png', 'George Orwell', 'https://cdn.example.com/a/orwell.png', '2025-09-06 10:06:00+00', '2025-09-06 10:06:00+00'),
+(8, 2, 'Flag shown belongs to?', 'https://cdn.example.com/q/flag-japan.png', 'Japan', 'https://cdn.example.com/a/japan.png', '2025-09-06 10:07:00+00', '2025-09-06 10:07:00+00'),
+(9, 2, 'Chemical symbol for Gold?', 'https://cdn.example.com/q/au.png', 'Au', 'https://cdn.example.com/a/au.png', '2025-09-06 10:08:00+00', '2025-09-06 10:08:00+00'),
+(10, 2, 'Fastest land animal?', 'https://cdn.example.com/q/cheetah.png', 'Cheetah', 'https://cdn.example.com/a/cheetah.png', '2025-09-06 10:09:00+00', '2025-09-06 10:09:00+00'),
+(11, 3, 'State of matter of ice?', 'https://cdn.example.com/q/ice.png', 'Solid', 'https://cdn.example.com/a/solid.png', '2025-09-06 10:10:00+00', '2025-09-06 10:10:00+00'),
+(12, 3, 'Red Planet?', 'https://cdn.example.com/q/mars.png', 'Mars', 'https://cdn.example.com/a/mars.png', '2025-09-06 10:11:00+00', '2025-09-06 10:11:00+00'),
+(13, 3, 'Identify the cell type', 'https://cdn.example.com/q/plant-cell.png', 'Plant cell', 'https://cdn.example.com/a/plant-cell.png', '2025-09-06 10:12:00+00', '2025-09-06 10:12:00+00'),
+(14, 3, 'Primary gas in air?', 'https://cdn.example.com/q/nitrogen.png', 'Nitrogen', 'https://cdn.example.com/a/nitrogen.png', '2025-09-06 10:13:00+00', '2025-09-06 10:13:00+00'),
+(15, 3, 'Boiling point of water (°C)?', 'https://cdn.example.com/q/100c.png', '100', 'https://cdn.example.com/a/100c.png', '2025-09-06 10:14:00+00', '2025-09-06 10:14:00+00'),
+(16, 4, 'Capital of Canada?', 'https://cdn.example.com/q/ottawa.png', 'Ottawa', 'https://cdn.example.com/a/ottawa.png', '2025-09-06 10:15:00+00', '2025-09-06 10:15:00+00'),
+(17, 4, 'Sahara Desert continent?', 'https://cdn.example.com/q/sahara.png', 'Africa', 'https://cdn.example.com/a/africa.png', '2025-09-06 10:16:00+00', '2025-09-06 10:16:00+00'),
+(18, 4, 'Sydney is in which country?', 'https://cdn.example.com/q/sydney.png', 'Australia', 'https://cdn.example.com/a/australia.png', '2025-09-06 10:17:00+00', '2025-09-06 10:17:00+00'),
+(19, 4, 'Longest river shown?', 'https://cdn.example.com/q/map-rivers.png', 'Nile', 'https://cdn.example.com/a/nile.png', '2025-09-06 10:18:00+00', '2025-09-06 10:18:00+00'),
+(20, 4, 'Highest mountain?', 'https://cdn.example.com/q/everest.png', 'Everest', 'https://cdn.example.com/a/everest.png', '2025-09-06 10:19:00+00', '2025-09-06 10:19:00+00'),
+(21, 5, 'Solve: 2x + 6 = 14', 'https://cdn.example.com/q/2x6-14.png', 'x = 4', 'https://cdn.example.com/a/x4.png', '2025-09-06 10:20:00+00', '2025-09-06 10:20:00+00'),
+(22, 5, 'Distribute: 3(a + 4)', 'https://cdn.example.com/q/3a4.png', '3a + 12', 'https://cdn.example.com/a/3a12.png', '2025-09-06 10:21:00+00', '2025-09-06 10:21:00+00'),
+(23, 5, 'Find slope from graph', 'https://cdn.example.com/q/graph-line.png', 'Slope = 2', 'https://cdn.example.com/a/slope-2.png', '2025-09-06 10:22:00+00', '2025-09-06 10:22:00+00'),
+(24, 5, 'Factor: x^2 - 9', 'https://cdn.example.com/q/x2-9.png', '(x - 3)(x + 3)', 'https://cdn.example.com/a/factored.png', '2025-09-06 10:23:00+00', '2025-09-06 10:23:00+00'),
+(25, 5, 'Solve: 5x = 35', 'https://cdn.example.com/q/5x-35.png', 'x = 7', 'https://cdn.example.com/a/x7.png', '2025-09-06 10:24:00+00', '2025-09-06 10:24:00+00'),
+(26, 6, 'Year WW2 ended?', 'https://cdn.example.com/q/1945.png', '1945', 'https://cdn.example.com/a/1945.png', '2025-09-06 10:25:00+00', '2025-09-06 10:25:00+00'),
+(27, 6, 'First US President?', 'https://cdn.example.com/q/washington.png', 'George Washington', 'https://cdn.example.com/a/washington.png', '2025-09-06 10:26:00+00', '2025-09-06 10:26:00+00'),
+(28, 6, 'Magna Carta signed in?', 'https://cdn.example.com/q/1215.png', '1215', 'https://cdn.example.com/a/1215.png', '2025-09-06 10:27:00+00', '2025-09-06 10:27:00+00'),
+(29, 6, 'Identify the city shown', 'https://cdn.example.com/q/rome-colosseum.png', 'Rome', 'https://cdn.example.com/a/rome.png', '2025-09-06 10:28:00+00', '2025-09-06 10:28:00+00'),
+(30, 6, 'Who discovered penicillin?', 'https://cdn.example.com/q/penicillin.png', 'Alexander Fleming', 'https://cdn.example.com/a/fleming.png', '2025-09-06 10:29:00+00', '2025-09-06 10:29:00+00'),
+(31, 7, 'Main idea identifies what?', 'https://cdn.example.com/q/main-idea.png', 'Central point of a passage', 'https://cdn.example.com/a/main-idea.png', '2025-09-06 10:30:00+00', '2025-09-06 10:30:00+00'),
+(32, 7, 'Synonym of "happy"?', 'https://cdn.example.com/q/happy.png', 'Joyful', 'https://cdn.example.com/a/joyful.png', '2025-09-06 10:31:00+00', '2025-09-06 10:31:00+00'),
+(33, 7, 'Author’s purpose here?', 'https://cdn.example.com/q/passage.png', 'Inform', 'https://cdn.example.com/a/inform.png', '2025-09-06 10:32:00+00', '2025-09-06 10:32:00+00'),
+(34, 7, 'Antonym of "difficult"?', 'https://cdn.example.com/q/difficult.png', 'Easy', 'https://cdn.example.com/a/easy.png', '2025-09-06 10:33:00+00', '2025-09-06 10:33:00+00'),
+(35, 7, 'What is a noun?', 'https://cdn.example.com/q/noun.png', 'A person, place, or thing', 'https://cdn.example.com/a/noun.png', '2025-09-06 10:34:00+00', '2025-09-06 10:34:00+00'),
+(36, 8, 'Unit of force?', 'https://cdn.example.com/q/newton.png', 'Newton', 'https://cdn.example.com/a/newton.png', '2025-09-06 10:35:00+00', '2025-09-06 10:35:00+00'),
+(37, 8, 'Gravity acceleration (approx)?', 'https://cdn.example.com/q/9-8.png', '9.8 m/s^2', 'https://cdn.example.com/a/9-8.png', '2025-09-06 10:36:00+00', '2025-09-06 10:36:00+00'),
+(38, 8, 'Free-body diagram result?', 'https://cdn.example.com/q/free-body.png', 'Sum of forces = 0 at equilibrium', 'https://cdn.example.com/a/equilibrium.png', '2025-09-06 10:37:00+00', '2025-09-06 10:37:00+00'),
+(39, 8, 'F = m × a is called?', 'https://cdn.example.com/q/second-law.png', 'Newton''s Second Law', 'https://cdn.example.com/a/second-law.png', '2025-09-06 10:38:00+00', '2025-09-06 10:38:00+00'),
+(40, 8, 'Unit of energy?', 'https://cdn.example.com/q/joule.png', 'Joule', 'https://cdn.example.com/a/joule.png', '2025-09-06 10:39:00+00', '2025-09-06 10:39:00+00');
+
+-- CONVERSATIONS (5)
+INSERT INTO conversations (conversation_id, title, created_at) VALUES
+(1, 'Homework chat', '2025-09-07 08:00:00+00'),
+(2, 'PTA planning', '2025-09-07 08:05:00+00'),
+(3, 'Science help', '2025-09-07 08:10:00+00'),
+(4, 'General updates', '2025-09-07 08:15:00+00'),
+(5, 'Quiz coordination', '2025-09-07 08:20:00+00');
+
+-- PARTICIPANTS
+INSERT INTO conversation_participants (conversation_id, user_id) VALUES
+(1, 3), (1, 4), (1, 5),
+(2, 1), (2, 2),
+(3, 3), (3, 6),
+(4, 1), (4, 3), (4, 4), (4, 5),
+(5, 4), (5, 1);
+
+-- MESSAGES (no NULL read_at for your preference)
+INSERT INTO messages (message_id, conversation_id, sender_id, message_text, sent_at, read_at) VALUES
+(1, 1, 3, 'Let''s review math tonight.', '2025-09-07 09:00:00+00', '2025-09-07 09:20:00+00'),
+(2, 1, 4, 'I can help after 7pm.', '2025-09-07 09:02:00+00', '2025-09-07 10:00:00+00'),
+(3, 2, 1, 'PTA agenda draft attached.', '2025-09-07 09:05:00+00', '2025-09-07 09:30:00+00'),
+(4, 3, 6, 'Need help with science project.', '2025-09-07 09:10:00+00', '2025-09-07 09:30:00+00'),
+(5, 4, 5, 'Finished reading assignment.', '2025-09-07 09:15:00+00', '2025-09-07 09:40:00+00'),
+(6, 5, 4, 'Quiz goes live tomorrow.', '2025-09-07 09:20:00+00', '2025-09-07 09:45:00+00');
+
+-- ACHIEVEMENTS (5)
+INSERT INTO achievements (achievement_id, user_id, type, description, earned_at) VALUES
+(1, 5, 'Streak', 'Completed practice 5 days in a row', '2025-09-08 08:00:00+00'),
+(2, 6, 'High Score', 'Top score in Science Basics', '2025-09-08 08:05:00+00'),
+(3, 3, 'Creator', 'Published 10 flashcards', '2025-09-08 08:10:00+00'),
+(4, 4, 'Quiz Master', 'Created 5 quizzes', '2025-09-08 08:15:00+00'),
+(5, 1, 'Mentor', 'Helped two learners', '2025-09-08 08:20:00+00');
+
+-- LEARNING PROGRESS (5)
+INSERT INTO learning_progress (progress_id, user_id, activity_type, activity_date, score, details) VALUES
+(1, 5, 'flashcard_practice', '2025-09-09', 85, '10 cards, 2 mistakes'),
+(2, 6, 'quiz_attempt', '2025-09-09', 92, 'Science Basics quiz'),
+(3, 3, 'content_creation', '2025-09-09', 100, 'Added 3 new flashcards'),
+(4, 4, 'quiz_creation', '2025-09-09', 100, 'Drafted Algebra I quiz'),
+(5, 5, 'note_review', '2025-09-09', 100, 'Reviewed study schedule fully');

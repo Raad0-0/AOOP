@@ -1,0 +1,123 @@
+/* ---------- Base Layout ---------- */
+.root {
+    -fx-background-color: #FFFFFF;
+}
+
+/* Top Navigation Bar */
+.topbar {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #EEEEEE;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 0 24 0 24;
+}
+
+.brand {
+    -fx-text-fill: #EA7A2F;
+    -fx-font-size: 20;
+    -fx-font-weight: bold;
+}
+
+.navlink {
+    -fx-background-color: transparent;
+    -fx-text-fill: #6B7280;
+    -fx-font-size: 14;
+    -fx-padding: 6 10 6 10;
+}
+
+.navlink:hover {
+    -fx-text-fill: #111827;
+}
+
+/* Avatar ImageView */
+.avatar-img {
+    -fx-fit-width: 32;
+    -fx-fit-height: 32;
+    -fx-smooth: true;
+    -fx-opacity: 1.0;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 6, 0.2, 0, 1);
+}
+
+/* ---------- Page Title ---------- */
+.page-title {
+    -fx-text-fill: #EA7A2F;
+    -fx-font-size: 32;
+    -fx-font-weight: bold;
+}
+
+/* ---------- Flashcard Canvas ---------- */
+.flashcard {
+    -fx-background-color: #FFF7F0;
+    -fx-background-radius: 18;
+    -fx-border-color: #F2C3A3;
+    -fx-border-radius: 18;
+    -fx-border-width: 3;
+}
+
+.card-answer {
+    -fx-font-size: 18;
+    -fx-text-fill: #374151;
+    -fx-alignment: center;
+    -fx-padding: 6 0 0 0;
+}
+
+/* ---------- Control Buttons ---------- */
+.primary-btn {
+    -fx-background-color: #3B82F6;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-padding: 8 16 8 16;
+}
+
+.ghost-btn {
+    -fx-background-color: #E5EFFD;
+    -fx-text-fill: #3B82F6;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-padding: 8 16 8 16;
+}
+
+.accent-btn {
+    -fx-background-color: #F59E0B;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-padding: 8 16 8 16;
+}
+
+.chip-btn {
+    -fx-background-color: #F3F4F6;
+    -fx-text-fill: #374151;
+    -fx-background-radius: 10;
+    -fx-padding: 8 16 8 16;
+}
+
+/* ---------- Stats Cards ---------- */
+.stat-card {
+    -fx-background-color: #F8FAFC;
+    -fx-background-radius: 14;
+    -fx-effect: dropshadow(gaussian, #E5E7EB, 6, 0.15, 0, 2);
+}
+
+.stat-title {
+    -fx-text-fill: #6B7280;
+    -fx-font-size: 12;
+}
+
+.stat-big {
+    -fx-text-fill: #111827;
+    -fx-font-size: 32;
+    -fx-font-weight: bold;
+}
+
+.stat-small {
+    -fx-text-fill: #6B7280;
+    -fx-font-size: 14;
+}
+
+.progress {
+    -fx-accent: #EA7A2F;
+    -fx-control-inner-background: #1961f0;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+}

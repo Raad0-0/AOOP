@@ -1,0 +1,89 @@
+/* Global */
+.root {
+    -fx-background-color: #FFFFFF;
+}
+
+/* Top Navigation Bar */
+.topbar {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E5E7EB;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 0 32 0 32;
+}
+.brand {
+    -fx-text-fill: #1a1a1a;
+    -fx-font-size: 22;
+    -fx-font-weight: bold;
+}
+.navlink, .navlink-active {
+    -fx-background-color: transparent;
+    -fx-text-fill: #6B7280;
+    -fx-font-size: 15;
+    -fx-font-weight: normal;
+    -fx-padding: 8 12 8 12;
+}
+.navlink-active {
+    -fx-text-fill: #6366F1;
+    -fx-font-weight: bold;
+    -fx-underline: true;
+}
+.avatar-img {
+    -fx-fit-width: 32;
+    -fx-fit-height: 32;
+    -fx-smooth: true;
+    -fx-opacity: 1.0;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 6, 0.2, 0, 1);
+}
+
+/* Hero Card */
+.subject-hero {
+    -fx-background-color: #F3F6FF;
+    -fx-background-radius: 26;
+    -fx-padding: 18 36 18 36;
+}
+.hero-title {
+    -fx-font-size: 30;
+    -fx-font-weight: bold;
+    -fx-text-fill: #232659;
+}
+.hero-desc {
+    -fx-font-size: 15;
+    -fx-text-fill: #545B80;
+}
+
+/* Section Title */
+.section-title {
+    -fx-font-size: 26;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1E293B;
+    -fx-padding: 20 0 16 0;
+}
+
+/* Subject Cards */
+.subject-card {
+    -fx-background-color: #F8FAFC;
+    -fx-background-radius: 20;
+    -fx-border-color: #E5E7EB;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, #EAEDF6, 3, 0.11, 0, 2);
+}
+.subject-icon {
+    -fx-fit-width: 40;
+    -fx-fit-height: 40;
+    -fx-smooth: true;
+    -fx-effect: dropshadow(gaussian, #A9ADC1, 2, 0.1, 0, 1);
+    -fx-padding: 0 0 6 0;
+}
+.subject-label {
+    -fx-font-size: 17;
+    -fx-font-weight: bold;
+    -fx-text-fill: #232659;
+}
+
+/* Footer */
+.hbox {
+    -fx-background-color: #FFFFFF;
+    -fx-padding: 14 32 14 32;
+    -fx-font-size: 13;
+    -fx-text-fill: #7B7D8B;
+}

@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane
+        xmlns="http://javafx.com/javafx/17.0.2"
+        xmlns:fx="http://javafx.com/fxml/1"
+        stylesheets="@Style/messaging.css">
+
+    <!-- Top blue navbar -->
+    <top>
+        <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="16.0" prefHeight="54.0">
+            <Label text="✱" styleClass="brand-mark"/>
+            <Button text="Dashboard" styleClass="navlink"/>
+            <Button text="Flashcards" styleClass="navlink"/>
+            <Button text="Quizzes" styleClass="navlink"/>
+            <Button text="Messaging" styleClass="navlink-active"/>
+            <Button text="User Management" styleClass="navlink"/>
+            <Button text="Settings" styleClass="navlink"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="🔍" styleClass="navicon"/>
+            <Button text="🔔" styleClass="navicon"/>
+            <Button text="☺" styleClass="avatar-btn"/>
+        </HBox>
+    </top>
+
+    <!-- Main split: conversations list + chat pane -->
+    <center>
+        <HBox spacing="16.0" styleClass="main-area">
+
+            <!-- Left: conversation list -->
+            <VBox styleClass="panel" prefWidth="300.0" spacing="10.0">
+                <HBox alignment="CENTER_LEFT" spacing="8.0">
+                    <Label text="Conversations" styleClass="panel-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="+" styleClass="circle-btn"/>
+                </HBox>
+
+                <TextField promptText="Search" styleClass="search"/>
+
+                <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED">
+                    <VBox spacing="8.0" prefWidth="280.0">
+                        <!-- Conversation items -->
+                        <VBox styleClass="conv-item-active" spacing="2.0">
+                            <Label text="Module 3 Collaboration" styleClass="conv-title"/>
+                            <Label text="Thanks, Bob! I appreciate everyone’s..." styleClass="conv-snippet"/>
+                        </VBox>
+
+                        <VBox styleClass="conv-item" spacing="2.0">
+                            <Label text="Java Fundamentals" styleClass="conv-title"/>
+                            <Label text="Don’t forget the upcoming lecture on..." styleClass="conv-snippet"/>
+                        </VBox>
+
+                        <VBox styleClass="conv-item" spacing="2.0">
+                            <Label text="Project Alpha Team" styleClass="conv-title"/>
+                            <Label text="Meeting rescheduled to 2 PM." styleClass="conv-snippet"/>
+                        </VBox>
+
+                        <VBox styleClass="conv-item" spacing="2.0">
+                            <Label text="Data Structures Group" styleClass="conv-title"/>
+                            <Label text="Who wants to pair on the binary tree" styleClass="conv-snippet"/>
+                        </VBox>
+                    </VBox>
+                </ScrollPane>
+            </VBox>
+
+            <!-- Right: chat area -->
+            <VBox styleClass="panel" HBox.hgrow="ALWAYS" spacing="10.0">
+
+                <!-- Chat header -->
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <Label text="Module 3 Collaboration" styleClass="panel-title"/>
+                    <Label text="• 8 Participants" styleClass="muted"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="🔎" styleClass="icon-btn"/>
+                    <Button text="📄" styleClass="icon-btn"/>
+                    <Button text="🔔" styleClass="icon-btn"/>
+                    <Button text="⋮" styleClass="icon-btn"/>
+                </HBox>
+
+                <!-- Messages stream -->
+                <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" styleClass="stream">
+                    <VBox spacing="8.0" prefWidth="720.0">
+
+                        <!-- Incoming bubble -->
+                        <HBox alignment="TOP_LEFT" spacing="8.0">
+                            <ImageView fitWidth="28.0" fitHeight="28.0" preserveRatio="true"/>
+                            <VBox spacing="3.0">
+                                <Label text="Alice" styleClass="name"/>
+                                <Label text="Hey everyone, has anyone started working on the quiz questions for Module 3?"
+                                       wrapText="true" styleClass="bubble-in"/>
+                                <Label text="10:00 AM" styleClass="timestamp"/>
+                            </VBox>
+                        </HBox>
+
+                        <!-- Incoming bubble -->
+                        <HBox alignment="TOP_LEFT" spacing="8.0">
+                            <ImageView fitWidth="28.0" fitHeight="28.0" preserveRatio="true"/>
+                            <VBox spacing="3.0">
+                                <Label text="Bob" styleClass="name"/>
+                                <Label text="I have focused on the first half of the module. Thinking of creating some true/false questions."
+                                       wrapText="true" styleClass="bubble-in"/>
+                                <Label text="10:02 AM" styleClass="timestamp"/>
+                            </VBox>
+                        </HBox>
+
+                        <!-- Outgoing bubble -->
+                        <HBox alignment="TOP_RIGHT" spacing="8.0">
+                            <VBox spacing="3.0" alignment="TOP_RIGHT">
+                                <Label text="Great! I can take the second half and focus on multiple choice. What about the flashcards?"
+                                       wrapText="true" styleClass="bubble-out"/>
+                                <Label text="10:05 AM" styleClass="timestamp-right"/>
+                            </VBox>
+                            <ImageView fitWidth="28.0" fitHeight="28.0" preserveRatio="true"/>
+                        </HBox>
+
+                        <!-- More incoming/outgoing as needed... -->
+
+                    </VBox>
+                </ScrollPane>
+
+                <!-- Composer -->
+                <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="composer">
+                    <Button text="📎" styleClass="icon-btn"/>
+                    <Button text="😊" styleClass="icon-btn"/>
+                    <TextField fx:id="messageField" promptText="Type your message here..." HBox.hgrow="ALWAYS"/>
+                    <Button text="➤" styleClass="send-btn"/>
+                </HBox>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>

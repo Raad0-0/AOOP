@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="820.0" prefWidth="1200.0" stylesheets="@Style/notes.css" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.flashcard.NoteController">
+
+    <!-- Top Bar -->
+    <top>
+        <HBox alignment="CENTER_LEFT" prefHeight="54.0" spacing="12.0" styleClass="topbar">
+            <Label styleClass="brand" text="✱" />
+            <Region HBox.hgrow="ALWAYS" />
+            <TextField prefWidth="260.0" promptText="Search notes..." styleClass="search" />
+            <Button fx:id="profileImageButton" styleClass="avatar-btn" text="☺" />
+        </HBox>
+    </top>
+
+    <!-- Sidebar -->
+    <left>
+        <VBox prefWidth="190.0" spacing="8.0" styleClass="sidebar">
+            <HBox fx:id="dashboardButton" accessibleRole="BUTTON" alignment="CENTER_LEFT" spacing="8.0" styleClass="side-item"><Label text="🏠" /><Label text="Dashboard" /></HBox>
+         <HBox fx:id="flashcardButton" accessibleRole="BUTTON" alignment="CENTER_LEFT" spacing="8.0" styleClass="side-item">
+            <children>
+               <Label text="🗒" />
+               <Label text="Flashcards" />
+            </children>
+         </HBox>
+            <HBox fx:id="noteButton" accessibleRole="BUTTON" alignment="CENTER_LEFT" spacing="8.0" styleClass="side-item-active"><Label text="🗒" /><Label text="My Notes" /></HBox>
+            <HBox accessibleRole="BUTTON" alignment="CENTER_LEFT" spacing="8.0" styleClass="side-item"><Label text="👥" /><Label text="Public Notes" /></HBox>
+            <Region VBox.vgrow="ALWAYS" />
+            <HBox alignment="CENTER_LEFT" spacing="8.0">
+                <Label text="🧑" />
+                <Label styleClass="muted" text="Alex Smith" />
+            </HBox>
+        </VBox>
+    </left>
+
+    <!-- Main Content -->
+    <center>
+        <VBox spacing="14.0" styleClass="main">
+
+            <!-- Header + Create -->
+            <HBox alignment="CENTER_LEFT">
+                <Label styleClass="page-title" text="My Notes" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button fx:id="addNoteButton" styleClass="primary-btn" text="Create New Note" />
+            </HBox>
+
+            <!-- Quick composer -->
+            <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="composer">
+                <TextField promptText="Quick note: What are you learning today?" HBox.hgrow="ALWAYS" />
+                <Button styleClass="round-btn" text="+" />
+            </HBox>
+
+            <!-- Filters -->
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                <TextField prefWidth="180.0" promptText="All Categories" styleClass="filter" />
+                <TextField prefWidth="160.0" promptText="Most Recent" styleClass="filter" />
+            </HBox>
+            <HBox spacing="0.0" styleClass="segments">
+                <ToggleButton selected="true" styleClass="seg-left" text="My Notes">
+               <toggleGroup>
+                  <ToggleGroup fx:id="notesGroup" />
+               </toggleGroup></ToggleButton>
+                <ToggleButton styleClass="seg-right" text="Public Notes" toggleGroup="$notesGroup" />
+            </HBox>
+
+            <!-- Cards grid -->
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="grid-scroll" vbarPolicy="AS_NEEDED" VBox.vgrow="ALWAYS">
+                <GridPane hgap="16.0" prefWidth="900.0" styleClass="cards" vgap="16.0">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="33.3333" />
+                        <ColumnConstraints percentWidth="33.3333" />
+                        <ColumnConstraints percentWidth="33.3333" />
+                    </columnConstraints>
+
+                    <!-- Card 1 -->
+                    <VBox spacing="6.0" styleClass="note-card" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <HBox alignment="CENTER_LEFT">
+                            <Label styleClass="card-title" text="Project Alpha Planning" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Label styleClass="badge-pink" text="Team" />
+                        </HBox>
+                        <Label styleClass="date" text="2023-10-26" />
+                        <Label text="Initial brainstorming for Project Alpha's architecture. Focus on microservices and serverless functions. Need to schedule a follow-up with the dev team for implementation." wrapText="true" />
+                        <Label styleClass="meta" text="Category: Work" />
+                        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                            <Button styleClass="icon-btn" text="✎" />
+                            <Button styleClass="icon-btn" text="🗑" />
+                        </HBox>
+                    </VBox>
+
+                    <!-- Card 2 -->
+                    <VBox spacing="6.0" styleClass="note-card" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <HBox alignment="CENTER_LEFT">
+                            <Label styleClass="card-title" text="Weekend Hiking Trip" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Label styleClass="badge-gray" text="Private" />
+                        </HBox>
+                        <Label styleClass="date" text="2023-10-25" />
+                        <Label text="Remember to pack extra water, trail mix, and a first-aid kit. The weather forecast looks good, but always be prepared. Check map routes for optimal scenic views and safety during the hike." wrapText="true" />
+                        <Label styleClass="meta" text="Category: Personal" />
+                        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                            <Button styleClass="icon-btn" text="✎" />
+                            <Button styleClass="icon-btn" text="🗑" />
+                        </HBox>
+                    </VBox>
+
+                    <!-- Card 3 -->
+                    <VBox spacing="6.0" styleClass="note-card" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                        <HBox alignment="CENTER_LEFT">
+                            <Label styleClass="card-title" text="Meeting Notes: Q4 Review" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Label styleClass="badge-blue" text="Public" />
+                        </HBox>
+                        <Label styleClass="date" text="2023-10-24" />
+                        <Label text="Key takeaways: Sales exceeded targets by 15%, marketing campaigns showed strong ROI, roadmap approved. Actions: Follow up on new client leads." wrapText="true" />
+                        <Label styleClass="meta" text="Category: Work" />
+                        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                            <Button styleClass="icon-btn" text="✎" />
+                            <Button styleClass="icon-btn" text="🗑" />
+                        </HBox>
+                    </VBox>
+
+                    <!-- Row 2 -->
+                    <VBox spacing="6.0" styleClass="note-card" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                        <HBox alignment="CENTER_LEFT">
+                            <Label styleClass="card-title" text="Learning React Hooks" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Label styleClass="badge-gray" text="Private" />
+                        </HBox>
+                        <Label styleClass="date" text="2023-10-23" />
+                        <Label text="Exploring useState, useEffect, useContext. Understanding lifecycle and state management patterns." wrapText="true" />
+                        <Label styleClass="meta" text="Category: Learning" />
+                        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                            <Button styleClass="icon-btn" text="✎" />
+                            <Button styleClass="icon-btn" text="🗑" />
+                        </HBox>
+                    </VBox>
+
+                    <VBox spacing="6.0" styleClass="note-card" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <HBox alignment="CENTER_LEFT">
+                            <Label styleClass="card-title" text="Budgeting for Beginners" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Label styleClass="badge-gray" text="Private" />
+                        </HBox>
+                        <Label styleClass="date" text="2023-10-22" />
+                        <Label text="Tips on creating a monthly budget, tracking expenses, and saving for financial goals." wrapText="true" />
+                        <Label styleClass="meta" text="Category: Finance" />
+                        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                            <Button styleClass="icon-btn" text="✎" />
+                            <Button styleClass="icon-btn" text="🗑" />
+                        </HBox>
+                    </VBox>
+
+                    <VBox spacing="6.0" styleClass="note-card" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                        <HBox alignment="CENTER_LEFT">
+                            <Label styleClass="card-title" text="Morning Routine Ideas" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Label styleClass="badge-gray" text="Private" />
+                        </HBox>
+                        <Label styleClass="date" text="2023-10-21" />
+                        <Label text="Ideas for a productive morning: mindfulness, exercise, healthy breakfast." wrapText="true" />
+                        <Label styleClass="meta" text="Category: Lifestyle" />
+                        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                            <Button styleClass="icon-btn" text="✎" />
+                            <Button styleClass="icon-btn" text="🗑" />
+                        </HBox>
+                    </VBox>
+               <rowConstraints>
+                  <RowConstraints />
+                  <RowConstraints />
+               </rowConstraints>
+                </GridPane>
+            </ScrollPane>
+
+            <!-- Segmented control -->
+            <fx:define><ToggleGroup fx:id="" /></fx:define>
+        </VBox>
+    </center>
+</BorderPane>

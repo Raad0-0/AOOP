@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane stylesheets="@Style/register.css" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.example.flashcard.RegisterController">
+    <children>
+        <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="500.0" prefWidth="400.0"
+              spacing="12.0" styleClass="register-card" StackPane.alignment="CENTER">
+            <children>
+                <ImageView fitHeight="60.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@Style/logo/Wo-ai-ni-Shiriko-green-screen--unscreen.gif"/>
+                    </image>
+                </ImageView>
+                <Label styleClass="title-label" text="Join US!"/>
+                <Label prefHeight="45.0" prefWidth="342.0" styleClass="subtitle-label"
+                       text="Create your account to start learing with others!" textOverrun="CLIP" wrapText="true"/>
+                <VBox prefHeight="200.0" prefWidth="100.0" spacing="8.0">
+                    <children>
+                        <Label styleClass="form-label" text="Username"/>
+                        <TextField fx:id="nameField" prefWidth="320.0" promptText="Enter your username"
+                                   styleClass="form-field"/>
+                        <Label styleClass="form-label" text="Email"/>
+                        <TextField fx:id="emailField" prefWidth="320.0" promptText="Enter your email"
+                                   styleClass="form-field"/>
+                        <Label styleClass="form-label" text="Craete a password"/>
+                        <PasswordField fx:id="passwordField" prefWidth="320.0" promptText="Password"
+                                       styleClass="form-field"/>
+                        <Label styleClass="form-label" text="Confirm Password"/>
+                        <PasswordField fx:id="confirmPasswordField" prefWidth="320.0" promptText="Confirm your password"
+                                       styleClass="form-field"/>
+                        <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="17.0">
+                            <children>
+                                <Label alignment="CENTER" styleClass="form-label" text="Role"/>
+                                <ComboBox fx:id="roleChoice" prefWidth="320" promptText="Select your role"
+                                          styleClass="combo-box">
+                                    <items>
+                                        <FXCollections fx:factory="observableArrayList">
+                                            <String fx:value="Kid"/>
+                                            <String fx:value="Student"/>
+                                            <String fx:value="Guardian"/>
+                                        </FXCollections>
+                                    </items>
+                                </ComboBox>
+                            </children>
+                        </HBox>
+
+                    </children>
+                </VBox>
+                <Button fx:id="registerButton" mnemonicParsing="false" onAction="#handleRegister"
+                        styleClass="register-btn" text="Register"/>
+                <Label fx:id="messageLabel" styleClass="subtitle-label"/>
+                <HBox alignment="CENTER" prefHeight="41.0" prefWidth="305.0">
+                    <children>
+                        <Label text="Already have an account?"/>
+                        <Hyperlink fx:id="goToLoginLink" text="Sign In"/>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </children>
+</StackPane>

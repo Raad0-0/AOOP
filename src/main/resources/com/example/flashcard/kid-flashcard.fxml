@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1">
+    <top>
+        <HBox alignment="CENTER_LEFT" prefHeight="56.0" spacing="24.0" styleClass="topbar"
+              BorderPane.alignment="CENTER_LEFT">
+            <children>
+                <Label styleClass="brand" text="✱BrainSpark"/>
+                <Region prefHeight="200.0" prefWidth="200.0"/>
+                <HBox alignment="CENTER_RIGHT" prefHeight="56.0" spacing="18.0" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Label styleClass="navlink" text="Home"/>
+                        <Label styleClass="navlink" text="Flashcards"/>
+                        <Label styleClass="navlink" text="Progress"/>
+                    </children>
+                </HBox>
+                <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS"/>
+                <ImageView fitHeight="32.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true"
+                           styleClass="avatar-img">
+                    <HBox.margin>
+                        <Insets right="15.0"/>
+                    </HBox.margin>
+                </ImageView>
+            </children>
+        </HBox>
+    </top>
+    <center>
+        <VBox prefHeight="200.0" prefWidth="100.0" spacing="22.0" BorderPane.alignment="CENTER">
+            <children>
+                <VBox alignment="TOP_CENTER" prefHeight="200.0" prefWidth="100.0" spacing="22.0">
+                    <children>
+                        <HBox alignment="CENTER" prefHeight="24.0" prefWidth="200.0">
+                            <children>
+                                <Label alignment="TOP_CENTER" styleClass="page-title"
+                                       text="Dive into Learning with Fun Flashcards!"/>
+                            </children>
+                        </HBox>
+                        <StackPane prefHeight="420.0" prefWidth="800.0" styleClass="flashcard">
+                            <children>
+                                <ImageView fitHeight="320.0" fitWidth="520.0" pickOnBounds="true" preserveRatio="true"/>
+                                <Label styleClass="card-answer" text="ANswer appers here!" visible="false"/>
+                            </children>
+                            <VBox.margin>
+                                <Insets bottom="5.0" left="5.0" right="5.0" top="5.0"/>
+                            </VBox.margin>
+                        </StackPane>
+                        <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="16.0">
+                            <children>
+                                <Button mnemonicParsing="false" prefHeight="40.0" prefWidth="120.0"
+                                        styleClass="ghost-btn" text="◀ Previous"/>
+                                <Button mnemonicParsing="false" prefHeight="40.0" prefWidth="160.0"
+                                        styleClass="accent-btn" text="👁 Reveal Answer"/>
+                                <Button mnemonicParsing="false" prefHeight="40.0" prefWidth="150.0"
+                                        styleClass="chip-btn" text="✓ Mark Learned"/>
+                                <Button mnemonicParsing="false" prefHeight="40.0" prefWidth="120.0"
+                                        styleClass="primary-btn" text="Next ▶"/>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+                <HBox alignment="CENTER" prefHeight="100.0" prefWidth="1000.0" spacing="18.0">
+                    <children>
+                        <VBox prefHeight="110.0" prefWidth="300.0" styleClass="stat-card">
+                            <children>
+                                <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" spacing="6.0">
+                                    <children>
+                                        <HBox prefHeight="16.0" prefWidth="200.0">
+                                            <children>
+                                                <Label styleClass="stat-title" text="Card learned"/>
+                                            </children>
+                                        </HBox>
+                                        <HBox alignment="BASELINE_LEFT" prefHeight="100.0" prefWidth="200.0"
+                                              spacing="6.0">
+                                            <children>
+                                                <Label styleClass="stat-big" text="3"/>
+                                                <Label styleClass="stat-big" text="/"/>
+                                                <Label styleClass="stat-small" text="5"/>
+                                            </children>
+                                        </HBox>
+                                        <HBox prefHeight="16.0" prefWidth="200.0"/>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </VBox>
+                        <VBox prefHeight="110.0" prefWidth="680.0" styleClass="stat-card">
+                            <VBox alignment="CENTER_LEFT" spacing="8.0">
+                                <HBox prefHeight="16.0"/>
+                                <HBox alignment="CENTER" spacing="8.0">
+                                    <Label styleClass="stat-title" text="Grade 5 Science"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label fx:id="progressText" styleClass="stat-title" text="60% Complete"/>
+                                </HBox>
+                                <ProgressBar fx:id="progressBar" prefWidth="640.0" progress="0.6" styleClass="progress">
+                                    <padding>
+                                        <Insets left="5.0" right="5.0"/>
+                                    </padding>
+                                </ProgressBar>
+                                <HBox prefHeight="16.0"/>
+                            </VBox>
+                        </VBox>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </center>
+</BorderPane>

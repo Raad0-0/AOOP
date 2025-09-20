@@ -1,0 +1,59 @@
+/* Root and card */
+.auth-root {
+    -fx-background-color: rgba(245, 247, 250, 1);
+}
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-effect: dropshadow(gaussian, rgba(16,24,40,0.08), 16, 0.2, 0, 4);
+}
+
+/* Typography */
+.title {
+    -fx-font-size: 26px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #111827;
+}
+.subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #6B7280;
+}
+.field-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #374151;
+}
+
+/* Inputs and buttons */
+.text-input-lg {
+    -fx-pref-height: 44px;
+    -fx-background-radius: 10;
+}
+.btn-primary {
+    -fx-background-color: #2563EB;
+    -fx-text-fill: white;
+    -fx-font-weight: 600;
+    -fx-background-radius: 10;
+}
+.btn-primary:hover {
+    -fx-background-color: #1E49D8;
+}
+.message {
+    -fx-text-fill: #D32F2F;
+}
+
+/* Password row and icon button */
+.password-row .icon-btn {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8;
+    -fx-pref-width: 44px;
+    -fx-pref-height: 44px;
+    -fx-cursor: hand;
+    -fx-border-color: #E5E7EB;
+    -fx-border-radius: 10;
+}
+.icon-btn.eye {
+    -fx-graphic: url("logo/eye-closed.png");
+}
+.icon-btn.eye.open {
+    -fx-graphic: url("logo/eye-open.png");
+}

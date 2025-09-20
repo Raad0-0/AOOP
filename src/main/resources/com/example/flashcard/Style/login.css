@@ -1,0 +1,70 @@
+.root{
+    -fx-background-color: #FAFAFA;
+
+}
+
+.card-pane{
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 22;
+    -fx-padding: 36;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 25, 0.3, 0, 0);
+
+}
+
+.label-title{
+    -fx-font-size: 32;
+    -fx-font-weight: bold;
+    -fx-text-fill: #282828;
+}
+
+.label-subtitle{
+    -fx-font-size: 16;
+    -fx-text-fill: #282828;
+    -fx-weight: bold;
+    -fx-margin: 10;
+}
+
+.form-field{
+    -fx-background-color: #E5E7EB;
+    -fx-background-radius: 8;
+    -fx-border-color: transparent;
+    -fx-text-fill: #282828;
+    -fx-font-size: 14;
+    -fx-padding: 8 12;
+}
+
+.tab-btn{
+    -fx-background-radius: 8;
+    -fx-background-color: #36B1DE;/*active*/
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-margin-right: 80px;
+}
+
+.tab-btn-inactive{
+    -fx-background-radius: 8;
+    -fx-background-color: #F6F7C1;/*inactive*/
+    -fx-text-fill: #282828;
+    
+}
+
+.login-btn {
+    -fx-background-color: #2563EB;
+    -fx-background-radius: 8;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-pref-width: 320;
+    fx-pref-height: 44;
+    -fx-cursor: hand;
+}
+
+.link-label{
+        -fx-font-size: 12;
+        -fx-text-fill: #2563EB;
+        -fx-font-weight: bold;
+    }
+.sign-link {
+    -fx-font-size: 12;
+    -fx-text-fill: #2563EB;
+    -fx-font-weight: bold;
+}
