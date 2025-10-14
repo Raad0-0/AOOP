@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane stylesheets="@Style/quiz.css" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.flashcard.QuizTakingController">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" prefHeight="54" spacing="14.0" styleClass="topbar">
+            <padding><Insets bottom="8" left="12" right="12" top="8" /></padding>
+            <Label styleClass="brand-dot" text="✱" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="questionCounterLabel" styleClass="muted" text="Question 1 of 1" />
+            <Region HBox.hgrow="ALWAYS" />
+            <HBox alignment="CENTER_LEFT" spacing="6.0" styleClass="timer">
+                <Label text="⏱" />
+                <Label fx:id="timerLabel" styleClass="timer-text" text="10:00" />
+            </HBox>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox fx:id="mainArea" spacing="18.0" styleClass="main-area">
+            <padding><Insets bottom="16" left="16" right="16" top="16" /></padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="header-card">
+                <Label fx:id="quizTitleLabel" styleClass="h1" text="Quiz" />
+                <Region HBox.hgrow="ALWAYS" />
+                <ProgressBar fx:id="progressBar" prefWidth="220.0" progress="0.0" styleClass="timebar" />
+            </HBox>
+
+            <VBox fx:id="questionCard" spacing="14.0" styleClass="question-card">
+                <Label fx:id="questionLabel" styleClass="question-text" text="Loading..." wrapText="true" />
+                <VBox fx:id="optionsBox" spacing="10.0" />
+            <opaqueInsets>
+               <Insets />
+            </opaqueInsets>
+            <VBox.margin>
+               <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+            </VBox.margin>
+            </VBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <Button fx:id="previousButton" onAction="#onPrevious" prefHeight="34.0" styleClass="ghost-btn" text="Previous Question" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button fx:id="exitButton" onAction="#onExit" prefHeight="34.0" styleClass="danger-btn" text="Exit" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button fx:id="nextButton" onAction="#onNext" prefHeight="34.0" prefWidth="140.0" styleClass="primary-btn" text="Next Question" />
+                <Button fx:id="submitButton" onAction="#onSubmit" prefHeight="34.0" prefWidth="120.0" styleClass="danger-btn" text="Submit Quiz" />
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

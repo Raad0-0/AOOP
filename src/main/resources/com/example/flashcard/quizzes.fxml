@@ -3,215 +3,41 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ScrollPane?>
-<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.ToolBar?>
 <?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Region?>
-<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
 
 <BorderPane stylesheets="@Style/quizzes.css" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.flashcard.QuizzesController">
 
-    <!-- Sidebar -->
-    <left>
-        <VBox prefWidth="200.0" spacing="8.0" styleClass="side-bar">
-            <VBox spacing="4.0">
-                <HBox accessibleRole="BUTTON" alignment="CENTER_LEFT" spacing="10.0" styleClass="side-item">
-                    <Label text="🏠" />
-                    <Label text="Dashboard" />
-                </HBox>
-                <HBox fx:id="flashcardButton" accessibleRole="BUTTON" alignment="CENTER_LEFT" spacing="10.0" styleClass="side-item">
-                    <Label text="🗂" />
-                    <Label text="Flashcards" />
-                </HBox>
-                <HBox accessibleRole="BUTTON" alignment="CENTER_LEFT" spacing="10.0" styleClass="side-item-active">
-                    <Label text="📝" />
-                    <Label fx:id="quizzes" text="Quizzes" />
-                </HBox>
-                <HBox fx:id="messagingButton" accessibleRole="BUTTON" alignment="CENTER_LEFT" spacing="10.0" styleClass="side-item">
-                    <Label text="💬" />
-                    <Label text="Messaging" />
-                </HBox>
-            </VBox>
-            <Region VBox.vgrow="ALWAYS" />
-            <Region layoutX="22.0" layoutY="318.0" />
-        </VBox>
-    </left>
-
-    <!-- Main content in ScrollPane -->
-    <center>
-        <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" styleClass="main-scroll">
-            <VBox alignment="TOP_CENTER" spacing="22.0" styleClass="main-area">
-
-                <!-- Page heading -->
-                <VBox spacing="6.0">
-                    <Label styleClass="page-title" text="Quizzes Overview" />
-                    <Label styleClass="page-sub" text="Engage with interactive quizzes, create new challenges, and review your performance across various collaborative learning topics." wrapText="true" />
-                </VBox>
-
-                <!-- Your Quizzes grid -->
-                <VBox spacing="12.0">
-                    <Label styleClass="section-title" text="Quizzes">
-                        <VBox.margin>
-                            <Insets />
-                        </VBox.margin>
-                    </Label>
-                    <GridPane alignment="CENTER_LEFT" hgap="18.0" vgap="18.0">
-
-                        <!-- Card 1 -->
-                        <VBox prefHeight="170.0" prefWidth="320.0" spacing="10.0" styleClass="quiz-card" GridPane.columnIndex="0" GridPane.rowIndex="0">
-                            <HBox alignment="CENTER_LEFT">
-                                <Label styleClass="quiz-title" text="Introduction to Java" />
-                                <Region HBox.hgrow="ALWAYS" />
-                                <Label styleClass="quiz-info" text="ⓘ" />
-                            </HBox>
-                            <VBox spacing="4.0">
-                                <Label styleClass="quiz-meta" text="In Progress   15 Questions" />
-                                <Label styleClass="quiz-meta" text="Due: October 26, 2024" />
-                            </VBox>
-                            <Button prefHeight="34.0" styleClass="primary-btn" text="Resume Quiz" />
-                        </VBox>
-
-                        <!-- Card 2 -->
-                        <VBox prefHeight="170.0" prefWidth="320.0" spacing="10.0" styleClass="quiz-card" GridPane.columnIndex="1" GridPane.rowIndex="0">
-                            <HBox alignment="CENTER_LEFT">
-                                <Label styleClass="quiz-title" text="Database Fundamentals" />
-                                <Region HBox.hgrow="ALWAYS" />
-                                <Label styleClass="quiz-info" text="ⓘ" />
-                            </HBox>
-                            <VBox spacing="4.0">
-                                <Label styleClass="quiz-meta" text="Available   20 Questions" />
-                                <Label styleClass="quiz-meta" text="Due: November 10, 2024" />
-                            </VBox>
-                            <Button prefHeight="34.0" styleClass="primary-btn" text="Start Quiz" />
-                        </VBox>
-
-                        <!-- Card 3 -->
-                        <VBox prefHeight="170.0" prefWidth="320.0" spacing="10.0" styleClass="quiz-card" GridPane.columnIndex="2" GridPane.rowIndex="0">
-                            <HBox alignment="CENTER_LEFT">
-                                <Label styleClass="quiz-title" text="Advanced Algorithms" />
-                                <Region HBox.hgrow="ALWAYS" />
-                                <Label styleClass="quiz-info" text="ⓘ" />
-                            </HBox>
-                            <VBox spacing="4.0">
-                                <Label styleClass="quiz-meta" text="Available   10 Questions" />
-                                <Label styleClass="quiz-meta" text="Due: November 15, 2024" />
-                            </VBox>
-                            <Button prefHeight="34.0" styleClass="primary-btn" text="Start Quiz" />
-                        </VBox>
-
-                        <!-- Card 4 -->
-                        <VBox prefHeight="170.0" prefWidth="320.0" spacing="10.0" styleClass="quiz-card" GridPane.columnIndex="0" GridPane.rowIndex="1">
-                            <HBox alignment="CENTER_LEFT">
-                                <Label styleClass="quiz-title" text="Web Development Basics" />
-                                <Region HBox.hgrow="ALWAYS" />
-                                <Label styleClass="quiz-info" text="ⓘ" />
-                            </HBox>
-                            <VBox spacing="4.0">
-                                <Label styleClass="quiz-meta" text="Available   18 Questions" />
-                                <Label styleClass="quiz-meta" text="Due: December 01, 2024" />
-                            </VBox>
-                            <Button prefHeight="34.0" styleClass="primary-btn" text="Start Quiz" />
-                        </VBox>
-
-                        <!-- Card 5 -->
-                        <VBox prefHeight="170.0" prefWidth="320.0" spacing="10.0" styleClass="quiz-card" GridPane.columnIndex="1" GridPane.rowIndex="1">
-                            <HBox alignment="CENTER_LEFT">
-                                <Label styleClass="quiz-title" text="Object-Oriented Design" />
-                                <Region HBox.hgrow="ALWAYS" />
-                                <Label styleClass="quiz-info" text="ⓘ" />
-                            </HBox>
-                            <VBox spacing="4.0">
-                                <Label styleClass="quiz-meta" text="Available   25 Questions" />
-                                <Label styleClass="quiz-meta" text="Due: December 05, 2024" />
-                            </VBox>
-                            <Button prefHeight="34.0" styleClass="primary-btn" text="Start Quiz" />
-                        </VBox>
-
-                        <!-- Card 6 -->
-                        <VBox prefHeight="170.0" prefWidth="320.0" spacing="10.0" styleClass="quiz-card" GridPane.columnIndex="2" GridPane.rowIndex="1">
-                            <HBox alignment="CENTER_LEFT">
-                                <Label styleClass="quiz-title" text="Cloud Computing Essentials" />
-                                <Region HBox.hgrow="ALWAYS" />
-                                <Label styleClass="quiz-info" text="ⓘ" />
-                            </HBox>
-                            <VBox spacing="4.0">
-                                <Label styleClass="quiz-meta" text="Available   12 Questions" />
-                                <Label styleClass="quiz-meta" text="Due: December 12, 2024" />
-                            </VBox>
-                            <Button prefHeight="34.0" styleClass="primary-btn" text="Start Quiz" />
-                        </VBox>
-                        <columnConstraints>
-                            <ColumnConstraints hgrow="ALWAYS" />
-                            <ColumnConstraints hgrow="ALWAYS" />
-                            <ColumnConstraints hgrow="ALWAYS" />
-                        </columnConstraints>
-                        <rowConstraints>
-                            <RowConstraints />
-                            <RowConstraints />
-                        </rowConstraints>
-                    </GridPane>
-                </VBox>
-
-                <!-- Performance Insights -->
-                <VBox spacing="12.0" styleClass="card">
-                    <Label styleClass="section-title" text="Performance Insights" />
-                    <VBox spacing="8.0" styleClass="subcard">
-                        <Label styleClass="h3" text="Recent Quiz Results" />
-                        <Label fx:id="quizPagesLink" styleClass="link" text="Software Engineering Principles" />
-                        <GridPane hgap="18.0" vgap="8.0">
-                            <Label styleClass="muted" text="Score:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                            <Region GridPane.columnIndex="1" GridPane.rowIndex="0" HBox.hgrow="ALWAYS" />
-                            <Label text="92%" GridPane.columnIndex="2" GridPane.rowIndex="0" />
-                            <Label styleClass="muted" text="Completed On:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                            <Region GridPane.columnIndex="1" GridPane.rowIndex="1" HBox.hgrow="ALWAYS" />
-                            <Label text="October 20, 2024" GridPane.columnIndex="2" GridPane.rowIndex="1" />
-                            <columnConstraints>
-                                <ColumnConstraints />
-                                <ColumnConstraints />
-                                <ColumnConstraints />
-                            </columnConstraints>
-                            <rowConstraints>
-                                <RowConstraints />
-                                <RowConstraints />
-                            </rowConstraints>
-                        </GridPane>
-                        <Button fx:id="reviewButton" prefHeight="34.0" styleClass="outline-btn" text="Review Details" />
-                    </VBox>
-                </VBox>
-
-                <Region prefHeight="24.0" />
-            </VBox>
-        </ScrollPane>
-    </center>
     <top>
-        <HBox alignment="CENTER_LEFT" prefHeight="56.0" spacing="18.0" styleClass="topbar">
-            <children>
-                <Label styleClass="brand-dot" text="✱">
-                    <HBox.margin>
-                        <Insets />
-                    </HBox.margin>
-                </Label>
-                <Region HBox.hgrow="ALWAYS" />
-                <HBox alignment="CENTER" spacing="16.0">
-                    <children>
-                        <Button fx:id="flashcardNav" styleClass="navlink" text="Flashcards" />
-                        <Button fx:id="quizzesNav" styleClass="navlink-active" text="Quizzes" />
-                        <Button fx:id="messagingNav" layoutX="10.0" layoutY="26.0" styleClass="navlink" text="Messaging" />
-                    </children>
-                </HBox>
-                <Region HBox.hgrow="ALWAYS" />
-                <HBox alignment="CENTER_RIGHT" spacing="16.0">
-                    <children>
-                        <TextField fx:id="searchText" prefWidth="160.0" promptText="Search" styleClass="search" />
-                        <Button fx:id="searchButton" styleClass="ghost-btn" text="Search" />
-                        <Button fx:id="profileButton" styleClass="primary-btn" text="Login" />
-                    </children>
-                </HBox>
-            </children>
-        </HBox>
+        <ToolBar>
+            <Button fx:id="backBtn" styleClass="back-btn" text="Back" />
+            <Label fx:id="deckTitle" styleClass="h1" text="Quiz" />
+            <Pane HBox.hgrow="ALWAYS" />
+            <Button fx:id="addBtn" styleClass="primary-light" text="+ Add Question" />
+            <Button fx:id="refreshBtn" styleClass="refresh-btn" text="Refresh" />
+        </ToolBar>
     </top>
+
+    <center>
+        <VBox spacing="10">
+            <padding><Insets bottom="12" left="12" right="12" top="12" /></padding>
+            <TableView fx:id="questionTable" prefHeight="600.0" tableMenuButtonVisible="true">
+                <columns>
+                    <TableColumn fx:id="questionCol" prefWidth="420" text="Question" />
+                    <!-- New: Type column to indicate MCQ vs Short -->
+                    <TableColumn fx:id="typeCol" prefWidth="120" text="Type" />
+                    <!-- Answer column will show short-answer text or '—' for MCQ -->
+                    <TableColumn fx:id="answerCol" prefWidth="280" text="Answer" />
+                    <TableColumn fx:id="updatedCol" prefWidth="160" text="Updated" />
+                    <TableColumn fx:id="actionsCol" prefWidth="160" text="Actions" />
+                </columns>
+                <placeholder><Label text="No questions." /></placeholder>
+            </TableView>
+        </VBox>
+    </center>
 </BorderPane>

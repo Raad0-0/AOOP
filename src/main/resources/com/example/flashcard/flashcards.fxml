@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.ToolBar?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane stylesheets="@Style/flashcards.css" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.flashcard.FlashcardsController">
+
+    <top>
+        <ToolBar>
+            <Button fx:id="backBtn" styleClass="back-btn" text="Back" />
+            <Label fx:id="deckTitle" styleClass="h1" text="Deck" />
+            <Pane HBox.hgrow="ALWAYS" />
+            <Button fx:id="addBtn" styleClass="primary-light" text="+ Add Flashcard" />
+            <Button fx:id="refreshBtn" styleClass="refresh-btn" text="Refresh" />
+        </ToolBar>
+    </top>
+
+    <center>
+        <VBox spacing="10">
+            <padding><Insets bottom="12" left="12" right="12" top="12" /></padding>
+            <TableView fx:id="cardTable" prefHeight="600.0" tableMenuButtonVisible="true">
+                <columns>
+                    <TableColumn fx:id="termCol" prefWidth="260" text="Question" />
+                    <TableColumn fx:id="qMediaCol" prefWidth="80" text="Q Img?" />
+                    <TableColumn fx:id="defCol" prefWidth="320" text="Answer" />
+                    <TableColumn fx:id="aMediaCol" prefWidth="80" text="A Img?" />
+                    <TableColumn fx:id="subjectCol" prefWidth="140" text="Subject" />
+                    <TableColumn fx:id="updatedCol" prefWidth="160" text="Updated" />
+                    <TableColumn fx:id="actionsCol" prefWidth="180" text="Actions" />
+                </columns>
+                <placeholder><Label text="No flashcards." /></placeholder>
+            </TableView>
+        </VBox>
+    </center>
+
+</BorderPane>

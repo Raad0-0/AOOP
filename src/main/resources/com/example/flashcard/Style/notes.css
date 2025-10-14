@@ -1,10 +1,10 @@
 /* Base shells */
 .main   { -fx-padding: 16 18 22 18; }
-.topbar { -fx-background-color: #FFFFFF; -fx-padding: 0 16; -fx-border-color: #E5E7EB; -fx-border-width: 0 0 1 0; }
-.brand  { -fx-text-fill: #0B63E5; -fx-font-size: 18; -fx-font-weight: bold; }
+.topbar { -fx-background-color: #0B63E5; -fx-padding: 0 16; }
+.brand { -fx-text-fill: white; -fx-font-size: 18; -fx-font-weight: bold; }
 .search { -fx-background-color: #FFFFFF; -fx-border-color: #E5E7EB; -fx-background-radius: 8; -fx-border-radius: 8; -fx-padding: 6 10; }
-.icon-btn, .avatar-btn { -fx-background-color: transparent; -fx-text-fill: #6B7280; }
-
+.icon-btn{ -fx-background-color: transparent; -fx-text-fill: #6B7280; }
+.navlink, .navlink-active, .navicon, .avatar { -fx-background-color: transparent; -fx-text-fill: white; }
 /* Sidebar */
 .sidebar { -fx-background-color: #FFFFFF; -fx-border-color: #E5E7EB; -fx-border-width: 0 1 0 0; -fx-padding: 12 10; }
 .side-item, .side-item-active { -fx-background-radius: 8; -fx-padding: 8 10; }

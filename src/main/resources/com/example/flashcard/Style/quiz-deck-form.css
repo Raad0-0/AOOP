@@ -1,0 +1,154 @@
+/* ---------- App shell ---------- */
+.root {
+  -fx-font-family: "Nunito", "Inter", "Segoe UI", system-ui, sans-serif;
+  -fx-background-color: linear-gradient(to bottom, #f7fbff, #ffffff);
+  -fx-text-fill: #0f172a;
+}
+
+/* Topbar / HUD */
+.topbar {
+  -fx-padding: 10 16;
+  -fx-background-color: #ffffff;
+  -fx-border-color: #e5e7eb;
+  -fx-border-width: 0 0 1 0;
+}
+.brand {
+  -fx-text-fill: #2563eb;
+  -fx-font-size: 18px;
+  -fx-font-weight: 900;
+}
+.hud {
+  -fx-spacing: 16;
+}
+.stat-title {
+  -fx-text-fill: #0f172a;
+  -fx-font-weight: 800;
+  -fx-font-size: 12px;
+}
+
+/* Content */
+.content {
+  -fx-padding: 18 18 24 18;
+  -fx-spacing: 18;
+}
+.header-row {
+  -fx-spacing: 10;
+}
+.section-title {
+  -fx-font-size: 20px;
+  -fx-font-weight: 900;
+  -fx-text-fill: #0f172a;
+}
+.muted {
+  -fx-text-fill: #64748b;
+  -fx-font-size: 12px;
+}
+
+/* ---------- Flip card ---------- */
+.flip-card {
+  -fx-alignment: center;
+  -fx-padding: 6;
+  -fx-perspective-origin: 50% 50%;
+}
+.card-shadow {
+  -fx-background-radius: 26;
+  -fx-effect: dropshadow(gaussian, rgba(2,6,23,0.18), 28, 0.30, 0, 12);
+  -fx-pref-width: 900;
+  -fx-pref-height: 520;
+  -fx-background-color: transparent;
+}
+.flip-inner {
+  -fx-pref-width: 860;
+  -fx-pref-height: 500;
+  -fx-background-color: transparent;
+  -fx-border-color: rgba(255,255,255,0.7);
+  -fx-border-radius: 24;
+  -fx-background-radius: 24;
+}
+
+/* Faces */
+.flip-face {
+  -fx-background-radius: 24;
+  -fx-background-insets: 0;
+  -fx-pref-width: 860;
+  -fx-pref-height: 500;
+}
+.flip-face.front {
+  -fx-background-color:
+      radial-gradient(center 30% 20%, radius 120%, #b3e5ff, #60a5fa),
+      linear-gradient(to bottom, rgba(255,255,255,0.45), rgba(255,255,255,0.06));
+}
+.flip-face.back {
+  -fx-background-color:
+      radial-gradient(center 30% 20%, radius 120%, #ffd6a5, #f59e0b),
+      linear-gradient(to bottom, rgba(255,255,255,0.45), rgba(255,255,255,0.06));
+}
+.face-content {
+  -fx-padding: 24;
+  -fx-spacing: 14;
+}
+
+/* Big card text tuned for readability */
+.card-big {
+  -fx-font-size: 30px;
+  -fx-font-weight: 900;
+  -fx-text-fill: #ffffff;
+  -fx-text-alignment: center;
+  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.55), 10, 0.3, 0, 3);
+}
+.hint {
+  -fx-text-fill: #ecfeff;
+  -fx-font-size: 12px;
+}
+
+/* Controls */
+.controls { -fx-spacing: 10; }
+.primary-btn, .ghost-btn, .pill-btn, .danger-btn {
+  -fx-font-weight: 900;
+  -fx-background-radius: 16;
+  -fx-padding: 10 18;
+}
+.wide { -fx-pref-width: 180; }
+
+.primary-btn { -fx-background-color: #2563eb; -fx-text-fill: white; }
+.primary-btn:hover { -fx-background-color: #1e40af; }
+
+.ghost-btn { -fx-background-color: #eaf2ff; -fx-text-fill: #2563eb; }
+.ghost-btn:hover { -fx-background-color: #dfe9ff; }
+
+.pill-btn { -fx-background-color: #22c55e; -fx-text-fill: white; -fx-background-radius: 999; }
+.pill-btn:hover { -fx-background-color: #16a34a; }
+
+.danger-btn { -fx-background-color: #ef4444; -fx-text-fill: white; }
+.danger-btn:hover { -fx-background-color: #dc2626; }
+
+.footer {
+  -fx-padding: 10 0 18 0;
+}
+
+/* Progress */
+.progress-row { -fx-padding: 6 0 0 0; }
+.progress-bar {
+  -fx-pref-width: 720;
+}
+.progress-bar > .track {
+  -fx-background-color: #e5e7eb;
+  -fx-background-radius: 999;
+}
+.progress-bar > .bar {
+  -fx-background-color: linear-gradient(to right, #22c55e, #84cc16);
+  -fx-background-insets: 0;
+  -fx-background-radius: 999;
+}
+
+/* Focus + key nav clarity for kids */
+.button:focused, .flip-inner:focused {
+  -fx-effect: dropshadow(gaussian, rgba(37,99,235,0.45), 12, 0.3, 0, 0);
+}
+
+/* Optional fun stickers if you overlay Labels with this class */
+.sticker {
+  -fx-text-fill: rgba(255,255,255,0.9);
+  -fx-font-size: 26px;
+  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 8, 0.3, 0, 2);
+}

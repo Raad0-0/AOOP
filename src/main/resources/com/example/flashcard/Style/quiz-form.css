@@ -1,0 +1,88 @@
+/* Dialog shell */
+.dialog-pane {
+  -fx-background-color: linear-gradient(to bottom, #f8fbff, #ffffff);
+  -fx-background-insets: 0;
+  -fx-background-radius: 14;
+  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.18), 18, 0.22, 0, 6);
+}
+
+/* Header text (if used) */
+.dialog-pane > .header-panel {
+  -fx-background-color: #ffffff;
+  -fx-border-color: #E5E7EB;
+  -fx-border-width: 0 0 1 0;
+  -fx-padding: 12 14;
+}
+.dialog-pane > .header-panel .label {
+  -fx-font-size: 16px;
+  -fx-font-weight: 800;
+  -fx-text-fill: #111827;
+}
+
+/* Content */
+.dialog-pane > .content {
+  -fx-background-color: transparent;
+  -fx-padding: 14 14 10 14;
+}
+
+/* Labels and inputs */
+.label {
+  -fx-text-fill: #374151;
+  -fx-font-size: 12px;
+  -fx-font-weight: 700;
+}
+.text-field, .text-area, .combo-box {
+  -fx-background-color: #ffffff;
+  -fx-background-radius: 10;
+  -fx-border-color: #E5E7EB;
+  -fx-border-radius: 10;
+  -fx-padding: 8 12;
+  -fx-font-size: 13px;
+}
+.text-area { -fx-padding: 10 12; }
+.text-field:focused, .text-area:focused, .combo-box:focused {
+  -fx-border-color: #2563EB;
+  -fx-background-color: #F5F8FF;
+}
+
+/* Separator spacing */
+.separator { -fx-padding: 8 0 6 0; }
+
+/* MCQ heading */
+.h3 {
+  -fx-font-size: 13px;
+  -fx-font-weight: 800;
+  -fx-text-fill: #0f172a;
+}
+
+/* Button bar */
+.dialog-pane > .button-bar {
+  -fx-background-color: #ffffff;
+  -fx-border-color: #E5E7EB;
+  -fx-border-width: 1 0 0 0;
+  -fx-padding: 10 12;
+}
+.button {
+  -fx-background-radius: 10;
+  -fx-padding: 7 14;
+  -fx-font-weight: 700;
+}
+.button:default {
+  -fx-background-color: #2563EB;
+  -fx-text-fill: white;
+}
+.button:default:hover { -fx-background-color: #1E40AF; }
+.button:cancel {
+  -fx-background-color: #F3F4F6;
+  -fx-text-fill: #1F2937;
+}
+.button:cancel:hover { -fx-background-color: #E5E7EB; }
+
+
+.mcq-card {
+  -fx-background-color: #f8fafc;
+  -fx-background-radius: 12;
+  -fx-padding: 10;
+  -fx-border-color: #e5e7eb;
+  -fx-border-radius: 12;
+}

@@ -1,0 +1,178 @@
+/* Shell */
+.root { -fx-background-color: #f6f8fb; }
+.tool-bar {
+  -fx-background-color: #ffffff;
+  -fx-border-color: #E5E7EB;
+  -fx-border-width: 0 0 1 0;
+  -fx-padding: 6 12;
+}
+.h1 { -fx-font-size: 20px; -fx-font-weight: 800; -fx-text-fill: #0f172a; }
+
+/* Inputs + actions */
+.text-field {
+  -fx-background-color: #ffffff;
+  -fx-background-radius: 10;
+  -fx-border-color: #E5E7EB;
+  -fx-border-radius: 10;
+  -fx-padding: 6 10;
+  -fx-font-size: 13px;
+}
+.text-field:focused {
+  -fx-border-color: #2563EB;
+  -fx-background-color: #F5F8FF;
+}
+.primary-light {
+  -fx-background-color: #e6f0ff;
+  -fx-text-fill: #0b62ff;
+  -fx-font-weight: 700;
+  -fx-background-radius: 10;
+}
+.primary-light:hover { -fx-background-color: #d8e7ff; }
+
+/* Table */
+.table-view {
+  -fx-background-color: transparent;
+  -fx-background-insets: 0;
+  -fx-padding: 0;
+  -fx-border-color: #E5E7EB;
+  -fx-border-radius: 12;
+  -fx-background-radius: 12;
+  -fx-effect: dropshadow(gaussian, rgba(2,6,23,0.06), 12, 0.25, 0, 3);
+}
+
+.table-view > .column-header-background {
+  -fx-background-color: #f8fafc;
+  -fx-background-insets: 0;
+  -fx-background-radius: 12 12 0 0;
+  -fx-border-color: #E5E7EB;
+  -fx-border-width: 0 0 1 0;
+}
+.table-view .column-header .label {
+  -fx-text-fill: #475569;
+  -fx-font-weight: 800;
+  -fx-font-size: 12px;
+}
+
+.table-row-cell {
+  -fx-background-color: white;
+  -fx-cell-size: 40px;
+}
+.table-row-cell:odd {
+  -fx-background-color: #fcfdff;
+}
+.table-row-cell:selected {
+  -fx-background-color: #e6f0ff;
+  -fx-text-fill: #0b62ff;
+}
+
+.table-cell {
+  -fx-padding: 8 10 8 10;
+  -fx-text-fill: #0f172a;
+  -fx-font-size: 13px;
+}
+
+/* Placeholder */
+.table-view .placeholder .label {
+  -fx-text-fill: #94a3b8;
+  -fx-font-style: italic;
+}
+
+/* Generic buttons used in Actions column */
+.ghost-btn {
+  -fx-background-color: #F3F4F6;
+  -fx-text-fill: #1F2937;
+  -fx-background-radius: 8;
+  -fx-padding: 6 10;
+}
+.danger-btn {
+  -fx-background-color: transparent;
+  -fx-text-fill: #b91c1c;
+  -fx-border-color: #fca5a5;
+  -fx-border-radius: 8;
+  -fx-padding: 6 10;
+}
+.danger-btn:hover { -fx-background-color: #fee2e2; }
+/* Back button: subtle ghost with arrow */
+.back-btn {
+  -fx-background-color: #F3F4F6;
+  -fx-text-fill: #374151;
+  -fx-background-radius: 10;
+  -fx-padding: 6 12;
+  -fx-font-weight: 700;
+  -fx-graphic-text-gap: 8;
+  -fx-border-color: #E5E7EB;
+  -fx-border-radius: 10;
+}
+.back-btn:hover  { -fx-background-color: #E5E7EB; }
+
+/* Back button: subtle ghost with arrow */
+.back-btn {
+  -fx-background-color: #F3F4F6;
+  -fx-text-fill: #374151;
+  -fx-background-radius: 10;
+  -fx-padding: 6 12;
+  -fx-font-weight: 700;
+  -fx-graphic-text-gap: 8;
+  -fx-border-color: #E5E7EB;
+  -fx-border-radius: 10;
+}
+.back-btn:hover  { -fx-background-color: #E5E7EB; }
+.back-btn:pressed{ -fx-background-color: #E2E8F0; }
+
+/* Refresh button: blue outline that fills on hover */
+.refresh-btn {
+  -fx-background-color: transparent;
+  -fx-text-fill: #0b62ff;
+  -fx-background-radius: 10;
+  -fx-border-color: #bcd3ff;
+  -fx-border-radius: 10;
+  -fx-padding: 6 12;
+  -fx-font-weight: 700;
+  -fx-graphic-text-gap: 8;
+}
+.refresh-btn:hover {
+  -fx-background-color: #e6f0ff;
+}
+.refresh-btn:pressed {
+  -fx-background-color: #d8e7ff;
+}
+/* Actions column buttons */
+.action-btn {
+  -fx-background-radius: 10;
+  -fx-padding: 4 10;
+  -fx-font-size: 12px;
+  -fx-font-weight: 700;
+  -fx-graphic-text-gap: 6;
+  -fx-cursor: hand;
+}
+
+/* Open/Questions: blue soft */
+.action-open {
+  -fx-background-color: #e6f0ff;
+  -fx-text-fill: #0b62ff;
+  -fx-border-color: transparent;
+}
+.action-open:hover { -fx-background-color: #d8e7ff; }
+
+/* Edit: neutral ghost */
+.action-edit {
+  -fx-background-radius: 10;
+  -fx-padding: 4 10;
+  -fx-background-color: #f3f4f6;
+  -fx-text-fill: #374151;
+  -fx-border-color: #e5e7eb;
+}
+.action-edit:hover { -fx-background-color: #e5e7eb; }
+
+/* Delete: red outline */
+.action-del {
+  -fx-background-radius: 10;
+  -fx-padding: 4 10;
+  -fx-background-color: transparent;
+  -fx-text-fill: #b91c1c;
+  -fx-border-color: #fca5a5;
+}
+.action-del:hover { -fx-background-color: #fee2e2; }
+
+/* Compact HBox spacing in cell */
+.actions-box { -fx-spacing: 6; }

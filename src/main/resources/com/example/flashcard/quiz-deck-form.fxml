@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<DialogPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.flashcard.QuizDeckFormController" stylesheets="Style/quiz-deck-form.css">
+    <content>
+        <GridPane hgap="10" vgap="10">
+            <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+
+            <Label text="Title" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="titleField" promptText="Required" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Description" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextArea fx:id="descField" prefRowCount="4" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        </GridPane>
+    </content>
+</DialogPane>

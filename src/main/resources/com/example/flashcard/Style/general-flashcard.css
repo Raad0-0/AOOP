@@ -1,109 +1,146 @@
-/* Base */
-.root { -fx-background-color: #FFFFFF; }
+/* App bar + basics (kept) */
+.root { -fx-background-color: linear-gradient(to bottom, #f8fbff, #ffffff); }
+.main-area { -fx-padding: 18 18 28 18; }
 .topbar {
-    -fx-background-color: #FFFFFF;
-    -fx-border-color: #E5E7EB;
-    -fx-border-width: 0 0 1 0;
-    -fx-padding: 0 18 0 18;
+  -fx-background-color: #0B63E5;
+  -fx-border-width: 0 0 1 0;
+  -fx-padding: 0 16;
 }
-.brand-dot { -fx-text-fill: #2563EB; -fx-font-size: 20; -fx-font-weight: bold; }
-.navlink { -fx-background-color: transparent; -fx-text-fill: #6B7280; }
-.navlink-active { -fx-background-color: transparent; -fx-text-fill: #111827; -fx-font-weight: bold; }
-.search {
-    -fx-background-color: #FFFFFF;
-    -fx-border-color: #E5E7EB;
-    -fx-border-radius: 8;
-    -fx-background-radius: 8;
-    -fx-padding: 6 10 6 10;
-}
+.brand-dot { -fx-text-fill: white; -fx-font-size: 18; -fx-font-weight: bold; }
+.navlink { -fx-background-color: transparent; -fx-text-fill: white; }
+.navlink-active {-fx-background-color: transparent; -fx-text-fill: white;  -fx-font-weight: bold; }
 
-/* Layout */
-.main-area { -fx-padding: 18 18 24 18; }
-.section-title { -fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #111827; }
+.section-title { -fx-font-size: 18; -fx-font-weight: 800; -fx-text-fill: #111827; }
 .muted { -fx-text-fill: #6B7280; -fx-font-size: 12; }
 
-/* Buttons */
-.primary-btn {
-    -fx-background-color: #2563EB;
-    -fx-text-fill: white;
-    -fx-background-radius: 8;
-    -fx-font-weight: bold;
-    -fx-padding: 6 14 6 14;
-}
-.ghost-btn {
-    -fx-background-color: #EEF4FF;
-    -fx-text-fill: #2563EB;
-    -fx-background-radius: 8;
-    -fx-padding: 6 14 6 14;
-}
-.fab-mini {
-    -fx-background-color: #2563EB;
-    -fx-text-fill: white;
-    -fx-background-radius: 50;
-    -fx-pref-width: 34;
-    -fx-pref-height: 34;
-    -fx-font-weight: bold;
+/* Buttons (kept with friendlier radii) */
+.primary-btn { -fx-background-color: #2563EB; -fx-text-fill: white; -fx-background-radius: 14; -fx-font-weight: 800; -fx-padding: 8 16; }
+.primary-btn:hover { -fx-background-color: #1E40AF; }
+.ghost-btn { -fx-background-color: #EAF2FF; -fx-text-fill: #2563EB; -fx-background-radius: 14; -fx-padding: 8 16; -fx-font-weight: 700; }
+.pill-btn { -fx-background-color: #22c55e; -fx-text-fill: white; -fx-background-radius: 999; -fx-padding: 8 18; -fx-font-weight: 800; }
+.pill-btn:hover { -fx-background-color: #16a34a; }
+.danger-btn { -fx-background-color: #EF4444; -fx-text-fill: white; -fx-background-radius: 12; -fx-font-weight: 800; -fx-padding: 6 20; }
+
+/* Kid-friendly card stage */
+.card-stage {
+  -fx-padding: 8;
+  -fx-alignment: center;
+  -fx-background-color: transparent;
 }
 
-/* Deck list */
-.deck-card {
-    -fx-background-color: #FFFFFF;
-    -fx-background-radius: 12;
-    -fx-border-color: #E5E7EB;
-    -fx-border-radius: 12;
-    -fx-padding: 12;
-    -fx-effect: dropshadow(gaussian, #EDEFF5, 4, 0.10, 0, 1);
-}
-.deck-active { -fx-background-color: #0B63E5; -fx-text-fill: white; }
-.deck-active .deck-title, .deck-active .deck-meta { -fx-text-fill: white; }
-.deck-title { -fx-font-weight: bold; -fx-text-fill: #111827; }
-.deck-meta { -fx-text-fill: #6B7280; -fx-font-size: 12; }
-
-/* Progress */
-.progress-blue {
-    -fx-accent: #3B82F6;
-    -fx-control-inner-background: #EEF4FF;
-    -fx-background-insets: 0;
-    -fx-background-radius: 6;
+/* Colorful panel with playful shadow */
+.card-panel {
+  -fx-pref-width: 880;
+  -fx-pref-height: 520;
+  -fx-background-radius: 22;
+  -fx-background-insets: 0;
+  -fx-background-color:
+      radial-gradient(center 30% 20%, radius 120%, #a5d8ff, #60a5fa),
+      linear-gradient(to bottom, rgba(255,255,255,0.35), rgba(255,255,255,0.05));
+  -fx-effect: dropshadow(gaussian, rgba(37,99,235,0.35), 24, 0.26, 0, 10);
+  -fx-border-color: rgba(255,255,255,0.65);
+  -fx-border-radius: 22;
 }
 
+/* Top strip: mascot + chip */
+.card-top { -fx-padding: 18 22 0 22; }
+.mascot { -fx-font-size: 26; -fx-text-fill: #ffffff; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 6, 0.2, 0, 1); }
+.chip-prompt, .chip-answer {
+  -fx-background-radius: 999; -fx-padding: 4 12;
+  -fx-font-weight: 800; -fx-text-fill: white; -fx-font-size: 12;
+}
+.chip-prompt { -fx-background-color: #10b981; }
+.chip-answer { -fx-background-color: #f59e0b; }
 
+/* Big, readable card text */
+.card-big {
+  -fx-font-size: 28;
+  -fx-text-fill: #ffffff;
+  -fx-font-weight: 900;
+  -fx-text-alignment: center;
+  -fx-wrap-text: true;
+  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.55), 10, 0.3, 0, 3);
+}
+.hint { -fx-text-fill: #e5eefc; -fx-font-size: 12; }
 
-/* Card viewer */
-.card-surface {
-    -fx-background-color: #FFFFFF;
-    -fx-background-radius: 14;
-    -fx-border-color: #E5E7EB;
-    -fx-border-radius: 14;
-    -fx-padding: 24;
-    -fx-effect: dropshadow(gaussian, #E5E7EB, 8, 0.12, 0, 2);
+/* Friendly badges on answer side */
+.badge, .badge-soft {
+  -fx-background-radius: 999;
+  -fx-padding: 4 10;
+  -fx-font-weight: 800;
+  -fx-font-size: 12;
+  -fx-text-fill: white;
+}
+.badge { -fx-background-color: #22c55e; }
+.badge-soft { -fx-background-color: rgba(255,255,255,0.25); }
+
+/* Decorative sticker in the corner */
+.sticker {
+  -fx-text-fill: rgba(255,255,255,0.85);
+  -fx-font-size: 26;
+  -fx-translate-x: -14;
+  -fx-translate-y: -14;
+  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 8, 0.3, 0, 2);
 }
 
-.card-surface > .vbox {
-    -fx-alignment: center;
+/* Images look neat on the panel */
+.image-view { -fx-background-radius: 16; }
+
+
+.flip-card {
+  -fx-pref-width: 880;
+  -fx-pref-height: 520;
+  -fx-alignment: center;
+  -fx-background-color: transparent;
+  -fx-padding: 10;
+  -fx-perspective-origin: 50% 50%;
 }
 
-.card-text {
-    -fx-font-size: 22;
-    -fx-text-fill: #111827;
-    -fx-line-spacing: 4;
-    -fx-font-weight: bold;
-    -fx-text-alignment: center;
-
-}
-.hint { -fx-text-fill: #9CA3AF; -fx-font-size: 12; }
-
-
-/* Button variants for the unified control row */
-.pill-btn {
-    -fx-background-color: #20d79ab6;
-    -fx-text-fill: #374151;
-    -fx-background-radius: 16;
-    -fx-font-weight: bold;
-    -fx-padding: 6 14 6 14;
-    -fx-border-color: #10B981;
-    -fx-border-radius: 18;
-    -fx-border-width: 2;
+/* Rotating inner element (3D-like) */
+.flip-inner {
+  -fx-pref-width: 820;
+  -fx-pref-height: 460;
+  -fx-background-color: transparent;
+  -fx-border-color: rgba(255,255,255,0.55);
+  -fx-border-radius: 22;
+  -fx-background-radius: 22;
+  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.28), 24, 0.22, 0, 8);
 }
 
+/* Faces share card styling */
+.flip-face {
+  -fx-background-radius: 22;
+  -fx-background-insets: 0;
+  -fx-pref-width: 820;
+  -fx-pref-height: 460;
+}
+
+/* Front background */
+.flip-face.front {
+  -fx-background-color:
+      radial-gradient(center 30% 20%, radius 120%, #a5d8ff, #60a5fa),
+      linear-gradient(to bottom, rgba(255,255,255,0.35), rgba(255,255,255,0.05));
+}
+
+/* Back background (different color) */
+.flip-face.back {
+  -fx-background-color:
+      radial-gradient(center 30% 20%, radius 120%, #fecaca, #f87171),
+      linear-gradient(to bottom, rgba(255,255,255,0.35), rgba(255,255,255,0.05));
+}
+
+.flip-face.back .back-counter {
+  -fx-rotate: 180;
+}
+
+/* Flip animation states (toggled by controller) */
+.flip-inner.front-state { -fx-rotate: 0; }
+.flip-inner.back-state  { -fx-rotate: 180; }
+
+/* Smooth rotate transition via CSS animation hint (controller will animate) */
+.flip-inner {
+  -fx-opacity: 1;
+}
+
+/* flip-inner rotates 0 or 180 deg. The back face content needs to counter-rotate to show upright. */
 

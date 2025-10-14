@@ -4,9 +4,122 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="8184bedb-618a-450d-9266-75d90868920d" name="Changes" comment="Also style annd picture">
+    <list default="true" id="8184bedb-618a-450d-9266-75d90868920d" name="Changes" comment="new changes">
+      <change afterPath="$PROJECT_DIR$/server-node/db/more cards.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server-node/routes/decks.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server-node/routes/flashcards.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server-node/routes/general.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server-node/routes/guardian.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server-node/routes/kids-decks.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server-node/routes/notes.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server-node/routes/quiz-questions.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server-node/routes/quizzes.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/CustomizeFlashcardController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/DeckFormController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/DecksController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/FlashcardFormController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/FlashcardsController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/KidsLibraryController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/NotesController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/QuizDeckFormController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/QuizDecksController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/QuizPageController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/QuizTakingController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/QuizzesFormController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/Session.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/model/Deck.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/model/Flashcard.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/model/QuizDeck.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/model/QuizQuestion.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/model/dto/DeckCreate.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/model/dto/DeckUpdate.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/model/dto/FlashcardCreate.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/model/dto/FlashcardUpdate.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/model/dto/QuizDeckCreate.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/model/dto/QuizDeckUpdate.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/model/dto/QuizQuestionCreate.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/model/dto/QuizQuestionUpdate.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/net/HttpUtil.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/rt/RealTimeClient.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/service/DeckService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/service/FlashcardService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/service/QuizDeckService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/service/QuizQuestionService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/service/http/HttpDeckService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/service/http/HttpFlashcardService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/service/http/HttpKidsDeckService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/service/http/HttpQuizDeckService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/service/http/HttpQuizQuestionService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/util/RandomIconPool.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/Style/quiz-deck-form.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/Style/quiz-decks.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/Style/quiz-form.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/Style/quiz-page.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/deck-form.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/decks.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/flashcard-form.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/flashcards.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/quiz-deck-form.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/quiz-decks.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/quiz-form.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/quiz-page.fxml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server-node/db/dummy data query.txt" beforeDir="false" afterPath="$PROJECT_DIR$/server-node/db/dummy data query.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server-node/db/schema.sql" beforeDir="false" afterPath="$PROJECT_DIR$/server-node/db/schema.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server-node/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/server-node/index.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server-node/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/server-node/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server-node/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/server-node/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server-node/routes/auth.js" beforeDir="false" afterPath="$PROJECT_DIR$/server-node/routes/auth.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/flashcard/AchievementController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/flashcard/ApiClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/ApiClient.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/flashcard/FlashdeckController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/FlashdeckController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/flashcard/ForgotPasswordController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/ForgotPasswordController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/flashcard/GeneralDashboardController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/GeneralDashboardController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/flashcard/GeneralFlashcardController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/GeneralFlashcardController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/flashcard/GuardianDashboardController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/GuardianDashboardController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/flashcard/HelloApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/HelloApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/flashcard/KidFlashcardController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/flashcard/KidLibraryControllerr.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/flashcard/LoginController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/LoginController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/flashcard/ManagmentController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/flashcard/MessagingController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/flashcard/NoteController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/flashcard/QuizController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/ContextBus.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/flashcard/QuizzesController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/QuizzesController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/flashcard/RegisterController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/RegisterController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/flashcard/SceneNavigator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/flashcard/SceneNavigator.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/flashcard/WelcomeController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/module-info.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/module-info.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/Style/customize-flashcard.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/Style/customize-flashcard.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/Style/forgot.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/Style/forgot.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/Style/general-dashboard.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/Style/general-dashboard.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/Style/general-flashcard.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/Style/general-flashcard.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/Style/guardian-dashboard.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/Style/guardian-dashboard.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/Style/kid-flashcard.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/Style/kid-flashcard.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/Style/login.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/Style/login.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/Style/notes.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/Style/notes.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/Style/quizzes.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/Style/quizzes.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/achievements.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/achievements.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/customize-flashcard.fxml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/customize-notes.fxml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/flashdeck.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/flashdeck.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/forgot-password.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/forgot-password.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/general-dashboard.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/general-dashboard.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/general-flashcard.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/general-flashcard.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/guardian-dashboard.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/guardian-dashboard.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/kid-flashcard.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/kid-flashcard.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/kid-library.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/kid-library.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/login.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/login.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/managment.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/managment.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/messaging.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/messaging.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/notes.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/notes.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/popup.fxml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/quiz.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/quiz-taking.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/quizzes.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/quizzes.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/register.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/register.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/welcome.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/flashcard/welcome.fxml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -22,8 +135,25 @@
     </option>
   </component>
   <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="master" />
+      </map>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;Raad0-0&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/Raad0-0/AOOP.git&quot;,
+    &quot;accountId&quot;: &quot;d0910e26-fc56-44cf-b6be-c4a94531abeb&quot;
+  }
+}</component>
   <component name="MavenImportPreferences">
     <option name="generalSettings">
       <MavenGeneralSettings>
@@ -50,17 +180,26 @@
     "Application.HelloApplication.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "git-widget-placeholder": "master",
+    "git-widget-placeholder": "ver2.0",
     "ignore.virus.scanning.warn.message": "true",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/raada/Documents/Fake Project/flashcard/src/main/resources/com/example/flashcard/flashdeck.fxml",
-    "settings.editor.selected.configurable": "vcs.Git"
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.0",
+    "settings.editor.selected.configurable": "preferences.lookFeel"
   }
 }]]></component>
   <component name="RecentsManager">
+    <key name="CreateClassDialog.RecentsKey">
+      <recent name="com.example.flashcard" />
+    </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\raada\Documents\Fake Project\flashcard\src\main\resources\com\example\flashcard" />
       <recent name="C:\Users\raada\Documents\Fake Project\flashcard\src\main\resources\com\example\flashcard\Style" />
+    </key>
+    <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
+      <recent name="com.example.flashcard" />
     </key>
   </component>
   <component name="RunManager">
@@ -69,7 +208,7 @@
       <module name="flashcard" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="com.example.flashcard.*" />
+          <option name="PATTERN" value="com.example.flashcard.services.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
@@ -111,7 +250,15 @@
       <option name="project" value="LOCAL" />
       <updated>1758409230462</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="new changes">
+      <option name="closed" value="true" />
+      <created>1758411327638</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1758411327638</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -128,7 +275,8 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Onek boro change. All pages done. static akare done. dynamic korte hobe." />
     <MESSAGE value="Also style annd picture" />
-    <option name="LAST_COMMIT_MESSAGE" value="Also style annd picture" />
+    <MESSAGE value="new changes" />
+    <option name="LAST_COMMIT_MESSAGE" value="new changes" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

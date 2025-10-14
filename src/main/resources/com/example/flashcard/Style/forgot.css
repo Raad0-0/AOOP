@@ -1,59 +1,51 @@
-/* Root and card */
-.auth-root {
-    -fx-background-color: rgba(245, 247, 250, 1);
+.root {
+  -fx-background-color: linear-gradient(to bottom, #f7f9fc, #f2f5f9);
+  -fx-font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  -fx-text-fill: #0f172a;
 }
+StackPane { -fx-padding: 36; }
+
 .card {
-    -fx-background-color: white;
-    -fx-background-radius: 16;
-    -fx-effect: dropshadow(gaussian, rgba(16,24,40,0.08), 16, 0.2, 0, 4);
+  -fx-background-color: white;
+  -fx-background-radius: 20;
+  -fx-effect: dropshadow(gaussian, rgba(16,24,40,0.08), 24, 0.12, 0, 8);
+  -fx-padding: 28;
+  -fx-max-width: 480;
 }
 
-/* Typography */
-.title {
-    -fx-font-size: 26px;
-    -fx-font-weight: 700;
-    -fx-text-fill: #111827;
+.title { -fx-font-size: 18px; -fx-font-weight: 700; -fx-text-fill: #0f172a; }
+.subtitle { -fx-font-size: 13px; -fx-text-fill: #475569; }
+
+.field-label { -fx-font-size: 12px; -fx-text-fill: #1f2937; -fx-font-weight: 600; }
+.info { -fx-font-size: 12px; -fx-text-fill: #0f766e; }
+.error { -fx-font-size: 12px; -fx-text-fill: #b91c1c; }
+.success { -fx-font-size: 12px; -fx-text-fill: #065f46; }
+
+.text-input, .password-field {
+  -fx-pref-height: 42;
+  -fx-background-color: #f3f4f6;
+  -fx-background-radius: 10;
+  -fx-border-color: transparent;
+  -fx-padding: 0 12 0 12;
+  -fx-font-size: 13px;
 }
-.subtitle {
-    -fx-font-size: 13px;
-    -fx-text-fill: #6B7280;
-}
-.field-label {
-    -fx-font-size: 12px;
-    -fx-text-fill: #374151;
+.text-input:focused, .password-field:focused {
+  -fx-background-color: #eef2ff;
+  -fx-border-color: #6366f1;
+  -fx-border-width: 1;
 }
 
-/* Inputs and buttons */
-.text-input-lg {
-    -fx-pref-height: 44px;
-    -fx-background-radius: 10;
-}
 .btn-primary {
-    -fx-background-color: #2563EB;
-    -fx-text-fill: white;
-    -fx-font-weight: 600;
-    -fx-background-radius: 10;
+  -fx-background-color: #3b82f6;
+  -fx-text-fill: white;
+  -fx-font-weight: 700;
+  -fx-background-radius: 12;
+  -fx-pref-width: 420;
+  -fx-pref-height: 44;
+  -fx-effect: dropshadow(gaussian, rgba(59,130,246,0.35), 10, 0.2, 0, 4);
 }
-.btn-primary:hover {
-    -fx-background-color: #1E49D8;
-}
-.message {
-    -fx-text-fill: #D32F2F;
-}
+.btn-primary:hover  { -fx-background-color: #2563eb; }
+.btn-primary:pressed{ -fx-background-color: #1d4ed8; }
 
-/* Password row and icon button */
-.password-row .icon-btn {
-    -fx-background-color: transparent;
-    -fx-background-radius: 8;
-    -fx-pref-width: 44px;
-    -fx-pref-height: 44px;
-    -fx-cursor: hand;
-    -fx-border-color: #E5E7EB;
-    -fx-border-radius: 10;
-}
-.icon-btn.eye {
-    -fx-graphic: url("logo/eye-closed.png");
-}
-.icon-btn.eye.open {
-    -fx-graphic: url("logo/eye-open.png");
-}
+.hyperlink { -fx-text-fill: #2563eb; -fx-underline: false; }
+.hyperlink:hover { -fx-underline: true; }

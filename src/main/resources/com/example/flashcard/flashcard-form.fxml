@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<DialogPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.flashcard.FlashcardFormController"
+            minWidth="660" prefWidth="760" stylesheets="@Style/flashcard-form.css">
+
+    <headerText>Add / Edit Flashcard</headerText>
+
+    <content>
+        <GridPane hgap="14" vgap="12">
+            <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+            <!-- Question -->
+            <Label text="Question" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <VBox spacing="8" GridPane.rowIndex="0" GridPane.columnIndex="1">
+                <TextArea fx:id="questionTextArea" promptText="Enter question text..." prefRowCount="3"/>
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <TextField fx:id="questionImageField" promptText="https://image (leave empty = default)"/>
+                    <Button fx:id="qChooseBtn" text="Choose file…"/>
+                    <Button fx:id="qClearBtn" text="Clear"/>
+                    <ImageView fx:id="qPreview" fitWidth="72" fitHeight="72" preserveRatio="true" smooth="true"/>
+                </HBox>
+            </VBox>
+
+            <!-- Answer -->
+            <Label text="Answer" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <VBox spacing="8" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                <TextArea fx:id="answerTextArea" promptText="Enter answer text..." prefRowCount="3"/>
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <TextField fx:id="answerImageField" promptText="https://image (leave empty = default)"/>
+                    <Button fx:id="aChooseBtn" text="Choose file…"/>
+                    <Button fx:id="aClearBtn" text="Clear"/>
+                    <ImageView fx:id="aPreview" fitWidth="72" fitHeight="72" preserveRatio="true" smooth="true"/>
+                </HBox>
+            </VBox>
+
+
+            <!-- Errors -->
+            <Label fx:id="errorLabel" textFill="#B91C1C" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+        </GridPane>
+    </content>
+
+    <buttonTypes>
+        <ButtonType fx:constant="OK"/>
+        <ButtonType fx:constant="CANCEL"/>
+    </buttonTypes>
+</DialogPane>

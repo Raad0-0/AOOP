@@ -38,6 +38,11 @@
     -fx-background-radius: 10; -fx-padding: 8 16;
 }
 
+.dlt-btn-primary {
+    -fx-background-color: #f44747; -fx-text-fill: white; -fx-font-weight: bold;
+    -fx-background-radius: 10; -fx-padding: 8 16;
+}
+
 /* Toggle switch (simple) */
 .switch {
     -fx-background-color: #E5E7EB;

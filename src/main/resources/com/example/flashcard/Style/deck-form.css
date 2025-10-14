@@ -1,0 +1,80 @@
+/* Dialog shell */
+.dialog-pane {
+  -fx-background-color: #ffffff;
+  -fx-background-insets: 0;
+  -fx-background-radius: 14;
+  -fx-border-color: #e5e7eb;
+  -fx-border-radius: 14;
+  -fx-effect: dropshadow(gaussian, rgba(2,6,23,0.12), 18, 0.22, 0, 6);
+  -fx-padding: 0;
+}
+
+/* Content */
+.dialog-pane > .content {
+  -fx-background-color: transparent;
+  -fx-padding: 16;
+}
+
+/* Grid */
+.grid-pane { -fx-vgap: 12; -fx-hgap: 10; }
+
+/* Labels */
+.label {
+  -fx-text-fill: #19223a;
+  -fx-font-size: 13px;
+  -fx-font-weight: 800;
+  -fx-padding: 2 0;
+}
+
+/* TextField and TextArea */
+.text-field, .text-area {
+  -fx-background-color: #fff;
+  -fx-background-radius: 10;
+  -fx-border-color: #cbd5e1;
+  -fx-border-radius: 10;
+  -fx-padding: 8 12;
+  -fx-font-size: 13px;
+}
+.text-area { -fx-padding: 10 12; }
+.text-field:focused, .text-area:focused {
+  -fx-border-color: #2563eb;
+  -fx-background-color: #f5f8ff;
+}
+
+/* ChoiceBox */
+.choice-box {
+  -fx-background-color: #fff;
+  -fx-background-radius: 10;
+  -fx-border-color: #cbd5e1;
+  -fx-border-radius: 10;
+  -fx-padding: 8 12;
+  -fx-font-size: 13px;
+}
+.choice-box:focused {
+  -fx-border-color: #2563eb;
+  -fx-background-color: #f2fbff;
+}
+
+/* Button bar and buttons */
+.dialog-pane > .button-bar {
+  -fx-background-color: #fff;
+  -fx-border-color: #e5e7eb;
+  -fx-border-width: 1 0 0 0;
+  -fx-padding: 12 20;
+}
+.button {
+  -fx-background-radius: 10;
+  -fx-padding: 7 16;
+  -fx-font-weight: 800;
+  -fx-font-size: 13px;
+}
+.button:default {
+  -fx-background-color: #2563eb;
+  -fx-text-fill: white;
+}
+.button:default:hover { -fx-background-color: #174db1; }
+.button:cancel {
+  -fx-background-color: #eaf2ff;
+  -fx-text-fill: #1f2937;
+}
+.button:cancel:hover { -fx-background-color: #d6e4f0; }

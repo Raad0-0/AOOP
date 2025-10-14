@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.flashcard.QuizDecksController"
+            stylesheets="@Style/quiz-decks.css">
+
+    <!-- Top toolbar -->
+    <top>
+        <ToolBar>
+            <Button fx:id="backBtn" text="Back" styleClass="back-btn"/>
+            <Label text="Quizzes" styleClass="h1"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="searchField" promptText="Search by title" prefWidth="260"/>
+            <Separator orientation="VERTICAL"/>
+            <Button fx:id="addBtn" text="+ Add Quiz" styleClass="primary-light"/>
+            <Button fx:id="refreshBtn" text="Refresh" styleClass="refresh-btn"/>
+        </ToolBar>
+    </top>
+
+    <!-- Main content -->
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="12" right="12" bottom="12" left="12"/>
+            </padding>
+
+            <TableView fx:id="quizTable"
+                       prefHeight="600.0"
+                       tableMenuButtonVisible="true">
+                <columns>
+                    <TableColumn fx:id="titleCol" text="Title" prefWidth="300"/>
+                    <TableColumn fx:id="countCol" text="Questions" prefWidth="120"/>
+                    <TableColumn fx:id="updatedCol" text="Updated" prefWidth="180"/>
+                    <TableColumn fx:id="actionsCol" text="Actions" prefWidth="220"/>
+                </columns>
+                <placeholder>
+                    <Label text="No quizzes yet."/>
+                </placeholder>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>

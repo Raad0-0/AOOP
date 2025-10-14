@@ -1,0 +1,78 @@
+-- New general decks for owner 1
+INSERT INTO decks (owner_id, audience, name, subject, description)
+VALUES
+  (1, 'general_users', 'Algorithms & Data Structures', 'Computer Science', 'Big-O, arrays, trees'),
+  (1, 'general_users', 'Spanish Vocabulary: Travel', 'Languages', 'Core travel phrases and words');
+
+-- New kids decks for owners 2 and 3
+INSERT INTO decks (owner_id, audience, name, subject, description)
+VALUES
+  (2, 'kids', 'Kids: Reading Basics', 'English', 'Sight words and phonics'),
+  (3, 'kids', 'Kids: Shapes & Colors', 'Mathematics', 'Basic shapes and primary colors');
+
+-- New general decks for owner 1
+INSERT INTO decks (owner_id, audience, name, subject, description)
+VALUES
+  (1, 'general_users', 'Algorithms & Data Structures', 'Computer Science', 'Big-O, arrays, trees'),
+  (1, 'general_users', 'Spanish Vocabulary: Travel', 'Languages', 'Core travel phrases and words');
+
+-- New kids decks for owners 2 and 3
+INSERT INTO decks (owner_id, audience, name, subject, description)
+VALUES
+  (2, 'kids', 'Kids: Reading Basics', 'English', 'Sight words and phonics'),
+  (3, 'kids', 'Kids: Shapes & Colors', 'Mathematics', 'Basic shapes and primary colors');
+
+-- Deck 1: Calculus I Essentials (general_users)
+INSERT INTO flashcards (deck_id, creator_id, question, answer, subject)
+VALUES
+  (1, 1, 'Chain rule formula?', 'd/dx f(g(x)) = f''(g(x))·g''(x)', 'Mathematics'),
+  (1, 1, 'Integral of x dx?', 'x^2/2 + C', 'Mathematics'),
+  (1, 1, 'Derivative of sin(x)?', 'cos(x)', 'Mathematics');
+
+-- Deck 2: Biology: Cell Structure (general_users)
+INSERT INTO flashcards (deck_id, creator_id, question, answer, subject)
+VALUES
+  (2, 1, 'Nucleus primary role?', 'Stores DNA; controls the cell', 'Science'),
+  (2, 1, 'Chloroplast occurs in which cells?', 'Plant cells and some algae', 'Science'),
+  (2, 1, 'Lysosome function?', 'Digestion of waste materials', 'Science');
+
+-- Deck 3: Kids: Math Basics (kids)
+INSERT INTO flashcards (deck_id, creator_id, audience, question, answer, subject)
+VALUES
+  (3, 2, 'kids', '5 - 2 = ?', '3', 'Mathematics'),
+  (3, 2, 'kids', '10 - 6 = ?', '4', 'Mathematics'),
+  (3, 2, 'kids', 'Count the stars: ⭐⭐⭐⭐', '4', 'Mathematics');
+
+-- Deck 4: Kids: Animals & Colors (kids)
+INSERT INTO flashcards (deck_id, creator_id, audience, question, answer, subject)
+VALUES
+  (4, 3, 'kids', 'What color are bananas?', 'Yellow', 'Science'),
+  (4, 3, 'kids', 'Name the animal: 🐱', 'Cat', 'Science'),
+  (4, 3, 'kids', 'Which is a bird? (Dog, Parrot, Fish)', 'Parrot', 'Science');
+
+-- Deck X: Algorithms & Data Structures (assume deck_id = 5)
+INSERT INTO flashcards (deck_id, creator_id, question, answer, subject)
+VALUES
+  (5, 1, 'Time complexity of binary search?', 'O(log n)', 'Computer Science'),
+  (5, 1, 'Inorder traversal of BST yields?', 'Sorted keys (ascending)', 'Computer Science'),
+  (5, 1, 'Stable sorting examples?', 'Merge Sort, Insertion Sort, Bubble Sort', 'Computer Science');
+
+-- Deck Y: Spanish Vocabulary: Travel (assume deck_id = 6)
+INSERT INTO flashcards (deck_id, creator_id, question, answer, subject)
+VALUES
+  (6, 1, '“Hello” in Spanish?', 'Hola', 'Languages'),
+  (6, 1, '“Where is the bathroom?”', '¿Dónde está el baño?', 'Languages'),
+  (6, 1, '“Thank you very much”', 'Muchas gracias', 'Languages');
+-- Deck Z: Kids: Reading Basics (assume deck_id = 7)
+INSERT INTO flashcards (deck_id, creator_id, audience, question, answer, subject)
+VALUES
+  (7, 2, 'kids', 'Spell “CAT”', 'C-A-T', 'English'),
+  (7, 2, 'kids', 'Find the vowel in “DOG”', 'O', 'English'),
+  (7, 2, 'kids', 'Rhymes with “bat”', 'Cat, hat, mat', 'English');
+
+-- Deck W: Kids: Shapes & Colors (assume deck_id = 8)
+INSERT INTO flashcards (deck_id, creator_id, audience, question, answer, subject)
+VALUES
+  (8, 3, 'kids', 'How many sides does a square have?', '4', 'Mathematics'),
+  (8, 3, 'kids', 'Which color mixed with blue makes green?', 'Yellow', 'Mathematics'),
+  (8, 3, 'kids', 'Identify: ◯', 'Circle', 'Mathematics');

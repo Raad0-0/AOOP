@@ -1,0 +1,92 @@
+/* Base shells */
+.main-area { -fx-padding: 16 18 24 18; }
+.main-scroll { -fx-background-color: transparent; }
+
+.topbar { -fx-background-color: #0B63E5; -fx-padding: 0 16; }
+.brand-dot { -fx-text-fill: white; -fx-font-size: 18; -fx-font-weight: 800; }
+.navlink, .navlink-active {
+  -fx-background-color: transparent;
+  -fx-text-fill: white;
+  -fx-padding: 6 10;
+  -fx-background-radius: 8;
+}
+.navlink:hover { -fx-background-color: rgba(255,255,255,0.12); }
+.navlink-active { -fx-font-weight: bold; -fx-background-color: rgba(255,255,255,0.18); }
+
+/* Sidebar */
+.side-bar {
+  -fx-background-color: #FFFFFF;
+  -fx-border-color: #E5E7EB;
+  -fx-border-width: 0 1 0 0;
+  -fx-padding: 10 10;
+}
+.side-item, .side-item-active {
+  -fx-background-radius: 8;
+  -fx-padding: 8 10;
+  -fx-cursor: hand;
+}
+.side-item:hover { -fx-background-color: #F3F4F6; }
+.side-item-active { -fx-background-color: #EBF2FF; }
+
+/* Headings */
+.page-title { -fx-font-size: 22; -fx-font-weight: bold; -fx-text-fill: #111827; }
+.page-sub   { -fx-font-size: 12; -fx-text-fill: #6B7280; }
+.section-title { -fx-font-size: 14; -fx-font-weight: 800; -fx-text-fill: #111827; }
+.h3 { -fx-font-size: 13; -fx-font-weight: 700; -fx-text-fill: #111827; }
+.muted { -fx-text-fill: #6B7280; -fx-font-size: 12; }
+
+/* Buttons */
+.primary-btn {
+  -fx-background-color: #2563EB;
+  -fx-text-fill: white;
+  -fx-background-radius: 8;
+  -fx-font-weight: bold;
+  -fx-padding: 6 12;
+}
+.primary-btn:hover { -fx-background-color: #1E40AF; }
+
+.outline-btn {
+  -fx-background-color: transparent;
+  -fx-text-fill: #1F2937;
+  -fx-border-color: #E5E7EB;
+  -fx-border-radius: 8;
+  -fx-background-radius: 8;
+  -fx-padding: 6 12;
+}
+.outline-btn:hover { -fx-background-color: #F3F4F6; }
+
+/* Quiz grid */
+#quizGrid { -fx-padding: 2 0 6 0; }
+
+.quiz-card {
+  -fx-background-color: #FFFFFF;
+  -fx-background-radius: 12;
+  -fx-padding: 12;
+  -fx-effect: dropshadow(gaussian, #E5E7EB, 8, 0.12, 0, 2);
+  -fx-border-color: transparent;
+}
+.quiz-title { -fx-font-weight: bold; -fx-text-fill: #111827; }
+.quiz-meta  { -fx-text-fill: #6B7280; -fx-font-size: 12; }
+.quiz-info  { -fx-text-fill: #64748B; }
+
+/* Cards (performance panel) */
+.card {
+  -fx-background-color: #FFFFFF;
+  -fx-background-radius: 12;
+  -fx-padding: 12;
+  -fx-effect: dropshadow(gaussian, #E5E7EB, 8, 0.12, 0, 2);
+}
+.subcard {
+  -fx-background-color: #F8FAFC;
+  -fx-background-radius: 10;
+  -fx-padding: 10;
+}
+
+/* Links */
+.link {
+  -fx-text-fill: #2563EB;
+}
+.link:hover { -fx-underline: true; }
+
+/* Utility */
+Region { -fx-background-color: transparent; }

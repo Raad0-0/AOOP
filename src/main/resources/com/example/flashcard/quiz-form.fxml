@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<DialogPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.flashcard.QuizzesFormController"
+            stylesheets="@Style/quiz-form.css">
+
+    <!-- Optional header to get header styling -->
+    <headerText>Create or edit question</headerText>
+
+    <content>
+        <GridPane hgap="10" vgap="10">
+            <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+
+            <!-- Prompt -->
+            <Label text="Question" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextArea fx:id="questionField" prefRowCount="4" wrapText="true" promptText="Enter question"
+                      GridPane.rowIndex="0" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS"/>
+
+            <Label text="Question media URL" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="qMediaField" promptText="https://..." prefWidth="420"
+                       GridPane.rowIndex="1" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS"/>
+
+            <!-- MCQ section -->
+            <Separator GridPane.rowIndex="2" GridPane.columnIndex="0" GridPane.columnSpan="2"/>
+            <Label text="Multiple Choice" styleClass="h3" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <Label text="Choices (comma-separated)" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+            <TextField fx:id="choicesField" promptText="e.g., Red, Blue, Green, Yellow" prefWidth="420"
+                       GridPane.rowIndex="4" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS"/>
+            <Label text="Correct index (0-based)" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="correctIndexField" promptText="Select index"
+                      GridPane.rowIndex="5" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS"/>
+        </GridPane>
+    </content>
+
+    <!-- Buttons pick up default/cancel styles automatically -->
+    <buttonTypes>
+        <ButtonType fx:constant="OK"/>
+        <ButtonType fx:constant="CANCEL"/>
+    </buttonTypes>
+</DialogPane>

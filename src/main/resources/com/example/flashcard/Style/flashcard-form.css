@@ -1,0 +1,108 @@
+/* Dialog shell */
+.dialog-pane {
+  -fx-background-color: #ffffff;
+  -fx-background-insets: 0;
+  -fx-background-radius: 12;
+  -fx-border-color: #e5e7eb;
+  -fx-border-radius: 12;
+  -fx-effect: dropshadow(gaussian, rgba(2,6,23,0.12), 18, 0.22, 0, 6);
+}
+
+/* Header */
+.dialog-pane > .header-panel {
+  -fx-background-color: #fff;
+  -fx-border-color: #e5e7eb;
+  -fx-border-width: 0 0 1 0;
+  -fx-padding: 12 16;
+}
+.dialog-pane > .header-panel .label {
+  -fx-text-fill: #0f172a;
+  -fx-font-size: 16px;
+  -fx-font-weight: 800;
+}
+
+/* Content */
+.dialog-pane > .content {
+  -fx-background-color: #ffffff;
+  -fx-padding: 16;
+}
+
+/* Labels */
+.label {
+  -fx-text-fill: #111827;
+  -fx-font-size: 12px;
+  -fx-font-weight: 800;   /* solid label */
+}
+
+/* Inputs */
+.text-field, .text-area {
+  -fx-background-color: #ffffff;
+  -fx-background-radius: 10;
+  -fx-border-color: #cbd5e1;        /* solid edge */
+  -fx-border-radius: 10;
+  -fx-padding: 8 10;
+  -fx-font-size: 13px;
+}
+.text-area { -fx-padding: 10 12; }
+.text-field:focused, .text-area:focused {
+  -fx-border-color: #2563eb;        /* strong focus */
+  -fx-background-color: #f5f8ff;
+}
+
+/* Image previews framed */
+.image-view, .image-view > ImageView, #qPreview, #aPreview {
+  -fx-background-color: #ffffff;
+  -fx-border-color: #e5e7eb;
+  -fx-border-radius: 8;
+  -fx-background-radius: 8;
+  -fx-padding: 2;
+}
+
+/* Buttons */
+.button {
+  -fx-background-radius: 10;
+  -fx-padding: 7 12;
+  -fx-font-weight: 700;
+  -fx-cursor: hand;
+}
+
+/* Choose/Clear small buttons */
+#qChooseBtn, #aChooseBtn {
+  -fx-background-color: #2563eb;
+  -fx-text-fill: white;
+}
+#qChooseBtn:hover, #aChooseBtn:hover { -fx-background-color: #1e40af; }
+
+#qClearBtn, #aClearBtn {
+  -fx-background-color: #f3f4f6;
+  -fx-text-fill: #1f2937;
+  -fx-border-color: #e5e7eb;
+}
+#qClearBtn:hover, #aClearBtn:hover { -fx-background-color: #e5e7eb; }
+
+/* ButtonBar */
+.dialog-pane > .button-bar {
+  -fx-background-color: #ffffff;
+  -fx-border-color: #e5e7eb;
+  -fx-border-width: 1 0 0 0;
+  -fx-padding: 10 16;
+}
+.button:default {
+  -fx-background-color: #2563eb;
+  -fx-text-fill: white;
+}
+.button:default:hover { -fx-background-color: #1e40af; }
+.button:cancel {
+  -fx-background-color: #e5e7eb;
+  -fx-text-fill: #111827;
+}
+.button:cancel:hover { -fx-background-color: #cbd5e1; }
+
+/* Error line */
+#errorLabel {
+  -fx-text-fill: #b91c1c;
+  -fx-font-weight: 700;
+}
+
+/* Solid layout helpers inside VBoxes/HBoxes */
+.hbox, .vbox { -fx-spacing: 8; }

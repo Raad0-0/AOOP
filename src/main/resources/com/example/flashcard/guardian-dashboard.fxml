@@ -3,7 +3,6 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
@@ -11,7 +10,7 @@
 
 <BorderPane stylesheets="@Style/guardian-dashboard.css" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.flashcard.GuardianDashboardController">
 
-    <!-- Top minimalist bar -->
+    <!-- Top bar -->
     <top>
         <HBox alignment="CENTER_LEFT" prefHeight="48.0" spacing="12.0" styleClass="topbar">
             <Label styleClass="brand-dot" text="✱" />
@@ -23,12 +22,26 @@
     <!-- Sidebar -->
     <left>
         <VBox prefWidth="190.0" spacing="6.0" styleClass="sidebar">
-            <HBox fx:id="dashboardButton" accessibleRole="BUTTON" alignment="CENTER_LEFT" spacing="10.0" styleClass="side-item-active"><Label text="🏠" /><Label text="Dashboard" /></HBox>
-            <HBox fx:id="noteButton" accessibleRole="BUTTON" alignment="CENTER_LEFT" spacing="10.0" styleClass="side-item"><Label text="📝" /><Label text="Notes" /></HBox>
-            <HBox fx:id="flashcardButton" accessibleRole="BUTTON" alignment="CENTER_LEFT" spacing="10.0" styleClass="side-item"><Label text="🗂" /><Label text="Flashcards" /></HBox>
-            <HBox fx:id="quizzesButton" accessibleRole="BUTTON" alignment="CENTER_LEFT" spacing="10.0" styleClass="side-item"><Label text="📝" /><Label text="Quizzes" /></HBox>
-            <HBox accessibleRole="BUTTON" alignment="CENTER_LEFT" spacing="10.0" styleClass="side-item"><Label text="📊" /><Label text="Activity" /></HBox>
+            <HBox fx:id="dashboardButton" accessibleRole="BUTTON" alignment="CENTER_LEFT" spacing="10.0" styleClass="side-item-active">
+                <Label text="🏠" /><Label text="Dashboard" />
+            </HBox>
+            <HBox fx:id="flashcardButton" accessibleRole="BUTTON" alignment="CENTER_LEFT" spacing="10.0" styleClass="side-item">
+                <Label text="🗂" /><Label text="Flashcards" />
+            </HBox>
+            <HBox fx:id="quizzesButton" accessibleRole="BUTTON" alignment="CENTER_LEFT" spacing="10.0" styleClass="side-item">
+                <Label text="📝" /><Label text="Quizzes" />
+            </HBox>
+            <HBox fx:id="noteButton" accessibleRole="BUTTON" alignment="CENTER_LEFT" spacing="10.0" styleClass="side-item">
+                <Label text="📝" /><Label text="Notes" />
+            </HBox>
+         <HBox fx:id="messagingButton" accessibleRole="BUTTON" alignment="CENTER_LEFT" spacing="10.0" styleClass="side-item">
+            <children>
+               <Label text="💬" />
+               <Label text="Messaging" />
+            </children>
+         </HBox>
             <Region VBox.vgrow="ALWAYS" />
+            <Button fx:id="logoutButton" maxWidth="Infinity" styleClass="logout-solid" text="Logout" />
         </VBox>
     </left>
 
@@ -39,7 +52,13 @@
 
                 <!-- Header -->
                 <VBox spacing="6.0">
-                    <Label styleClass="h1" text="Welcome Back, Eleanor Vance!" />
+               <HBox>
+                  <children>
+                          <Label styleClass="h1" text="Welcome Back, " />
+                     <Label styleClass="h1" text="Name" />
+                     <Label layoutX="144.0" layoutY="10.0" styleClass="h1" text=" !" />
+                  </children>
+               </HBox>
                     <Label styleClass="muted" text="Here’s a quick overview of your collaborative learning journey." />
                 </VBox>
 
@@ -47,7 +66,7 @@
                 <HBox spacing="14.0">
                     <VBox alignment="CENTER" prefHeight="150.0" prefWidth="320.0" spacing="8.0" styleClass="kpi-tile" HBox.hgrow="ALWAYS">
                         <Label styleClass="kpi-icon" text="🗒" />
-                        <Label styleClass="kpi-value" text="125" />
+                        <Label fx:id="kpiNotesValue" styleClass="kpi-value" />
                         <Label styleClass="kpi-label" text="Total Notes" />
                         <Label styleClass="kpi-sub" text="Comprehensive summaries and insights." wrapText="true" />
                         <Button styleClass="light-btn" text="View Notes" />
@@ -55,15 +74,15 @@
 
                     <VBox alignment="CENTER" prefHeight="150.0" prefWidth="320.0" spacing="8.0" styleClass="kpi-tile" HBox.hgrow="ALWAYS">
                         <Label styleClass="kpi-icon" text="📚" />
-                        <Label styleClass="kpi-value" text="48" />
+                        <Label fx:id="kpiDecksValue" styleClass="kpi-value" />
                         <Label styleClass="kpi-label" text="Flashcard Decks" />
-                        <Label styleClass="kpi-sub" text="Enhance memory with card sets." wrapText="true" />
+                        <Label styleClass="kpi-sub" text="Enhance memory with interactive card sets." wrapText="true" />
                         <Button styleClass="light-btn" text="Browse Flashcards" />
                     </VBox>
 
                     <VBox alignment="CENTER" prefHeight="150.0" prefWidth="320.0" spacing="8.0" styleClass="kpi-tile" HBox.hgrow="ALWAYS">
                         <Label styleClass="kpi-icon" text="🎓" />
-                        <Label styleClass="kpi-value" text="12" />
+                        <Label fx:id="kpiQuizzesValue" styleClass="kpi-value" />
                         <Label styleClass="kpi-label" text="Quizzes Created" />
                         <Label styleClass="kpi-sub" text="Assess understanding and track progress." wrapText="true" />
                         <Button styleClass="light-btn" text="Manage Quizzes" />
@@ -77,176 +96,37 @@
                         <VBox prefHeight="130.0" prefWidth="320.0" spacing="8.0" styleClass="quick-card" HBox.hgrow="ALWAYS">
                             <Label styleClass="quick-title" text="🧾  Create New Note" />
                             <Label styleClass="muted" text="Start a fresh document for ideas, lectures, or research." wrapText="true" />
-                            <Button styleClass="primary-light" text="+  Add Note" />
+                            <Button fx:id="manageNoteButton" styleClass="primary-light" text="📝  Manage Note" />
                         </VBox>
                         <VBox prefHeight="130.0" prefWidth="320.0" spacing="8.0" styleClass="quick-card" HBox.hgrow="ALWAYS">
                             <Label styleClass="quick-title" text="📑  Build Flashcard Deck" />
                             <Label styleClass="muted" text="Design a new set of flashcards for any subject." wrapText="true" />
-                            <Button styleClass="primary-light" text="+  Create Deck" />
+                            <Button fx:id="manageDeckButton" styleClass="primary-light" text="📝  Manage Deck" />
                         </VBox>
                         <VBox prefHeight="130.0" prefWidth="320.0" spacing="8.0" styleClass="quick-card" HBox.hgrow="ALWAYS">
-                            <Label styleClass="quick-title" text="🧠  Design Quiz" />
+                            <Label styleClass="quick-title" text="🧪  Design Quiz" />
                             <Label styleClass="muted" text="Develop an assessment with multiple question types." wrapText="true" />
-                            <Button styleClass="primary-light" text="+  New Quiz" />
+                            <Button fx:id="manageQuizButton" styleClass="primary-light" text="📝  Manage Quiz" />
                         </VBox>
                     </HBox>
                 </VBox>
 
-                <!-- Your Recent Notes (two cards) -->
+                <!-- Your Recent Notes -->
                 <VBox spacing="8.0">
                     <Label styleClass="h2" text="Your Recent Notes" />
-                    <HBox spacing="14.0">
-                        <VBox prefHeight="180.0" prefWidth="520.0" spacing="6.0" styleClass="wide-card" HBox.hgrow="ALWAYS">
-                            <ImageView fitHeight="110.0" fitWidth="520.0" preserveRatio="true" />
-                            <Label styleClass="card-title" text="Advanced React Hooks" />
-                            <Label styleClass="muted" text="Deep dive into useReducer, useContext, and hooks for complex state management." wrapText="true" />
-                            <HBox spacing="8.0">
-                                <Label styleClass="micro" text="Created: 2 days ago" />
-                                <Label styleClass="dot" text="•" />
-                                <Label styleClass="micro" text="Last Edited: 1 hour ago" />
-                                <Label styleClass="dot" text="•" />
-                                <Label styleClass="micro" text="Status: Draft" />
-                                <Region HBox.hgrow="ALWAYS" />
-                                <Button styleClass="ghost-btn" text="Edit Note  →" />
-                            </HBox>
-                        </VBox>
-
-                        <VBox prefHeight="180.0" prefWidth="520.0" spacing="6.0" styleClass="wide-card" HBox.hgrow="ALWAYS">
-                            <ImageView fitHeight="110.0" fitWidth="520.0" preserveRatio="true" />
-                            <Label styleClass="card-title" text="Machine Learning Basics" />
-                            <Label styleClass="muted" text="Intro to supervised and unsupervised algorithms, evaluation metrics." wrapText="true" />
-                            <HBox spacing="8.0">
-                                <Label styleClass="micro" text="Created: 1 week ago" />
-                                <Label styleClass="dot" text="•" />
-                                <Label styleClass="micro" text="Last Edited: Yesterday" />
-                                <Label styleClass="dot" text="•" />
-                                <Label styleClass="micro" text="Status: Published" />
-                                <Region HBox.hgrow="ALWAYS" />
-                                <Button styleClass="ghost-btn" text="View Note  →" />
-                            </HBox>
-                        </VBox>
-                    </HBox>
+                    <HBox fx:id="recentNotesRow" spacing="14.0" />
                 </VBox>
 
                 <!-- Your Recent Flashcard Decks -->
                 <VBox spacing="8.0">
                     <Label styleClass="h2" text="Your Recent Flashcard Decks" />
-                    <HBox spacing="14.0">
-                        <VBox prefHeight="180.0" prefWidth="520.0" spacing="6.0" styleClass="wide-card" HBox.hgrow="ALWAYS">
-                            <ImageView fitHeight="110.0" fitWidth="520.0" preserveRatio="true" />
-                            <Label styleClass="card-title" text="Cybersecurity Fundamentals" />
-                            <Label styleClass="muted" text="Key terms and concepts in cryptography and risk management." wrapText="true" />
-                            <HBox spacing="8.0">
-                                <Label styleClass="micro" text="Cards: 50" />
-                                <Label styleClass="dot" text="•" />
-                                <Label styleClass="micro" text="Last Reviewed: 3 days ago" />
-                                <Label styleClass="dot" text="•" />
-                                <Label styleClass="micro" text="Progress: 75%" />
-                                <Region HBox.hgrow="ALWAYS" />
-                                <Button styleClass="ghost-btn" text="Review Deck  →" />
-                            </HBox>
-                        </VBox>
-
-                        <VBox prefHeight="180.0" prefWidth="520.0" spacing="6.0" styleClass="wide-card" HBox.hgrow="ALWAYS">
-                            <ImageView fitHeight="110.0" fitWidth="520.0" preserveRatio="true" />
-                            <Label styleClass="card-title" text="Spanish Verbs Conjugation" />
-                            <Label styleClass="muted" text="Practice conjugations for regular and irregular verbs." wrapText="true" />
-                            <HBox spacing="8.0">
-                                <Label styleClass="micro" text="Cards: 120" />
-                                <Label styleClass="dot" text="•" />
-                                <Label styleClass="micro" text="Last Reviewed: 1 day ago" />
-                                <Label styleClass="dot" text="•" />
-                                <Label styleClass="micro" text="Progress: 90%" />
-                                <Region HBox.hgrow="ALWAYS" />
-                                <Button styleClass="ghost-btn" text="View Deck  →" />
-                            </HBox>
-                        </VBox>
-                    </HBox>
+                    <HBox fx:id="recentDecksRow" spacing="14.0" />
                 </VBox>
 
                 <!-- Your Recent Quizzes -->
                 <VBox spacing="8.0">
                     <Label styleClass="h2" text="Your Recent Quizzes" />
-                    <HBox spacing="14.0">
-                        <VBox prefHeight="180.0" prefWidth="520.0" spacing="6.0" styleClass="wide-card" HBox.hgrow="ALWAYS">
-                            <ImageView fitHeight="110.0" fitWidth="520.0" preserveRatio="true" />
-                            <Label styleClass="card-title" text="Web Development Basics Quiz" />
-                            <Label styleClass="muted" text="Test knowledge on HTML, CSS, and JS fundamentals." wrapText="true" />
-                            <HBox spacing="8.0">
-                                <Label styleClass="micro" text="Questions: 15" />
-                                <Label styleClass="dot" text="•" />
-                                <Label styleClass="micro" text="Submissions: 25" />
-                                <Label styleClass="dot" text="•" />
-                                <Label styleClass="micro" text="Avg. Score: 85%" />
-                                <Region HBox.hgrow="ALWAYS" />
-                                <Button styleClass="ghost-btn" text="View Results  →" />
-                            </HBox>
-                        </VBox>
-
-                        <VBox prefHeight="180.0" prefWidth="520.0" spacing="6.0" styleClass="wide-card" HBox.hgrow="ALWAYS">
-                            <ImageView fitHeight="110.0" fitWidth="520.0" preserveRatio="true" />
-                            <Label styleClass="card-title" text="Biology Midterm Practice" />
-                            <Label styleClass="muted" text="Comprehensive practice covering genetics and cellular biology." wrapText="true" />
-                            <HBox spacing="8.0">
-                                <Label styleClass="micro" text="Questions: 20" />
-                                <Label styleClass="dot" text="•" />
-                                <Label styleClass="micro" text="Submissions: 30" />
-                                <Label styleClass="dot" text="•" />
-                                <Label styleClass="micro" text="Avg. Score: 78%" />
-                                <Region HBox.hgrow="ALWAYS" />
-                                <Button styleClass="ghost-btn" text="Analyze Quiz  →" />
-                            </HBox>
-                        </VBox>
-                    </HBox>
-                </VBox>
-
-                <!-- Recent Activity list -->
-                <VBox spacing="8.0">
-                    <Label styleClass="h2" text="Recent Activity" />
-                    <VBox spacing="6.0" styleClass="activity-card">
-                        <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="activity-row">
-                            <Label text="✨" />
-                            <Label text="You created a new note: 'Introduction to Quantum Physics.'" wrapText="true" />
-                            <Region HBox.hgrow="ALWAYS" />
-                            <Label styleClass="micro" text="just now" />
-                            <Label styleClass="badge-new" text="new" />
-                        </HBox>
-                        <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="activity-row">
-                            <Label text="🗂" />
-                            <Label text="Flashcard Deck 'French Vocabulary A1' was updated." />
-                            <Region HBox.hgrow="ALWAYS" />
-                            <Label styleClass="micro" text="5 minutes ago" />
-                            <Label styleClass="badge-updated" text="updated" />
-                        </HBox>
-                        <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="activity-row">
-                            <Label text="❗" />
-                            <Label text="Quiz 'Algebra Basics' has 3 pending submissions for review." />
-                            <Region HBox.hgrow="ALWAYS" />
-                            <Label styleClass="micro" text="1 hour ago" />
-                            <Label styleClass="badge-alert" text="alert" />
-                        </HBox>
-                        <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="activity-row">
-                            <Label text="📝" />
-                            <Label text="Collaborative Note 'Project Alpha Outline' was edited by John Doe." />
-                            <Region HBox.hgrow="ALWAYS" />
-                            <Label styleClass="micro" text="3 hours ago" />
-                            <Label styleClass="badge-updated" text="updated" />
-                        </HBox>
-                        <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="activity-row">
-                            <Label text="✅" />
-                            <Label text="Quiz 'Data Structures Fundamentals' was successfully completed by Jane Smith." />
-                            <Region HBox.hgrow="ALWAYS" />
-                            <Label styleClass="micro" text="Yesterday" />
-                            <Label styleClass="badge-completed" text="completed" />
-                        </HBox>
-                        <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="activity-row">
-                            <Label text="💬" />
-                            <Label text="New message in 'Project Management Discussion' thread." />
-                            <Region HBox.hgrow="ALWAYS" />
-                            <Label styleClass="micro" text="Yesterday" />
-                            <Label styleClass="badge-new" text="new" />
-                        </HBox>
-                    </VBox>
+                    <HBox fx:id="recentQuizzesRow" spacing="14.0" />
                 </VBox>
 
                 <Region prefHeight="18.0" />

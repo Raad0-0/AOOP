@@ -18,21 +18,21 @@ public class HelloApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         primaryStage = stage;
-
-        Parent root = FXMLLoader.load(getClass().getResource("welcome.fxml"));
+        var url = getClass().getResource("login.fxml");
+        if (url == null) throw new IllegalStateException("welcome.fxml not found");
+        Parent root = FXMLLoader.load(url);
 
         appScene = new Scene(root, APP_W, APP_H);
 
+        var css = getClass().getResource("/com/example/flashcard/Style/app.css");
+        if (css != null) appScene.getStylesheets().add(css.toExternalForm());
+
         stage.setTitle("CollabLearn");
         stage.setScene(appScene);
-
         stage.setMinWidth(APP_W); stage.setMinHeight(APP_H);
-//        stage.setMaxWidth(APP_W); stage.setMaxHeight(APP_H);
-//        stage.setResizable(false);
-
         stage.show();
-
     }
+
 
 
     public static Stage getPrimaryStage(){
