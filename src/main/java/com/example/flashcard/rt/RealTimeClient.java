@@ -20,6 +20,16 @@ public final class RealTimeClient {
         if (socket != null) socket.on(event, listener);
     }
 
+    // msgr: remove listeners to prevent duplicates when switching views
+    public void off(String event) {
+        if (socket != null) socket.off(event);
+    }
+
+    //msgr: emit client events (e.g., conv:join / conv:leave)
+    public void emit(String event, Object data) {
+        if (socket != null) socket.emit(event, data);
+    }
+
     public void close() {
         if (socket != null) socket.close();
     }

@@ -4,6 +4,8 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
@@ -11,6 +13,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
 <BorderPane stylesheets="@Style/quiz-page.css" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.flashcard.QuizPageController">
 
@@ -19,26 +22,56 @@
         <VBox prefWidth="200.0" spacing="8.0" styleClass="side-bar">
             <VBox spacing="4.0">
                 <HBox fx:id="dashboardButton" accessibleRole="BUTTON" alignment="CENTER_LEFT" spacing="10.0" styleClass="side-item">
-                    <Label text="🏠" />
-                    <Label text="Dashboard" />
+                    <Label text="🏠">
+                  <font>
+                     <Font size="16.0" />
+                  </font></Label>
+                    <Label text="Dashboard">
+                  <font>
+                     <Font size="17.0" />
+                  </font></Label>
                 </HBox>
                 <HBox fx:id="flashcardButton" accessibleRole="BUTTON" alignment="CENTER_LEFT" spacing="10.0" styleClass="side-item">
-                    <Label text="🗂" />
-                    <Label text="Flashcards" />
+                    <Label text="🗂">
+                  <font>
+                     <Font size="16.0" />
+                  </font></Label>
+                    <Label text="Flashcards">
+                  <font>
+                     <Font size="17.0" />
+                  </font></Label>
                 </HBox>
                 <HBox accessibleRole="BUTTON" alignment="CENTER_LEFT" spacing="10.0" styleClass="side-item-active">
-                    <Label text="📝" />
-                    <Label fx:id="quizzes" text="Quizzes" />
+                    <Label text="📝">
+                  <font>
+                     <Font size="16.0" />
+                  </font></Label>
+                    <Label fx:id="quizzes" text="Quizzes">
+                  <font>
+                     <Font size="17.0" />
+                  </font></Label>
                 </HBox>
             <HBox fx:id="notesButton" accessibleRole="BUTTON" alignment="CENTER_LEFT" spacing="8.0" styleClass="side-item">
                <children>
-                  <Label text="🗒" />
-                  <Label text="My Notes" />
+                  <Label text="🗒">
+                     <font>
+                        <Font size="16.0" />
+                     </font></Label>
+                  <Label text="My Notes">
+                     <font>
+                        <Font size="17.0" />
+                     </font></Label>
                </children>
             </HBox>
                 <HBox fx:id="messagingButton" accessibleRole="BUTTON" alignment="CENTER_LEFT" spacing="10.0" styleClass="side-item">
-                    <Label text="💬" />
-                    <Label text="Messaging" />
+                    <Label text="💬">
+                  <font>
+                     <Font size="16.0" />
+                  </font></Label>
+                    <Label text="Messaging">
+                  <font>
+                     <Font size="17.0" />
+                  </font></Label>
                 </HBox>
             </VBox>
             <Region VBox.vgrow="ALWAYS" />
@@ -138,11 +171,14 @@
     <top>
         <HBox alignment="CENTER_LEFT" prefHeight="56.0" spacing="18.0" styleClass="topbar">
             <children>
-                <Label styleClass="brand-dot" text="✱">
-                    <HBox.margin>
-                        <Insets />
-                    </HBox.margin>
-                </Label>
+            <ImageView fitHeight="68.0" fitWidth="128.0" pickOnBounds="true" preserveRatio="true">
+               <HBox.margin>
+                  <Insets bottom="2.0" left="2.0" right="2.0" top="2.0" />
+               </HBox.margin>
+               <image>
+                  <Image url="@Style/logo/main/128.png" />
+               </image>
+            </ImageView>
                 <Region HBox.hgrow="ALWAYS" />
                 <HBox alignment="CENTER" spacing="16.0">
                     <children>

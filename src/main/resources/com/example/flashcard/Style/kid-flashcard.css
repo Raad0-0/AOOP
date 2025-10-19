@@ -1,137 +1,156 @@
-/* Style/kid-flashcard.css */
-/* Colors */
-* {
-  /* No custom variables for JavaFX 17; use literals */
+.kid-brand {
+  -fx-font-size: 21px;
+  -fx-font-family: 'Comic Sans MS', 'Fredoka One', serif;
+  -fx-font-weight: bolder;
+  -fx-text-fill: #2c4481;
 }
 
-/* Root/backgrounds */
-.border-pane,
-.content {
-  -fx-background-color: #eef6ff; /* soft blue background */
-}
-
-/* Top bar */
-.topbar {
-  -fx-padding: 12 18;
-  -fx-spacing: 16;
-  -fx-background-color: transparent;
-}
-.hud {
-  -fx-spacing: 16;
-  -fx-alignment: center-right;
-}
-.brand {
-  -fx-font-size: 20px;
-  -fx-font-weight: 700;
-  -fx-text-fill: #5b8efc; /* accent */
-}
-.stat-title {
-  -fx-text-fill: #6b7a90; /* muted */
-  -fx-font-size: 13px;
-  -fx-font-weight: 600;
-}
-
-/* Content and headings */
-.content {
-  -fx-padding: 20;
-  -fx-spacing: 14;
-}
-.header-row { -fx-spacing: 10; }
-.section-title {
+.confetti {
   -fx-font-size: 22px;
-  -fx-font-weight: 800;
-  -fx-text-fill: #1f2d3d; /* main text */
-}
-.muted {
-  -fx-text-fill: #6b7a90;
-  -fx-font-size: 13px;
+  -fx-padding: 0 0 0 8px;
 }
 
-/* Flip card */
-.flip-card { -fx-padding: 8; }
-.card-shadow {
-  -fx-background-radius: 20;
-  -fx-background-color: #ffffff;
-  /* Drop shadow: blur 24, radius not supported; use simple shadow */
-  -fx-effect: dropshadow(gaussian, rgba(24,44,74,0.12), 24, 0.25, 0, 6);
+.flip-card-kid {
+  -fx-padding: 8 8 18 8;
+  -fx-min-width: 900px;
+  -fx-min-height: 420px;
+}
+
+.kid-card-bg {
+  -fx-background-color:
+    linear-gradient(from 0% 0% to 100% 100%, #eaf6ff 80%, #f6ffe5 100%);
+  -fx-background-radius: 36;
+  -fx-effect: dropshadow(gaussian, #5275d133, 36, 0.32, 0, 8);
+  -fx-border-color: #d3e4fa;
+  -fx-border-radius: 36;
+  -fx-border-width: 2;
+  -fx-min-width: 900;
+  -fx-min-height: 420;
+  -fx-max-width: 1000;
+  -fx-max-height: 550;
+}
+
+/* Optional: Vibrant kid-mode card (alt for more fun) */
+.kid-card-bg.kid-vibrant {
+  -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #ffe8da 80%, #d8f6f6 100%);
+  -fx-effect: dropshadow(gaussian, #ffaa4435, 54, 0.43, 0, 14);
+  -fx-border-color: #ffc48e;
+}
+
+.kid-card-bg.modern {
+  -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #fff, #f4f7ff 100%);
+  -fx-background-radius: 30;
+  -fx-effect: dropshadow(gaussian, #b0bbd995, 34, 0.22, 0, 18);
+  -fx-border-color: #e4eaff;
+  -fx-border-radius: 30;
+  -fx-border-width: 1.5;
+}
+
+
+
+.face-content-kid > .image-view {
+  -fx-alignment: center;
+  -fx-min-height: 300px;
 }
 .flip-inner {
-  -fx-background-color: #ffffff;
-  -fx-background-radius: 20;
-  -fx-padding: 20 24;
-  -fx-effect: dropshadow(gaussian, rgba(24,44,74,0.12), 16, 0.2, 0, 4);
+  -fx-background-color: transparent;
 }
-.flip-face.front,
-.flip-face.back { -fx-padding: 6; }
-.face-content { -fx-spacing: 16; }
 
-.card-big {
-  -fx-font-size: 30px;
-  -fx-font-weight: 800;
-  -fx-text-fill: #1f2d3d;
+.flip-face-kid {
+  -fx-background-radius: 28px;
+  -fx-padding: 36 46 36 46;
+  -fx-background-color: transparent; /* main bg via kid-card-bg */
+}
+
+.face-content-kid {
+  -fx-spacing: 17px;
+  -fx-padding: 10 12 10 12;
   -fx-alignment: center;
 }
-.hint {
-  -fx-font-size: 12px;
-  -fx-text-fill: #6b7a90;
+
+.card-big-kid {
+  -fx-font-size: 32px;
+  -fx-font-family: 'Comic Sans MS', 'Fredoka One', serif;
+  -fx-font-weight: bold;
+  -fx-text-fill: #334267;
+  -fx-max-width: 750px;
+  -fx-pref-width: 750px;
+  -fx-wrap-text: true;
+  -fx-alignment: center;
+  -fx-text-alignment: center;
+  -fx-text-overrun: clip;  /* This prevents the ellipsis */
+  -fx-padding: 5 15 5 15;
 }
 
-/* Controls and buttons */
-.controls { -fx-spacing: 12; }
 
-.button {
-  -fx-background-radius: 999;
-  -fx-font-weight: 700;
-  -fx-cursor: hand;
-  -fx-padding: 10 16;
+
+
+.hint-kid {
+  -fx-font-size: 16px;
+  -fx-text-fill: #4eb38e;
 }
 
-/* Primary (Next) */
-.primary-btn {
-  -fx-background-color: #5b8efc;
-  -fx-text-fill: white;
+.ghost-btn-kid {
+  -fx-background-color: #EAF2FF;
+  -fx-text-fill:  #2563EB;
+  -fx-border-color: EAF2FF;
+  -fx-border-radius: 30;
+  -fx-padding: 12 26 12 26;
 }
-.primary-btn:hover { -fx-background-color: #507fe3; }
-.primary-btn:pressed { -fx-background-color: #446fcc; }
+.ghost-btn-kid:hover { -fx-background-color: #e9f7fb; }
 
-/* Pill (Flip) */
-.pill-btn {
-  -fx-background-color: #62d2a2;
-  -fx-text-fill: #083d2e;
+.rounded-xxl { -fx-background-radius: 30; -fx-padding: 13 19 13 19; }
+
+.pill-btn-kid {
+  -fx-background-color: #ffe066;
+  -fx-font-weight: bold;
+  -fx-font-size: 21px;
+  -fx-text-fill: #b57300;
+  -fx-background-radius: 30;
 }
-.pill-btn:hover { -fx-background-color: #58bf93; }
-.pill-btn:pressed { -fx-background-color: #4eac84; }
+.pill-btn-kid:hover { -fx-background-color: #fff199; }
 
-/* Ghost (Previous) */
-.ghost-btn {
-  -fx-background-color: transparent;
-  -fx-border-color: rgba(91,142,252,0.45);
-  -fx-border-radius: 999;
-  -fx-text-fill: #5b8efc;
+.primary-btn-kid {
+  -fx-background-color: #7de79b;
+  -fx-font-size: 21px;
+  -fx-background-radius: 30;
+  -fx-text-fill: #19683e;
 }
-.ghost-btn:hover { -fx-background-color: rgba(91,142,252,0.08); }
-.ghost-btn:pressed { -fx-background-color: rgba(91,142,252,0.14); }
+.primary-btn-kid:hover { -fx-background-color: #9ffbb7; }
 
-/* Danger (Exit) */
-.danger-btn {
-  -fx-background-color: #ff5d6c;
-  -fx-text-fill: white;
+.danger-btn-kid {
+  -fx-background-color: #ff6b81;
+  -fx-font-size: 20px;
+  -fx-font-weight: 600;
+  -fx-background-radius: 22px;
+  -fx-text-fill: #fff;
 }
-.danger-btn:hover { -fx-background-color: #e65562; }
-.danger-btn:pressed { -fx-background-color: #cc4c57; }
+.danger-btn-kid:hover { -fx-background-color: #ff8a9a; }
 
-/* Sizes */
-.wide { -fx-pref-width: 160; }
-/* Flip button is not wide in your FXML; keep default width */
+.kid-progress-bar .bar {
+  -fx-background-insets: 0;
+  -fx-background-radius: 10;
+}
+.kid-progress-bar .bar {
+  -fx-background-color: linear-gradient(to right, #ffe066, #7de79b);
+}
 
-/* Progress */
-.progress-row { -fx-padding: 6 0 0 0; }
-.progress-row .progress-bar { -fx-pref-width: 520; }
-.progress-bar { -fx-accent: #5b8efc; }
+/* Subtle appearance for topbar and header info */
+.topbar {
+  -fx-padding: 13 18 13 18;
+  -fx-background-color: linear-gradient(to right, #f5faff, #e5ecff 80%);
+}
+.hud .stat-title {
+  -fx-font-size: 14px;
+  -fx-padding: 0 8 0 8;
+  -fx-text-fill: #7e98c6;
+}
+.header-row {
+  -fx-spacing: 16px;
+}
 
-/* State hooks toggled by controller */
-.front-state { }
-.back-state { }
-
-/* Footer */
-.footer { -fx-padding: 14; }
+/* Flip transition helpers (keep in sync with controller) */
+.flip-inner.front-state .back { -fx-opacity: 0; }
+.flip-inner.front-state .front { -fx-opacity: 1; }
+.flip-inner.back-state  .back { -fx-opacity: 1; }
+.flip-inner.back-state  .front { -fx-opacity: 0; }

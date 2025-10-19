@@ -152,3 +152,63 @@
   -fx-font-size: 26px;
   -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 8, 0.3, 0, 2);
 }
+
+
+/* Base dialog shell (unchanged structure, enhanced micro-tines) */
+.dialog-pane {
+-fx-background-color: #ffffff;
+-fx-background-insets: 0;
+-fx-background-radius: 12;
+-fx-border-color: #e5e7eb;
+-fx-border-radius: 12;
+-fx-effect: dropshadow(gaussian, rgba(2,6,23,0.10), 16, 0.20, 0, 6);
+-fx-padding: 0;
+}
+.dialog-pane > .header-panel {
+-fx-background-color: #ffffff;
+-fx-border-color: #e5e7eb;
+-fx-border-width: 0 0 1px 0;
+-fx-padding: 12 14;
+}
+.dialog-pane > .header-panel .label {
+-fx-font-size: 16px;
+-fx-font-weight: 800;
+-fx-text-fill: #111827;
+}
+.dialog-pane > .content {
+-fx-background-color: transparent;
+-fx-padding: 14 14 6 14;
+}
+
+/* Grid tweaks (same as before, but with a small readability boost) */
+.grid-pane { -fx-hgap: 14; -fx-vgap: 12; }
+.label { -fx-text-fill: #374151; -fx-font-weight: 800; -fx-font-size: 12px; }
+
+/* Inputs */
+.text-field, .text-area {
+-fx-background-color: #fff;
+-fx-background-radius: 10;
+-fx-border-color: #e5e7eb;
+-fx-border-radius: 10;
+-fx-padding: 8 12;
+-fx-font-size: 13px;
+}
+.text-field:focus, .text-area:focus {
+-fx-border-color: #2563eb;
+-fx-background-color: #f5f8ff;
+}
+.padded-grid { -fx-padding: 6 6 6 6; }
+
+/* Button styles (OK/CANCEL inherited) */
+.button-bar {
+-fx-background-color: #ffffff;
+-fx-border-color: #e5e7eb;
+-fx-border-width: 1 0 0 0;
+-fx-padding: 12 16;
+}
+.button { -fx-background-radius: 10; -fx-padding: 8 14; -fx-font-weight: 800; }
+.button:default { -fx-background-color: #2563eb; -fx-text-fill: white; }
+.button:cancel { -fx-background-color: #f3f4f6; -fx-text-fill: #1f2937; }
+
+/* Minor utility tweaks (non-breaking) */
+.dialog-pane { -fx-min-width: 560px; }

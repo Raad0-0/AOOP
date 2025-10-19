@@ -14,6 +14,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
 import java.net.http.HttpClient;
@@ -25,6 +26,7 @@ public final class KidsLibraryController {
 
     @FXML private GridPane grid;
     @FXML private Button achievementButton;
+    @FXML private HBox logout;
 
     private DeckService deckService;
     private final List<Deck> kidsDecks = new ArrayList<>();
@@ -44,7 +46,12 @@ public final class KidsLibraryController {
         }
 
         if(achievementButton != null){
-            SceneNavigator.switchScene(achievementButton, SceneNavigator.ACHIEVEMENTS, "Achivement");
+            achievementButton.setOnAction(e -> SceneNavigator.switchScene(achievementButton,
+                    SceneNavigator.ACHIEVEMENTS, "Achievements"));
+        }
+
+        if(logout != null){
+            logout.setOnMouseClicked(e -> SceneNavigator.switchScene(logout, SceneNavigator.LOGIN, "login") );
         }
         ensureRt();
         loadAsync();
@@ -131,6 +138,7 @@ public final class KidsLibraryController {
             ContextBus.setDeckContext(d.getId(), safe(d.getName()));
             SceneNavigator.switchScene(src, SceneNavigator.KID_FLASHCARD, "Kids Flashcards: " + safe(d.getName()));
         } catch (Exception ex) {
+            System.out.println(ex.getMessage());
             tileError("Open deck failed: " + safe(ex.getMessage()));
         }
     }

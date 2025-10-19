@@ -10,11 +10,14 @@
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.RowConstraints?>
 
-<DialogPane stylesheets="Style/deck-form.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.example.flashcard.DeckFormController"
-            prefWidth="560.0">
+<DialogPane
+        stylesheets="@Style/deck-form.css,@Style/deckform-extra.css"
+        xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+        fx:controller="com.example.flashcard.DeckFormController"
+        prefWidth="560.0"
+        styleClass="dialog-pane deckform-dialog">
     <content>
-        <GridPane hgap="10.0" vgap="12.0">
+        <GridPane hgap="10.0" vgap="12.0" styleClass="deckform-grid">
             <columnConstraints>
                 <ColumnConstraints minWidth="120.0" prefWidth="140.0" />
                 <ColumnConstraints hgrow="ALWAYS" />
@@ -41,8 +44,8 @@
             <ChoiceBox fx:id="audienceBox" GridPane.rowIndex="2" GridPane.columnIndex="1" />
         </GridPane>
     </content>
-
     <padding>
         <Insets top="16.0" right="16.0" bottom="12.0" left="16.0" />
     </padding>
 </DialogPane>
+

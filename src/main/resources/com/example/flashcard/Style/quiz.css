@@ -23,7 +23,7 @@
 .header-card {
     -fx-background-color: #FFFFFF;
     -fx-background-radius: 12;
-    -fx-effect: dropshadow(gaussian, #E5E7EB, 8, 0.12, 0, 2);
+    -fx-effect: dropshadow(gaussian, rgba(16,24,40,0.08), 12, 0.18, 0, 3);
     -fx-padding: 14;
 }
 .h1 { -fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #111827; }
@@ -36,7 +36,7 @@
 }
 .timer-text { -fx-font-weight: bold; }
 .timebar {
-    -fx-accent: #10B981;                 /* time progress color */
+    -fx-accent: #10B981;
     -fx-control-inner-background: #E5E7EB;
     -fx-background-insets: 0;
     -fx-background-radius: 8;
@@ -47,39 +47,117 @@
     -fx-background-color: #FFFFFF;
     -fx-background-radius: 12;
     -fx-padding: 16;
-    -fx-effect: dropshadow(gaussian, #E5E7EB, 8, 0.12, 0, 2);
+    -fx-effect: dropshadow(gaussian, rgba(16,24,40,0.08), 12, 0.18, 0, 3);
 }
 .question-text { -fx-font-size: 16; -fx-text-fill: #111827; -fx-font-weight: bold; }
 
-/* Options */
+/* Options: modern pill cards */
 .option {
-    -fx-background-color: #FFFFFF;
-    -fx-background-radius: 8;
-    -fx-padding: 10 12 10 12;
-    -fx-border-color: #CBD5E1;
-    -fx-border-radius: 8;
-    -fx-text-fill: #111827;
+    -fx-background-color: #f7f8fc;
+    -fx-background-radius: 12;
+    -fx-padding: 12 14 12 42;
+    -fx-border-color: transparent;
+    -fx-border-radius: 12;
+    -fx-text-fill: #0f172a;
+    -fx-font-size: 14;
+    -fx-cursor: hand;
+    /* Remove default radio visuals */
+    -fx-mark-color: transparent;
 }
+.option:hover {
+    -fx-background-color: #eef2fb;
+    -fx-border-color: rgba(99,102,241,0.35);
+}
+.option:pressed {
+    -fx-background-color: #e7ecfb;
+}
+
+/* Selected state (used via .opt-selected added in controller) */
+.option.opt-selected {
+    -fx-background-color: linear-gradient(to bottom, #e6f0ff, #dfe9ff);
+    -fx-border-color: #2563EB;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(37,99,235,0.22), 10, 0.26, 0, 3);
+}
+
+/* Keep compatibility with your existing .option:selected if the skin toggles it */
 .option:selected {
     -fx-border-color: #2563EB;
     -fx-background-color: #F0F6FF;
 }
 
+/* Ensure text inside option is readable and bold-ish */
+.option .text {
+    -fx-fill: #0f172a;
+    -fx-font-weight: 600;
+}
+
 /* Buttons */
 .primary-btn {
-    -fx-background-color: #2563EB;
+    -fx-background-color: linear-gradient(to bottom, #3b82f6, #2563eb);
     -fx-text-fill: white;
-    -fx-background-radius: 8;
-    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-font-weight: 800;
+    -fx-padding: 8 16;
 }
+.primary-btn:hover { -fx-background-color: linear-gradient(to bottom, #2563eb, #1d4ed8); }
+
 .ghost-btn {
     -fx-background-color: #F3F4F6;
     -fx-text-fill: #374151;
-    -fx-background-radius: 8;
+    -fx-background-radius: 10;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 10;
+    -fx-padding: 8 14;
 }
+.ghost-btn:hover { -fx-background-color: #e9edf2; }
+
 .danger-btn {
-    -fx-background-color: #EF4444;
+    -fx-background-color: linear-gradient(to bottom, #ef4444, #dc2626);
     -fx-text-fill: white;
-    -fx-background-radius: 8;
-    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-font-weight: 800;
+    -fx-padding: 8 14;
+}
+.danger-btn:hover { -fx-background-color: linear-gradient(to bottom, #dc2626, #b91c1c); }
+
+/* Options wrapper: bordered block distinct from the question text */
+.options-wrap {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 12;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 12 12 12 12;
+    -fx-spacing: 12;            /* space between options */
+    -fx-effect: innershadow(gaussian, rgba(15,23,42,0.04), 6, 0.2, 0, 1);
+    -fx-background-insets: 0;
+}
+
+/* Optional section header inserted as first child: use a Label("Options") in code if you wish */
+.options-title {
+    -fx-text-fill: #334155;
+    -fx-font-weight: 800;
+    -fx-font-size: 12;
+}
+
+/* Keep modern option cards inside the bordered container */
+.option {
+    -fx-background-color: #f7f8fc;
+    -fx-background-radius: 12;
+    -fx-padding: 12 14 12 42;
+    -fx-border-color: transparent;
+    -fx-border-radius: 12;
+    -fx-text-fill: #0f172a;
+    -fx-font-size: 14;
+    -fx-cursor: hand;
+    -fx-mark-color: transparent;
+}
+.option:hover { -fx-background-color: #eef2fb; -fx-border-color: rgba(99,102,241,0.35); }
+.option:pressed { -fx-background-color: #e7ecfb; }
+.option.opt-selected {
+    -fx-background-color: linear-gradient(to bottom, #e6f0ff, #dfe9ff);
+    -fx-border-color: #2563EB;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(37,99,235,0.22), 10, 0.26, 0, 3);
 }

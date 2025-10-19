@@ -18,7 +18,9 @@ public final class RandomIconPool {
     // Edit this list to match the actual files you ship
     private static final String[] NAMES = {
             "k1.png","k2.png","k3.png","k4.png","k5.png",
-            "k6.png","k7.png","k8.png","k9.png","k10.png"
+            "k6.png","k7.png","k8.png","k9.png","k10.png",
+            "k10.png","k11.png","k12.png","k13.png","k14.png","k15.png",
+            "k16.png"
     };
 
     private static final List<String> URLS = new ArrayList<>();

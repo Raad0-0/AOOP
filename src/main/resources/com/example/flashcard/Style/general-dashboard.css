@@ -1,9 +1,10 @@
 /* Layout containers */
 .topbar {
   -fx-padding: 8 12 8 12;
-  -fx-background-color: #0f62fe;
+  -fx-background-color: linear-gradient(to right, #FFFFFF 5%, #e1eff0 10%, #0f62fe 100%);
   -fx-border-color: transparent;
 }
+
 
 .avatar-btn {
   -fx-background-color: rgba(255, 255, 255, 0.15);

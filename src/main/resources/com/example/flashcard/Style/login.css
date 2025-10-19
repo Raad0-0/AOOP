@@ -1,175 +1,148 @@
-/* Root background */
+/* Base font scale */
 .root {
-  -fx-background-color: linear-gradient(to bottom, #f7f9fc, #f2f5f9);
   -fx-font-family: "Inter", "Segoe UI", system-ui, sans-serif;
   -fx-text-fill: #0f172a;
+  -fx-background-color:
+      radial-gradient(center 30% 20%, radius 70%, rgba(59,130,246,0.18), transparent),
+      radial-gradient(center 80% 10%, radius 60%, rgba(16,185,129,0.18), transparent),
+      linear-gradient(to bottom, #f8fafc, #eef2f7);
+  -fx-font-size: 14px; /* up from default 12-13 */
 }
+
+StackPane { -fx-padding: 40; }
 
 /* Card */
 .card {
-  -fx-background-color: white;
+  -fx-background-color: rgba(255,255,255,0.9);
   -fx-background-radius: 20;
-  -fx-effect: dropshadow(gaussian, rgba(16,24,40,0.08), 24, 0.12, 0, 8);
-  -fx-padding: 24 28 28 28;
-  -fx-max-width: 420;
+  -fx-border-color: rgba(15,23,42,0.06);
+  -fx-border-width: 1;
+  -fx-border-radius: 20;
+  -fx-effect: dropshadow(gaussian, rgba(15,23,42,0.10), 30, 0.25, 0, 10);
+  -fx-padding: 28 30 30 30;
+  -fx-max-width: 460;
 }
 
 /* Headings */
 .title {
-  -fx-font-size: 18px;
-  -fx-font-weight: 700;
+  -fx-font-size: 22px;      /* was 18/20 */
+  -fx-font-weight: 800;
   -fx-text-fill: #0f172a;
 }
 .subtitle {
-  -fx-font-size: 13px;
-  -fx-text-fill: #475569;
+  -fx-font-size: 14px;      /* was 13 */
+  -fx-text-fill: #64748b;
 }
 
 /* Labels */
 .field-label {
-  -fx-font-size: 12px;
-  -fx-text-fill: #1f2937;
-  -fx-font-weight: 600;
+  -fx-font-size: 13px;      /* was 12 */
+  -fx-text-fill: #334155;
+  -fx-font-weight: 700;
 }
 .muted {
-  -fx-font-size: 12px;
+  -fx-font-size: 13px;      /* was 12 */
   -fx-text-fill: #6b7280;
 }
 .link-muted {
-  -fx-font-size: 12px;
-  -fx-text-fill: #3b82f6;
+  -fx-font-size: 13px;      /* was 12 */
+  -fx-text-fill: #2563eb;
 }
 
 /* Inputs */
 .text-input {
-  -fx-pref-height: 40;
-  -fx-background-color: #f3f4f6;
-  -fx-background-radius: 10;
+  -fx-pref-height: 46;       /* was 40-42 */
+  -fx-background-color: #f5f7fb;
+  -fx-background-radius: 12;
   -fx-border-color: transparent;
-  -fx-padding: 0 12 0 12;
-  -fx-font-size: 13px;
+  -fx-padding: 0 14 0 14;
+  -fx-font-size: 14px;       /* was 13 */
+  -fx-text-fill: #0f172a;
 }
+.text-input:hover { -fx-background-color: #eef1f8; }
 .text-input:focused {
-  -fx-background-color: #eef2ff;
+  -fx-background-color: white;
   -fx-border-color: #6366f1;
   -fx-border-width: 1;
-}
-
-/* Pathway chips */
-.chip {
-  -fx-background-color: #e5e7eb;
-  -fx-background-radius: 12;
-  -fx-text-fill: #374151;
-  -fx-padding: 8 16 8 16;
-  -fx-font-size: 12px;
-  -fx-font-weight: 600;
-  -fx-border-color: transparent;
-}
-.chip:selected {
-  -fx-background-color: #e5e7eb;
-}
-.chip-primary {
-  -fx-background-color: #0ea5e9;
-  -fx-text-fill: white;
-}
-.chip-primary:selected {
-  -fx-background-color: #0284c7;
+  -fx-effect: dropshadow(gaussian, rgba(99,102,241,0.18), 12, 0.3, 0, 2);
 }
 
 /* Primary button */
 .btn-primary {
-  -fx-background-color: #3b82f6;
+  -fx-background-color: linear-gradient(to bottom, #3b82f6, #2563eb);
   -fx-text-fill: white;
-  -fx-font-weight: 700;
+  -fx-font-weight: 800;
   -fx-background-radius: 12;
-  -fx-pref-width: 360;
-  -fx-pref-height: 44;
-  -fx-effect: dropshadow(gaussian, rgba(59,130,246,0.35), 10, 0.2, 0, 4);
+  -fx-pref-width: 380;       /* was 360 */
+  -fx-pref-height: 50;       /* was 44 */
+  -fx-font-size: 14px;       /* larger label */
+  -fx-effect: dropshadow(gaussian, rgba(37,99,235,0.35), 12, 0.24, 0, 6);
+  -fx-cursor: hand;
 }
-.btn-primary:hover {
-  -fx-background-color: #2563eb;
-}
-.btn-primary:pressed {
-  -fx-background-color: #1d4ed8;
-}
+.btn-primary:hover { -fx-background-color: linear-gradient(to bottom, #2563eb, #1d4ed8); }
+.btn-primary:pressed { -fx-background-color: linear-gradient(to bottom, #1d4ed8, #1e40af); -fx-effect: none; }
 
 /* Google button */
 .btn-google {
   -fx-background-color: #f3f4f6;
   -fx-text-fill: #111827;
-  -fx-background-radius: 10;
-  -fx-pref-width: 160;
-  -fx-pref-height: 38;
-  -fx-font-weight: 600;
-  -fx-graphic-text-gap: 8;
+  -fx-background-radius: 12;
+  -fx-pref-width: 190;       /* was 160/180 */
+  -fx-pref-height: 42;       /* was 38 */
+  -fx-font-weight: 700;
+  -fx-font-size: 13px;
+  -fx-graphic-text-gap: 10;
   -fx-border-color: #e5e7eb;
-  -fx-border-radius: 10;
+  -fx-border-radius: 12;
+  -fx-cursor: hand;
 }
-.btn-google:hover {
-  -fx-background-color: #e5e7eb;
-}
+.btn-google:hover { -fx-background-color: #e7e9ef; -fx-border-color: #d7dae3; }
 
 /* Hyperlinks */
-.hyperlink {
-  -fx-text-fill: #2563eb;
-  -fx-underline: false;
-}
-.hyperlink:hover {
-  -fx-underline: true;
-}
+.hyperlink { -fx-text-fill: #2563eb; -fx-underline: false; -fx-font-size: 13px; }
+.hyperlink:hover { -fx-underline: true; }
 
-/* Image */
-.image-view {
-  -fx-opacity: 0.95;
-}
+/* Brand image */
+.image-view { -fx-opacity: 0.98; }
 
-/* Utility */
-StackPane {
-  -fx-padding: 32;
-}
-/* Segmented toggle track */
+/* Segmented track and thumb (bigger tap targets) */
 .segmented-track {
-  -fx-background-color: #e5e7eb;
-  -fx-background-radius: 14;
-  -fx-padding: 4;
-  -fx-min-height: 44;
-  -fx-max-height: 44;
+  -fx-background-color: #e7eaf3;
+  -fx-background-radius: 16;
+  -fx-padding: 5;
+  -fx-min-height: 52;  /* was 46 */
+  -fx-max-height: 52;
+  -fx-effect: innershadow(gaussian, rgba(15,23,42,0.06), 6, 0.2, 0, 1);
 }
-
-/* Sliding thumb behind active segment */
 .segmented-thumb {
-  -fx-background-color: #0ea5e9;
-  -fx-background-radius: 10;
-  -fx-pref-height: 36;
-  -fx-pref-width: 130;    /* half the track width; adjust in layout if needed */
-  -fx-translate-x: 0;     /* moved by controller */
-  -fx-effect: dropshadow(gaussian, rgba(14,165,233,0.35), 10, 0.2, 0, 3);
+  -fx-background-color: linear-gradient(to bottom, #0ea5e9, #0284c7);
+  -fx-background-radius: 12;
+  -fx-pref-height: 42;  /* was 36 */
+  -fx-pref-width: 150;  /* was 140 */
+  -fx-translate-x: 0;
+  -fx-effect: dropshadow(gaussian, rgba(2,132,199,0.35), 12, 0.28, 0, 4);
 }
 
-/* Segments: flat toggles acting like labels */
+/* Segments */
 .toggle-button.segment {
   -fx-background-color: transparent;
-  -fx-background-radius: 10;
-  -fx-text-fill: #374151;
-  -fx-font-weight: 700;
-  -fx-font-size: 12px;
-  -fx-pref-height: 36;
-  -fx-padding: 0 20 0 20;
+  -fx-background-radius: 12;
+  -fx-text-fill: #334155;
+  -fx-font-weight: 800;
+  -fx-font-size: 13px;   /* was 12 */
+  -fx-pref-height: 42;   /* was 36 */
+  -fx-padding: 0 24 0 24;
   -fx-border-color: transparent;
   -fx-cursor: hand;
 }
-
-/* Selected reads white over blue thumb */
-.toggle-button.segment:selected {
-  -fx-text-fill: white;
-}
-
-/* Hover gives subtle tint when not selected */
-.toggle-button.segment:hover {
-  -fx-text-fill: #111827;
-}
-
-/* Focus ring subtle */
+.toggle-button.segment:hover { -fx-text-fill: #0f172a; }
+.toggle-button.segment:selected { -fx-text-fill: white; }
 .toggle-button.segment:focused {
-  -fx-effect: dropshadow(gaussian, rgba(99,102,241,0.25), 8, 0.2, 0, 0);
+  -fx-effect: dropshadow(gaussian, rgba(2,132,199,0.28), 10, 0.28, 0, 0);
+}
+
+/* Message label */
+#messageLabel {
+  -fx-font-size: 13px;
+  -fx-text-fill: #ef4444;
 }

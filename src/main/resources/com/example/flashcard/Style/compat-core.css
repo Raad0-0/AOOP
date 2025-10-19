@@ -1,0 +1,56 @@
+/* Style/compat-core.css - lightweight utility layer that complements existing palettes */
+
+/* Elevation helpers for subtle panels */
+.panel {
+-fx-background-color: #ffffff;
+-fx-background-radius: 12;
+-fx-border-radius: 12;
+-fx-border-color: #e5e7eb;
+-fx-border-width: 1;
+-fx-effect: dropshadow(gaussian, rgba(2,6,23,0.08), 12, 0.25, 0, 6);
+-fx-padding: 12;
+}
+
+/* Muted helper text */
+.muted-text { -fx-text-fill: #64748b; -fx-font-size: 12px; }
+
+/* Inlined helper input group (icon-safe) */
+.input-group {
+-fx-spacing: 8;
+-fx-alignment: CENTER_LEFT;
+}
+.input-icon {
+-fx-text-fill: #64748b;
+-fx-font-size: 14px;
+-fx-padding: 4 6;
+}
+.input-field {
+-fx-background-color: #ffffff;
+-fx-border-color: #e5e7eb;
+-fx-border-radius: 8;
+-fx-background-radius: 8;
+-fx-padding: 8 10;
+}
+.input-field:focus {
+-fx-border-color: #2563eb;
+-fx-box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+}
+
+/* Small callouts for inline tips */
+.tip {
+-fx-background-color: #eef2ff;
+-fx-border-color: #dbe4ff;
+-fx-border-width: 1;
+-fx-padding: 6 10;
+-fx-background-radius: 8;
+-fx-font-size: 12px;
+-fx-text-fill: #1e3a8a;
+}
+
+/* Checkbox/Radio consistency (if used in multiple forms) */
+.check, .radio {
+-fx-focus-color: #2563eb;
+}
+.check .box, .radio .dot {
+-fx-background-color: #2563eb;
+}

@@ -42,6 +42,41 @@ public final class HttpFlashcardService implements FlashcardService {
         return out;
     }
 
+    public List<Flashcard> listByDeckKidsPublic(UUID deckId) {
+        return listByDeckKidsPublicStr(deckId.toString());
+    }
+
+    public List<Flashcard> listByDeckKidsPublicStr(String deckId) {
+        String url = baseUrl + "/kids/decks/" + deckId + "/flashcards/public";
+        try {
+            var req = java.net.http.HttpRequest.newBuilder()
+                    .uri(java.net.URI.create(url))
+                    .header("Accept", "application/json")
+                    .header("Authorization", "Bearer " + requireToken())
+                    .GET()
+                    .build();
+            var resp = http.send(req, java.net.http.HttpResponse.BodyHandlers.ofString());
+            int sc = resp.statusCode();
+            if (sc == 200) {
+                var arr = new org.json.JSONArray(resp.body());
+                var out = new java.util.ArrayList<Flashcard>(arr.length());
+                for (int i = 0; i < arr.length(); i++) {
+                    out.add(toCard(arr.getJSONObject(i).toMap()));
+                }
+                return out;
+            }
+            // Helpful logs during dev
+            System.err.println("Kids cards HTTP " + sc + " body=" + resp.body());
+            if (sc == 401) throw new SecurityException("Unauthorized");
+            throw new RuntimeException("HTTP " + sc + " for " + url);
+        } catch (SecurityException se) {
+            throw se;
+        } catch (Exception e) {
+            throw new RuntimeException("listByDeckKidsPublicStr failed: " + e.getMessage(), e);
+        }
+    }
+
+
     /* ---------- Owner-scoped methods ---------- */
     @Override
     public List<Flashcard> listByDeck(UUID deckId) throws Exception {
@@ -136,26 +171,44 @@ public final class HttpFlashcardService implements FlashcardService {
 
     /* ---------- Mapping helpers ---------- */
 
-    private Flashcard toCard(Map<String,Object> m) {
+    private Flashcard toCard(Map<String, Object> m) {
         Flashcard c = new Flashcard();
-        Object idVal = m.get("id"); if (idVal == null) idVal = m.get("flashcard_id");
-        if (idVal != null) c.setId(String.valueOf(idVal));
-        Object deckVal = m.get("deckId"); if (deckVal == null) deckVal = m.get("deck_id");
+
+        // ids
+        Object idVal   = firstNonNull(m.get("id"),       m.get("flashcard_id"));
+        Object deckVal = firstNonNull(m.get("deckId"),   m.get("deck_id"));
+        if (idVal   != null) c.setId(String.valueOf(idVal));
         if (deckVal != null) c.setDeckId(String.valueOf(deckVal));
 
-        c.setTerm(asString(m.get("question")));
-        c.setDefinition(asString(m.get("answer")));
-        c.setQuestionMediaUrl(asString(m.get("questionMediaUrl")));
-        c.setAnswerMediaUrl(asString(m.get("answerMediaUrl")));
+        // text
+        String q = asString(m.get("question"));      // kids routes use these keys
+        String a = asString(m.get("answer"));
+        if (q == null) q = asString(m.get("term"));  // tolerate older payloads
+        if (a == null) a = asString(m.get("definition"));
+        c.setTerm(nz(q));
+        c.setDefinition(nz(a));
+
+        // media
+        String qmu = nzUrl(asString(firstNonNull(m.get("questionMediaUrl"), m.get("question_media_url"))));
+        String amu = nzUrl(asString(firstNonNull(m.get("answerMediaUrl"),   m.get("answer_media_url"))));
+        c.setQuestionMediaUrl(qmu);
+        c.setAnswerMediaUrl(amu);
+
+        // audience (deck governs this for kids, but keep if present)
         c.setAudience(asString(m.get("audience")));
 
-        String updated = asString(m.get("updatedAt"));
-        if (updated == null) updated = asString(m.get("updated_at"));
-        if (updated != null) {
-            try { c.setUpdatedAt(Instant.parse(updated)); } catch (Exception ignore) {}
+        // timestamps
+        String updated = asString(firstNonNull(m.get("updatedAt"), m.get("updated_at")));
+        if (updated != null && !updated.isBlank()) {
+            try { c.setUpdatedAt(java.time.Instant.parse(updated)); } catch (Exception ignore) {}
         }
         return c;
     }
+
+    private static Object firstNonNull(Object a, Object b) { return a != null ? a : b; }
+    private static String nz(String s) { return s == null ? "" : s; }
+    private static String nzUrl(String s) { return (s == null || s.isBlank()) ? null : s; }
+
 
     private String asString(Object o) { return o == null ? null : String.valueOf(o); }
 

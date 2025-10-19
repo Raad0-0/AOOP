@@ -183,18 +183,3 @@ INSERT INTO learning_progress (progress_id, user_id, activity_type, activity_dat
 (4, 4, 'quiz_creation', '2025-09-09', 100, 'Drafted Algebra I quiz'),
 (5, 5, 'note_review', '2025-09-09', 100, 'Reviewed study schedule fully');
 
-ALTER TABLE flashcards ADD COLUMN subject TEXT;
-
--- Kids (8)
-UPDATE flashcards SET subject = 'Math'   WHERE flashcard_id IN (1,6);
-UPDATE flashcards SET subject = 'Spelling' WHERE flashcard_id IN (2);
-UPDATE flashcards SET subject = 'Science'  WHERE flashcard_id IN (4);
-UPDATE flashcards SET subject = 'Animals'  WHERE flashcard_id IN (5,7);
-UPDATE flashcards SET subject = 'Shapes'   WHERE flashcard_id IN (8);
-
--- General users (8)
-UPDATE flashcards SET subject = 'Geography' WHERE flashcard_id IN (9,15);
-UPDATE flashcards SET subject = 'Web'       WHERE flashcard_id IN (10);
-UPDATE flashcards SET subject = 'Science'   WHERE flashcard_id IN (11,16,14);
-UPDATE flashcards SET subject = 'History'   WHERE flashcard_id IN (13);
-UPDATE flashcards SET subject = 'Math'      WHERE flashcard_id IN (12);

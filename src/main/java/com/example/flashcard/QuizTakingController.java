@@ -141,6 +141,7 @@ public final class QuizTakingController {
         if (items.isEmpty()) {
             questionLabel.setText("No questions.");
             optionsBox.getChildren().clear();
+            optionsBox.getStyleClass().add("options-wrap");
             questionCounterLabel.setText("Question 0 of 0");
             progressBar.setProgress(0);
             return;
@@ -188,7 +189,6 @@ public final class QuizTakingController {
     }
 
     private void renderOptions(VM vm) {
-        // Clear all except keep a prefixed hyperlink if present
         boolean firstIsLink = !optionsBox.getChildren().isEmpty() && optionsBox.getChildren().get(0) instanceof Hyperlink;
         optionsBox.getChildren().subList(firstIsLink ? 1 : 0, optionsBox.getChildren().size()).clear();
 
@@ -198,18 +198,36 @@ public final class QuizTakingController {
             optionsBox.getChildren().add(l);
             return;
         }
+
         ToggleGroup group = new ToggleGroup();
+        group.selectedToggleProperty().addListener((obs, oldT, newT) -> {
+            // remove selected style
+            if (oldT instanceof RadioButton rbOld) rbOld.getStyleClass().remove("opt-selected");
+            // add selected style
+            if (newT instanceof RadioButton rbNew) {
+                if (!rbNew.getStyleClass().contains("opt-selected")) rbNew.getStyleClass().add("opt-selected");
+            }
+        });
+
         for (int pos = 0; pos < vm.shuffled.size(); pos++) {
             int originalIdx = vm.shuffled.get(pos);
-            RadioButton rb = new RadioButton(vm.choices.get(originalIdx));
-            rb.getStyleClass().add("option");
+            String label = vm.choices.get(originalIdx);
+
+            RadioButton rb = new RadioButton(label);
+            rb.getStyleClass().addAll("option", "opt-card"); // base classes
             rb.setToggleGroup(group);
             rb.setUserData(originalIdx);
-            if (Objects.equals(vm.selectedOriginalIndex, originalIdx)) rb.setSelected(true);
+
+            if (Objects.equals(vm.selectedOriginalIndex, originalIdx)) {
+                rb.setSelected(true);
+                if (!rb.getStyleClass().contains("opt-selected")) rb.getStyleClass().add("opt-selected");
+            }
+
             rb.setOnAction(e -> vm.selectedOriginalIndex = (Integer) rb.getUserData());
             optionsBox.getChildren().add(rb);
         }
     }
+
 
     @FXML private void onPrevious() { if (cur > 0) show(cur - 1); }
     @FXML private void onNext() { if (cur < items.size() - 1) show(cur + 1); }

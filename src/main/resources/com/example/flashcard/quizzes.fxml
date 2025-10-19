@@ -19,7 +19,7 @@
             <Label fx:id="deckTitle" styleClass="h1" text="Quiz" />
             <Pane HBox.hgrow="ALWAYS" />
             <Button fx:id="addBtn" styleClass="primary-light" text="+ Add Question" />
-            <Button fx:id="refreshBtn" styleClass="refresh-btn" text="Refresh" />
+            <Button fx:id="refreshBtn" disable="true" styleClass="refresh-btn" text="Refresh" />
         </ToolBar>
     </top>
 

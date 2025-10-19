@@ -44,7 +44,7 @@ public final class FlashcardFormController {
     private static final String DEFAULT_Q_IMAGE =
             FlashcardFormController.class.getResource("/com/example/flashcard/Style/logo/question.jpg").toExternalForm();
     private static final String DEFAULT_A_IMAGE =
-            FlashcardFormController.class.getResource("/com/example/flashcard/Style/logo/answer.png").toExternalForm();
+            FlashcardFormController.class.getResource("/com/example/flashcard/Style/logo/Answer (2).png").toExternalForm();
     private static final String DEFAULT_Q_TEXT = "Question";
     private static final String DEFAULT_A_TEXT = "Answer";
 
@@ -110,13 +110,13 @@ public final class FlashcardFormController {
         });
 
         if (qClearBtn != null) qClearBtn.setOnAction(e -> {
-            questionImageField.setText(persistDefaults ? DEFAULT_Q_IMAGE : "");
+            questionImageField.setText(persistDefaults ? DEFAULT_Q_IMAGE : "https://i.ibb.co/svHbbXsp/question.jpg");
             qMediaDirty = true;
             renderPreviewsAndTexts();
             validateNow();
         });
         if (aClearBtn != null) aClearBtn.setOnAction(e -> {
-            answerImageField.setText(persistDefaults ? DEFAULT_A_IMAGE : "");
+            answerImageField.setText(persistDefaults ? DEFAULT_A_IMAGE : "https://i.ibb.co/QvC6C40F/image.png");
             aMediaDirty = true;
             renderPreviewsAndTexts();
             validateNow();

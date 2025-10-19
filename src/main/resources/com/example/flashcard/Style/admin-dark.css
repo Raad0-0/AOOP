@@ -1,0 +1,113 @@
+.root {
+  -fx-background-color: #171923;
+  -fx-font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+/* Header bar */
+.hbox {
+  -fx-background-color: #202337;
+}
+.label {
+  -fx-text-fill: #eef1f6;
+  -fx-font-weight: normal;
+}
+
+/* Header */
+.hbox .label {
+  -fx-font-size: 26px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #eef1f6;
+}
+
+/* Logout Button */
+.button {
+  -fx-background-color: #f44336;
+  -fx-text-fill: #fff;
+  -fx-font-size: 15px;
+  -fx-background-radius: 12;
+  -fx-font-weight: bold;
+}
+.button:hover {
+  -fx-background-color: #193899;
+}
+
+/* Table */
+.table-view {
+  -fx-background-color: #23263a;
+  -fx-control-inner-background: #23263a;
+  -fx-table-cell-border-color: #1e2233;
+  -fx-border-radius: 8;
+  -fx-background-radius: 8;
+  -fx-text-background-color: #eef1f6;
+}
+.table-row-cell:filled:selected, .table-row-cell:selected {
+  -fx-background-color: #202751;
+  -fx-text-fill: #eef1f6;
+}
+.table-column-header {
+  -fx-background-color: #202337;
+  -fx-text-fill: #c6cbda;
+  -fx-font-size: 17px;
+  -fx-font-weight: normal;
+  -fx-border-radius: 8;
+}
+
+/* Table cells */
+.table-cell {
+  -fx-background-color: transparent;
+  -fx-text-fill: #eef1f6;
+  -fx-font-size: 15px;
+  -fx-border-width: 0 0 1 0;
+  -fx-border-color: #23263a;
+}
+
+/* Error label */
+.label#errorLabel {
+  -fx-text-fill: #fa7a7a;
+  -fx-font-size: 16px;
+}
+/* Pagination bar */
+.pagination .button {
+  -fx-background-color: #23263a;
+  -fx-text-fill: #eef1f6;
+  -fx-border-radius: 6;
+  -fx-background-radius: 6;
+}
+.pagination .button:selected, .pagination .button:focused {
+  -fx-background-color: #2753fa;
+  -fx-text-fill: #fff;
+}
+
+/* Remove button, action cell */
+.table-cell .button {
+  -fx-background-color: #fa7a7a;
+  -fx-text-fill: #fff;
+  -fx-background-radius: 6;
+  -fx-border-radius: 6;
+}
+.table-cell .button:hover {
+  -fx-background-color: #d64444;
+}
+
+/* ComboBox */
+.combo-box {
+  -fx-background-color: #23263a;
+  -fx-border-radius: 8;
+  -fx-background-radius: 8;
+  -fx-text-fill: #eef1f6;
+  -fx-padding: 5 12 5 12;
+}
+.combo-box-popup, .combo-box-list-view {
+  -fx-background-color: #23263a;
+  -fx-text-fill: #eef1f6;
+}
+
+/* Bottom bar */
+.hbox#bottomNav {
+  -fx-background-color: #202337;
+  -fx-padding: 14 0 14 0;
+}
+
+.table-column#actionsCol, .table-cell {
+  -fx-alignment: CENTER;
+}

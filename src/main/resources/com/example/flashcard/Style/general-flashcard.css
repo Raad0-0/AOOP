@@ -133,9 +133,7 @@
   -fx-rotate: 180;
 }
 
-/* Flip animation states (toggled by controller) */
-.flip-inner.front-state { -fx-rotate: 0; }
-.flip-inner.back-state  { -fx-rotate: 180; }
+
 
 /* Smooth rotate transition via CSS animation hint (controller will animate) */
 .flip-inner {

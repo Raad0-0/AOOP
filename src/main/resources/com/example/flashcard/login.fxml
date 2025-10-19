@@ -11,10 +11,10 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<?import javafx.scene.layout.Region?>
 <StackPane fx:id="root" stylesheets="@Style/login.css" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.flashcard.LoginController">
     <children>
         <!-- Rounded card container -->
@@ -24,7 +24,7 @@
             </padding>
 
             <!-- Brand / mascot image -->
-            <ImageView fx:id="logo" fitWidth="40" preserveRatio="true">
+            <ImageView fx:id="logo" fitWidth="40.0" preserveRatio="true">
                 <!-- Replace with your image path -->
                 <image>
                     <Image url="@Style/logo/Wo-ai-ni-Shiriko-green-screen--unscreen.gif" />
@@ -39,14 +39,14 @@
             <HBox alignment="CENTER" spacing="0">
                 <StackPane styleClass="segmented-track">
                     <children>
-                        <Region fx:id="thumb" styleClass="segmented-thumb"/>
-                        <HBox spacing="0" alignment="CENTER">
-                            <ToggleButton fx:id="kidsBtn" text="Kids Login" styleClass="segment" selected="true">
+                        <Region fx:id="thumb" styleClass="segmented-thumb" />
+                        <HBox alignment="CENTER" spacing="0">
+                            <ToggleButton fx:id="kidsBtn" selected="true" styleClass="segment" text="Kids Login">
                                 <toggleGroup>
-                                    <ToggleGroup fx:id="pathGroup"/>
+                                    <ToggleGroup fx:id="pathGroup" />
                                 </toggleGroup>
                             </ToggleButton>
-                            <ToggleButton fx:id="generalBtn" text="General Login" styleClass="segment" toggleGroup="$pathGroup"/>
+                            <ToggleButton fx:id="generalBtn" styleClass="segment" text="General Login" toggleGroup="$pathGroup" />
                         </HBox>
                     </children>
                 </StackPane>
@@ -69,7 +69,7 @@
             </VBox>
 
             <!-- Primary action -->
-            <Button fx:id="loginButton" onAction="#handleLogin" maxWidth="360" prefHeight="44" styleClass="btn-primary" text="LOGIN" />
+            <Button fx:id="loginButton" maxWidth="360" onAction="#handleLogin" prefHeight="44" styleClass="btn-primary" text="LOGIN" />
 
             <!-- Secondary links -->
             <VBox alignment="CENTER" spacing="8">

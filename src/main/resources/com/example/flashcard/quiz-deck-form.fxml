@@ -4,7 +4,7 @@
 <?import javafx.scene.layout.*?>
 
 <DialogPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.example.flashcard.QuizDeckFormController" stylesheets="Style/quiz-deck-form.css">
+            fx:controller="com.example.flashcard.QuizDeckFormController" stylesheets="@Style/quiz-deck-form.css, @Style/compat-core.css">
     <content>
         <GridPane hgap="10" vgap="10">
             <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>

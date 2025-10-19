@@ -4,6 +4,7 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
@@ -15,89 +16,109 @@
 
     <top>
         <HBox alignment="CENTER_LEFT" styleClass="topbar">
-            <Label text="✱ BrainSpark Kids" />
+            <ImageView fitHeight="30" fitWidth="30" preserveRatio="true">
+                <image>
+                    <Image url="@Style/kids-random/K3.png" />
+                </image>
+            </ImageView>
+            <Label styleClass="kid-brand" text=" BrainSpark Kids" />
             <Region HBox.hgrow="ALWAYS" />
             <HBox styleClass="hud">
-                <Label fx:id="hudLevel" styleClass="stat-title" text="XP Today: 0" />
-                <Label fx:id="hudStreak" styleClass="stat-title" text="🔥 0-day streak" />
+                <Label fx:id="hudLevel" styleClass="stat-title" text="⭐ XP Today: 0" />
+                <Label fx:id="hudStreak" styleClass="stat-title" text="🎈 0-day streak" />
             </HBox>
         </HBox>
     </top>
 
     <center>
-        <VBox styleClass="content">
+        <VBox spacing="28" styleClass="content">
             <HBox alignment="CENTER_LEFT" styleClass="header-row">
-                <Label fx:id="deckTitle" styleClass="section-title" text="Kids Flashcards" />
+                <Label fx:id="deckTitle" styleClass="section-title big" text="Kids Flashcards" />
+                <Label styleClass="confetti" text="🎉" />
                 <Region HBox.hgrow="ALWAYS" />
                 <Label fx:id="cardPositionLabel" styleClass="muted" text="No cards" />
             </HBox>
-
-            <StackPane styleClass="flip-card" StackPane.alignment="CENTER">
-                <Region styleClass="card-shadow" />
-                <StackPane fx:id="flipInner" focusTraversable="true">
-                    <!-- Front -->
-                    <StackPane accessibleText="Front side">
-                        <VBox alignment="CENTER" styleClass="face-content">
-                            <ImageView fx:id="frontImage" fitHeight="320.0" fitWidth="640.0" preserveRatio="true" visible="false" />
-                            <Label fx:id="frontText" styleClass="card-big" text="Front" wrapText="true" />
-                            <Label styleClass="hint" text="Tap Flip to see the back" />
-                        </VBox>
-                  <styleClass>
-                     <String fx:value="flip-face" />
-                     <String fx:value="front" />
-                  </styleClass>
-                    </StackPane>
-                    <!-- Back -->
-                    <StackPane accessibleText="Back side" managed="false" visible="false">
-                        <VBox alignment="CENTER" styleClass="face-content">
-                            <ImageView fx:id="backImage" fitHeight="320.0" fitWidth="640.0" preserveRatio="true" visible="false" />
-                            <Label fx:id="backText" styleClass="card-big" text="Back" wrapText="true" />
-                        </VBox>
-                  <styleClass>
-                     <String fx:value="flip-face" />
-                     <String fx:value="back" />
-                  </styleClass>
-                    </StackPane>
+            <StackPane styleClass="flip-card-kid" StackPane.alignment="CENTER">
+                <Region StackPane.alignment="CENTER">
                <styleClass>
-                  <String fx:value="flip-inner" />
-                  <String fx:value="front-state" />
-               </styleClass>
+                  <String fx:value="kid-card-bg" />
+                  <String fx:value="kid-vibrant" />
+               </styleClass></Region>
+                <!-- Rotating container with two faces -->
+                <StackPane fx:id="flipInner" prefHeight="420.0" prefWidth="950" styleClass="flip-inner front-state">
+                    <!-- Front face -->
+                    <StackPane prefHeight="380" prefWidth="900"  styleClass="flip-face-kid front">
+                        <VBox alignment="CENTER" spacing="18.0" styleClass="face-content-kid">
+                            <ImageView fx:id="frontImage" fitHeight="280" fitWidth="600" preserveRatio="true" />
+                            <Label fx:id="frontText" styleClass="card-big-kid"
+                                   wrapText="true"
+                                   alignment="CENTER"
+                                   textAlignment="CENTER"
+                                   maxWidth="750"
+                                   prefWidth="750" />
+                            <Label styleClass="hint-kid" text="Tap Flip to see the back" />
+                        </VBox>
+
+
+                    </StackPane>
+                    <!-- Back face -->
+                    <StackPane managed="false" prefHeight="380" prefWidth="900" styleClass="flip-face-kid back" visible="false">
+                        <VBox alignment="CENTER" spacing="18.0" styleClass="face-content-kid">
+                            <ImageView fx:id="backImage" fitHeight="280" fitWidth="600" preserveRatio="true" />
+                            <Label fx:id="backText" styleClass="card-big-kid"
+                                   wrapText="true"
+                                   alignment="CENTER"
+                                   textAlignment="CENTER"
+                                   maxWidth="750"
+                                   prefWidth="750" />
+                            <Label styleClass="hint-kid" text="Tap Flip to see the back" />
+                        </VBox>
+
+
+                    </StackPane>
                 </StackPane>
             </StackPane>
-
-            <HBox alignment="CENTER" styleClass="controls">
-                <Button fx:id="prevBtn" text="← Previous">
-               <styleClass>
-                  <String fx:value="ghost-btn" />
-                  <String fx:value="wide" />
-               </styleClass></Button>
+            <HBox alignment="CENTER" styleClass="controls-kid">
+                <Button fx:id="prevBtn" text="⬅ Previous">
+                    <styleClass>
+                        <String fx:value="ghost-btn-kid" />
+                        <String fx:value="wide" />
+                        <String fx:value="rounded-xxl" />
+                    </styleClass>
+                </Button>
                 <Region HBox.hgrow="ALWAYS" />
-                <Button fx:id="flipBtn" text="⟳ Flip Card">
-               <styleClass>
-                  <String fx:value="pill-btn" />
-                  <String fx:value="wide" />
-               </styleClass></Button>
+                <Button fx:id="flipBtn" text="🔄 Flip Card">
+                    <styleClass>
+                        <String fx:value="pill-btn-kid" />
+                        <String fx:value="wide" />
+                        <String fx:value="rounded-xxl" />
+                    </styleClass>
+                </Button>
                 <Region HBox.hgrow="ALWAYS" />
-                <Button fx:id="nextBtn" text="Next →">
-               <styleClass>
-                  <String fx:value="primary-btn" />
-                  <String fx:value="wide" />
-               </styleClass></Button>
+                <Button fx:id="nextBtn" text="Next ➡">
+                    <styleClass>
+                        <String fx:value="primary-btn-kid" />
+                        <String fx:value="wide" />
+                        <String fx:value="rounded-xxl" />
+                    </styleClass>
+                </Button>
             </HBox>
-
-            <HBox alignment="CENTER" styleClass="progress-row">
-                <ProgressBar fx:id="progressBar" progress="0.0" />
+            <HBox alignment="CENTER" styleClass="progress-row-kid">
+                <ProgressBar fx:id="progressBar" progress="0.0" styleClass="kid-progress-bar" />
+            </HBox>
+            <HBox alignment="CENTER">
+                <Button fx:id="exitButton" text="Exit">
+                    <styleClass>
+                        <String fx:value="danger-btn-kid" />
+                        <String fx:value="wide" />
+                        <String fx:value="rounded-xxl" />
+                    </styleClass>
+                </Button>
             </HBox>
         </VBox>
     </center>
 
     <bottom>
-        <HBox alignment="CENTER">
-            <Button fx:id="exitButton" text="Exit">
-            <styleClass>
-               <String fx:value="danger-btn" />
-               <String fx:value="wide" />
-            </styleClass></Button>
-        </HBox>
+        <StackPane fx:id="celebratePane" alignment="CENTER" pickOnBounds="false" />
     </bottom>
 </BorderPane>

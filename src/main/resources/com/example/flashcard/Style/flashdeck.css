@@ -2,8 +2,15 @@
 .main-area { -fx-padding: 16 18 24 18; }
 .topbar { -fx-background-color: #0B63E5; -fx-padding: 0 16; }
 .brand { -fx-text-fill: white; -fx-font-size: 18; -fx-font-weight: bold; }
-.navlink, .navlink-active, .navicon, .avatar { -fx-background-color: transparent; -fx-text-fill: white; }
-.navlink-active { -fx-font-weight: bold; }
+.navlink, .navlink-active {
+    -fx-font-size: 16;
+    -fx-background-color: transparent;
+    -fx-text-fill: rgba(255,255,255,0.9);
+    -fx-font-weight: 600;
+}
+.navlink:hover { -fx-background-color: rgba(255,255,255,0.12); }
+.navlink-active { -fx-font-weight: bold; -fx-background-color: rgba(255,255,255,0.18); }
+
 
 .sidebar { -fx-background-color: #FFFFFF; -fx-border-color: #E5E7EB; -fx-border-width: 0 1 0 0; -fx-padding: 10 10; }
 .side-item, .side-item-active { -fx-background-radius: 8; -fx-padding: 8 10; }

@@ -24,6 +24,8 @@ import java.util.UUID;
 
 public class GuardianDashboardController {
 
+    @FXML
+    private Label welcomeName;
     // KPI labels
     @FXML
     private Label kpiNotesValue;
@@ -43,6 +45,8 @@ public class GuardianDashboardController {
     private HBox quizzesButton;
     @FXML
     private Button logoutButton;
+    @FXML
+    private HBox messagingButton;
 
     // Recent rows (must match FXML ids)
     @FXML
@@ -65,6 +69,27 @@ public class GuardianDashboardController {
 
     @FXML
     private void initialize() {
+        // 1) Resolve display name from Session.user JSON or token
+        var s = Session.getInstance();
+        String display = null;
+
+        // Prefer explicit user JSON if present
+        var u = s.getUser();
+        if (u != null) {
+            // Your schema has "name" and "email"
+            display = u.optString("name", "").trim();
+            if (display.isEmpty()) display = u.optString("email", "").trim();
+        }
+
+        // If user JSON is not set, try cached fields (if you store them elsewhere)
+        if (display == null || display.isBlank()) {
+            // Optionally decode from token payload if you embed name/email claims
+            // s.applyRoleFromTokenIfMissing() only sets role; extend similarly for name/email if you add those claims.
+            display = "User";
+        }
+
+        if (welcomeName != null) welcomeName.setText(display);
+
         // Early guard (token may be null only before login)
         wireNav();
         loadKpis();
@@ -79,6 +104,8 @@ public class GuardianDashboardController {
                 SceneNavigator.switchScene((Node) e.getSource(), SceneNavigator.FLASHDECK, "Flashcards"));
         if (quizzesButton != null) quizzesButton.setOnMouseClicked(e ->
                 SceneNavigator.switchScene((Node) e.getSource(), SceneNavigator.QUIZZES, "Quizzes"));
+        if (messagingButton != null) messagingButton.setOnMouseClicked(e ->
+                SceneNavigator.switchScene((Node)e.getSource(), SceneNavigator.MESSAGING, "Messaging"));
         if (profileImageButton != null) profileImageButton.setOnAction(e ->
                 SceneNavigator.switchScene((Node) e.getSource(), SceneNavigator.GUARDIAN_DASHBOARD, "Guardian Dashboard"));
         if (logoutButton != null) logoutButton.setOnAction(e -> {

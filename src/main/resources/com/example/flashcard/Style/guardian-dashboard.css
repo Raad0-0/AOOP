@@ -4,7 +4,11 @@
 .main-area { -fx-padding: 16 18 22 18; }
 
 /* Top bar */
-.topbar { -fx-background-color: #FFFFFF; -fx-border-color: #E5E7EB; -fx-border-width: 0 0 1 0; -fx-padding: 0 12; }
+.topbar {
+  -fx-padding: 8 12 8 12;
+  -fx-background-color: linear-gradient(to right, #FFFFFF 5%, #e1eff0 10%, #0f62fe 100%);
+  -fx-border-color: transparent;
+}
 .brand-dot { -fx-text-fill: #6B6EF6; -fx-font-size: 18; -fx-font-weight: bold; }
 .icon-btn, .avatar-btn { -fx-background-color: transparent; -fx-text-fill: #64748B; }
 

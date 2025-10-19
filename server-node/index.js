@@ -1,12 +1,13 @@
 require("dotenv").config();
 const express = require("express");
+const cookieParser = require("cookie-parser");
 const http = require("http");
 const { Server } = require("socket.io");
 const pool = require("./db/db"); // ensures DB config loads
 
+
 const app = express();
 const server = http.createServer(app);
-
 
 const io = new Server(server, {
   pingInterval: 20000,
@@ -15,6 +16,7 @@ const io = new Server(server, {
 app.set("io", io);
 
 app.use(express.json());
+app.use(cookieParser());
 
 // routes
 //auth
@@ -31,27 +33,56 @@ app.use("/notes", require("./routes/notes"));
 app.use("/quizzes", require("./routes/quizzes"));
 app.use("/", require("./routes/quiz-questions"));    // /quizzes/:id/questions and /quiz-questions/:id
 
-
 //Guardian Dash
 app.use("/guardian", require("./routes/guardian"));
 //general dash
 app.use("/general", require("./routes/general"));
+//messenger
+app.use("/messages", require("./routes/messages"));
 
 app.use("/kids", require("./routes/kids-decks"));
+
+app.use("/achievements", require("./routes/achievements"));
+
+
+// Public admin auth (login/logout)
+const adminAuthRouter = require("./routes/admin-auth");
+app.use("/admin/auth", adminAuthRouter);
+
+// Protected admin routes (to be added next)
+const requireAdmin = require("./middleware/requireAdmin");
+const adminRouter = require("./routes/admin"); // you will create this next
+app.use("/admin", requireAdmin, adminRouter);
+
 
 
 // health
 app.get("/health", (_req, res) => res.send("Backend is up and running"));
 
-
 // socket.io
 io.on("connection", (socket) => {
-
   console.log("connected:", socket.id);
 
-  socket.on("disconnect", () => {
-      console.log("socket disconnected:", socket.id);
+  //notes sharing
+  socket.on("notes:joinShared", () => {
+      socket.join("notes:shared");
+      // optional ack: socket.emit("notes:joinedShared");
     });
+    socket.on("notes:leaveShared", () => {
+      socket.leave("notes:shared");
+    });
+
+  // Messaging rooms
+  socket.on("conv:join", (conversationId) => {
+    if (conversationId) socket.join(`conv:${conversationId}`);
+  });
+  socket.on("conv:leave", (conversationId) => {
+    if (conversationId) socket.leave(`conv:${conversationId}`);
+  });
+
+  socket.on("disconnect", () => {
+    console.log("socket disconnected:", socket.id);
+  });
 });
 
 // 404

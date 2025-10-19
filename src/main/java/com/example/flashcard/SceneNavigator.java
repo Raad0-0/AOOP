@@ -19,7 +19,7 @@ public class SceneNavigator {
     public static final String KID_FLASHCARD = "kid-flashcard.fxml";
     public static final String KID_LIBRARY = "kid-library.fxml";
     public static final String LOGIN = "login.fxml";
-    public static final String MANAGMENT = "management.fxml";
+    public static final String ADMIN = "admin.fxml";
     public static final String MESSAGING = "messaging.fxml";
     public static final String POPUP = "popup.fxml";
     public static final String QUIZZES = "quiz-page.fxml";

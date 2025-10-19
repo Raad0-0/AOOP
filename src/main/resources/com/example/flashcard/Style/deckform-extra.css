@@ -1,0 +1,57 @@
+.deckform-dialog {
+    -fx-background-color: #f8fafd;
+    -fx-padding: 0 0 24 0;
+}
+
+.deckform-grid {
+    -fx-background-color: #fff;
+    -fx-background-radius: 18;
+    -fx-border-color: #e0e7ef;
+    -fx-border-radius: 18;
+    -fx-padding: 22 22 18 22;
+    -fx-hgap: 14;
+    -fx-vgap: 17;
+}
+
+.deckform-grid .label {
+    -fx-font-size: 15px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #344654;
+    -fx-padding: 0 0 3 0;
+}
+
+.deckform-grid .text-field,
+.deckform-grid .text-area {
+    -fx-background-color: #fff;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: #bed1eb;
+    -fx-border-width: 1.2;
+    -fx-padding: 10 11 10 13;
+    -fx-font-size: 15px;
+    -fx-font-weight: 500;
+    -fx-text-fill: #222;
+    -fx-effect: dropshadow(gaussian, rgba(49,99,245,0.06), 2, 0.3, 0, 2);
+}
+
+.deckform-grid .text-field:focused,
+.deckform-grid .text-area:focused {
+    -fx-border-color: #3163f5;
+    -fx-effect: dropshadow(gaussian, #3163f512, 3, 0.2, 0, 0.5);
+    -fx-background-color: #f3f9fe;
+}
+
+.deckform-grid .choice-box {
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-padding: 8 11;
+    -fx-font-size: 15px;
+    -fx-background-color: #fff;
+    -fx-border-color: #bed1eb;
+    -fx-border-width: 1.2;
+}
+
+.deckform-grid .choice-box:focused {
+    -fx-border-color: #3163f5;
+    -fx-background-color: #eef6fc;
+}

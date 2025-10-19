@@ -4,15 +4,18 @@ import com.example.flashcard.model.Flashcard;
 import com.example.flashcard.service.FlashcardService;
 import com.example.flashcard.service.http.HttpFlashcardService;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import javafx.animation.Interpolator;
 import javafx.animation.RotateTransition;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.geometry.Point3D;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
+import javafx.util.Duration;
 
 import java.net.http.HttpClient;
 import java.util.ArrayList;
@@ -56,9 +59,14 @@ public final class GeneralFlashcardController {
     private static final String DEFAULT_Q_IMAGE =
             GeneralFlashcardController.class.getResource("/com/example/flashcard/Style/logo/question.jpg").toExternalForm();
     private static final String DEFAULT_A_IMAGE =
-            GeneralFlashcardController.class.getResource("/com/example/flashcard/Style/logo/answer.png").toExternalForm();
+            GeneralFlashcardController.class.getResource("/com/example/flashcard/Style/logo/Answer (2).png").toExternalForm();
     private static final String DEFAULT_Q_TEXT = "Question";
     private static final String DEFAULT_A_TEXT = "Answer";
+
+    // Shared timings/easing
+    private static final Duration TURN_PHASE = Duration.millis(160);
+    private static final Duration FLIP_PHASE = Duration.millis(160);
+    private static final Interpolator EASE = Interpolator.SPLINE(0.2, 0.7, 0.1, 1);
 
     @FXML
     private void initialize() {
@@ -95,11 +103,14 @@ public final class GeneralFlashcardController {
         if (prevBtn != null) prevBtn.setOnAction(e -> prev());
         if (exitButton != null) exitButton.setOnAction(e -> SceneNavigator.back());
 
+        // Default to front visible
         if (flipInner != null && !flipInner.getStyleClass().contains("front-state")) {
             flipInner.getStyleClass().add("front-state");
             setFacesVisibility(true);
         }
-        if (backCounter != null) backCounter.setRotate(180);
+
+        // If you previously applied setRotate(180) to backCounter, remove it.
+        // Not needed for the half-flip approach; we keep text upright by swapping at 90°.
     }
 
     public void setContext(String id, String name) {
@@ -114,11 +125,9 @@ public final class GeneralFlashcardController {
         CompletableFuture
                 .supplyAsync(() -> {
                     try {
-                        // Public read endpoint for general_users decks
                         if (flashcardService instanceof HttpFlashcardService h) {
-                            return h.listByDeckPublicStr(deckId);
+                            return h.listByDeckPublicStr(deckId); // public read
                         }
-                        // Fallback to owner endpoint if a custom service is injected
                         return flashcardService.listByDeckStr(deckId);
                     } catch (Exception ex) {
                         throw new RuntimeException(ex);
@@ -128,7 +137,6 @@ public final class GeneralFlashcardController {
                     if (err != null) {
                         Throwable cause = err.getCause() != null ? err.getCause() : err;
                         String msg = cause.getMessage();
-                        // Only redirect to Login on authentication failures
                         if (cause instanceof SecurityException && msg != null && msg.toLowerCase().contains("missing auth")) {
                             SceneNavigator.switchScene(flipInner, SceneNavigator.LOGIN, "Login");
                             return;
@@ -153,7 +161,6 @@ public final class GeneralFlashcardController {
         if (flipInner != null) {
             flipInner.getStyleClass().removeAll("front-state","back-state");
             flipInner.getStyleClass().add("front-state");
-            flipInner.setRotate(0);
             setFacesVisibility(true);
         }
 
@@ -178,7 +185,6 @@ public final class GeneralFlashcardController {
         setImage(frontImage, qUrl.isBlank() ? DEFAULT_Q_IMAGE : qUrl);
         setImage(backImage,  aUrl.isBlank() ? DEFAULT_A_IMAGE : aUrl);
 
-        applyFlipCss();
         setFacesVisibility(showingFront);
 
         if (prevBtn != null) prevBtn.setDisable(index <= 0);
@@ -186,40 +192,90 @@ public final class GeneralFlashcardController {
         updateCardPosition();
     }
 
+    /* Half‑flip for the Flip button: 0 -> 90 (swap) -> 0. No mirrored text. */
     private void onFlip() {
         if (cards.isEmpty() || flipInner == null) return;
-        showingFront = !showingFront;
-        flipInner.getStyleClass().removeAll("front-state","back-state");
-        flipInner.getStyleClass().add(showingFront ? "front-state" : "back-state");
-        setFacesVisibility(showingFront);
 
-        var rt = new RotateTransition(javafx.util.Duration.millis(220), flipInner);
-        rt.setToAngle(showingFront ? 0 : 180);
-        rt.play();
+        var toEdge = new RotateTransition(FLIP_PHASE, flipInner);
+        toEdge.setAxis(new Point3D(1,0,0)); // rotateX
+        toEdge.setToAngle(90);
+        toEdge.setInterpolator(EASE);
+
+        toEdge.setOnFinished(ev -> {
+            showingFront = !showingFront;
+            setFacesVisibility(showingFront);
+
+            var backToFlat = new RotateTransition(FLIP_PHASE, flipInner);
+            backToFlat.setAxis(new Point3D(1,0,0)); // rotateX
+            backToFlat.setToAngle(0);
+            backToFlat.setInterpolator(EASE);
+            backToFlat.play();
+        });
+
+        toEdge.play();
     }
 
+    /* Next/Prev with page‑turn left/right (rotateY). Card returns to 0°, so no mirroring at rest. */
     private void next() {
         if (index < cards.size() - 1) {
-            index++;
-            showingFront = true;
-            if (flipInner != null) flipInner.setRotate(0);
-            render();
+            animatePageTurnNext(() -> {
+                index++;
+                showingFront = true;
+                render();
+            });
         }
     }
     private void prev() {
         if (index > 0) {
-            index--;
-            showingFront = true;
-            if (flipInner != null) flipInner.setRotate(0);
-            render();
+            animatePageTurnPrev(() -> {
+                index--;
+                showingFront = true;
+                render();
+            });
         }
     }
 
-    private void applyFlipCss() {
-        if (flipInner == null) return;
-        flipInner.getStyleClass().removeAll("front-state", "back-state");
-        flipInner.getStyleClass().add(showingFront ? "front-state" : "back-state");
+    private void animatePageTurnNext(Runnable swapContent) {
+        if (flipInner == null) { swapContent.run(); return; }
+
+        var phase1 = new RotateTransition(TURN_PHASE, flipInner);
+        phase1.setAxis(new Point3D(0, 1, 0)); // rotateY
+        phase1.setToAngle(-90);
+        phase1.setInterpolator(EASE);
+
+        phase1.setOnFinished(e -> {
+            swapContent.run();
+            var phase2 = new RotateTransition(TURN_PHASE, flipInner);
+            phase2.setAxis(new Point3D(0, 1, 0));
+            phase2.setToAngle(0);
+            phase2.setInterpolator(EASE);
+            phase2.play();
+        });
+
+        phase1.play();
     }
+
+    private void animatePageTurnPrev(Runnable swapContent) {
+        if (flipInner == null) { swapContent.run(); return; }
+
+        var phase1 = new RotateTransition(TURN_PHASE, flipInner);
+        phase1.setAxis(new Point3D(0, 1, 0)); // rotateY
+        phase1.setToAngle(90);
+        phase1.setInterpolator(EASE);
+
+        phase1.setOnFinished(e -> {
+            swapContent.run();
+            var phase2 = new RotateTransition(TURN_PHASE, flipInner);
+            phase2.setAxis(new Point3D(0, 1, 0));
+            phase2.setToAngle(0);
+            phase2.setInterpolator(EASE);
+            phase2.play();
+        });
+
+        phase1.play();
+    }
+
+    /* Utilities */
 
     private void setFacesVisibility(boolean frontVisible) {
         if (flipInner == null || flipInner.getChildren().size() < 2) return;

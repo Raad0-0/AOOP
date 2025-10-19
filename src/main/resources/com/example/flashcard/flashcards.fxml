@@ -19,7 +19,7 @@
             <Label fx:id="deckTitle" styleClass="h1" text="Deck" />
             <Pane HBox.hgrow="ALWAYS" />
             <Button fx:id="addBtn" styleClass="primary-light" text="+ Add Flashcard" />
-            <Button fx:id="refreshBtn" styleClass="refresh-btn" text="Refresh" />
+            <Button fx:id="refreshBtn" cancelButton="true" disable="true" styleClass="refresh-btn" text="Refresh" />
         </ToolBar>
     </top>
 
@@ -29,10 +29,7 @@
             <TableView fx:id="cardTable" prefHeight="600.0" tableMenuButtonVisible="true">
                 <columns>
                     <TableColumn fx:id="termCol" prefWidth="260" text="Question" />
-                    <TableColumn fx:id="qMediaCol" prefWidth="80" text="Q Img?" />
                     <TableColumn fx:id="defCol" prefWidth="320" text="Answer" />
-                    <TableColumn fx:id="aMediaCol" prefWidth="80" text="A Img?" />
-                    <TableColumn fx:id="subjectCol" prefWidth="140" text="Subject" />
                     <TableColumn fx:id="updatedCol" prefWidth="160" text="Updated" />
                     <TableColumn fx:id="actionsCol" prefWidth="180" text="Actions" />
                 </columns>

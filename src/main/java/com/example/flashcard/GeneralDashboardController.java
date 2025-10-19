@@ -14,6 +14,8 @@ import java.net.http.HttpResponse;
 
 public class GeneralDashboardController {
 
+    @FXML
+    private Label welcomeName;
     // Header KPIs
     @FXML private Label kpiActiveSpaces;
     @FXML private Label kpiPendingQuizzes;
@@ -32,9 +34,33 @@ public class GeneralDashboardController {
 
     //quick access
     @FXML private Button manageDeckButton;
+    @FXML private Button goToQuizzes;
+    @FXML private Button goToFlashdeck;
+    @FXML private Button goToNotes;
 
     @FXML
     private void initialize() {
+        // 1) Resolve display name from Session.user JSON or token
+        var s = Session.getInstance();
+        String display = null;
+
+        // Prefer explicit user JSON if present
+        var u = s.getUser();
+        if (u != null) {
+            // Your schema has "name" and "email"
+            display = u.optString("name", "").trim();
+            if (display.isEmpty()) display = u.optString("email", "").trim();
+        }
+
+        // If user JSON is not set, try cached fields (if you store them elsewhere)
+        if (display == null || display.isBlank()) {
+            // Optionally decode from token payload if you embed name/email claims
+            // s.applyRoleFromTokenIfMissing() only sets role; extend similarly for name/email if you add those claims.
+            display = "User";
+        }
+
+        if (welcomeName != null) welcomeName.setText(display);
+
         wireNav();
         loadKpis();
         loadSpaces();
@@ -56,6 +82,15 @@ public class GeneralDashboardController {
         });
 
         if (manageDeckButton != null) manageDeckButton.setOnAction(this::openDecks);
+        if (goToQuizzes != null){
+            goToQuizzes.setOnAction(event -> SceneNavigator.switchScene(goToQuizzes, SceneNavigator.QUIZZES, "Quizzes"));
+        }
+        if (goToNotes != null){
+            goToNotes.setOnAction(event -> SceneNavigator.switchScene(goToQuizzes, SceneNavigator.NOTE, "Notes"));
+        }
+        if (goToFlashdeck != null){
+            goToFlashdeck.setOnAction(event -> SceneNavigator.switchScene(goToQuizzes, SceneNavigator.FLASHDECK, "Flashcard Deck"));
+        }
     }
 
     private void openDecks(javafx.event.ActionEvent e) {
